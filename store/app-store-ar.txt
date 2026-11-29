@@ -1,0 +1,34 @@
+=== APP STORE — AR (copy-paste ready) ===
+
+App Name (10/30): ASVAB Prep
+Subtitle (16/30): تدرب واختبر نفسك
+
+Keyword Field (94/100, commas only):
+military,arithmetic,mechanical,electronics,science,vocabulary,paragraph,quiz,mistakes,sections
+
+Promotional Text (41/170):
+تدرب على اختبار ASVAB: 174 سؤالاً مع شرح.
+
+Description:
+ASVAB Prep يساعدك على التدرب على اختبار ASVAB بـ 174 سؤالاً أصلياً.
+
+المزايا
+- 174 سؤالاً أصلياً في: الحساب والرياضيات ومعرفة الكلمات وفهم الفقرة والعلوم والميكانيكا والإلكترونيات والسيارات
+- شرح بعد كل إجابة
+- وضع التدريب واختبار تجريبي مؤقت من 25 سؤالاً (دقيقة لكل سؤال) ونسبة نجاح 72%
+- مراجعة الأخطاء: الأسئلة التي أخطأت فيها تُحفظ على جهازك لتعيد التدرب عليها
+- الجاهزية حسب القسم لمعرفة نقاط الضعف
+- بلا حساب أو تسجيل. كل شيء يبقى على جهازك.
+
+ملاحظة: الأسئلة والواجهة باللغة الإنجليزية لأن الاختبار نفسه بالإنجليزية أو مرتبط بها. الأسئلة أصلية وليست مادة رسمية. راجع الجهة الرسمية للقواعد الحالية.
+
+تطوير RoidNet.
+
+Support: info@roidnet.com
+
+Primary Category: Education
+
+What's New (v1.0.0):
+First release.
+
+App Store Connect Products: none.

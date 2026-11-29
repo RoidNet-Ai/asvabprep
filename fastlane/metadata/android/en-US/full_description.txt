@@ -1,9 +1,15 @@
-ASVAB Prep helps you prepare with original practice questions covering .
+ASVAB Prep helps you practise for the ASVAB with 174 original questions.
 
-- Practice mode with an explanation for every answer
-- Timed mock exam with a pass/fail score
-- Mistake review and readiness by section
-- English and Spanish
-- No account, no sign-up, no tracking: everything stays on your device
+FEATURES
+- 174 original questions on arithmetic, math, word knowledge, paragraph comprehension, science, mechanical, electronics and auto topics
+- An explanation after every answer
+- Practice mode, a timed mock exam of 25 questions (one minute per question) and a pass mark of 72%
+- Mistake review: questions you missed are saved on your device and can be drilled again
+- Readiness by section so you can see weak areas
+- English and Spanish interface
+- No account or sign-up. Everything stays on your device.
 
-Original practice questions - not official exam material.
+The ASVAB format is described publicly at officialasvab.com; the questions are original.
+Original practice questions. Check the official exam body for current rules and requirements.
+
+Developed by RoidNet.

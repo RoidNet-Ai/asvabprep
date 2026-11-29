@@ -1,0 +1,36 @@
+=== APP STORE — EN (copy-paste ready) ===
+
+App Name (10/30): ASVAB Prep
+Subtitle (28/30): Practice and timed mock exam
+
+Keyword Field (94/100, commas only):
+military,arithmetic,mechanical,electronics,science,vocabulary,paragraph,quiz,mistakes,sections
+
+Promotional Text (79/170):
+ASVAB practice questions with explanations, timed mock exam and mistake review.
+
+Description:
+ASVAB Prep helps you practise for the ASVAB with 174 original questions.
+
+FEATURES
+- 174 original questions on arithmetic, math, word knowledge, paragraph comprehension, science, mechanical, electronics and auto topics
+- An explanation after every answer
+- Practice mode, a timed mock exam of 25 questions (one minute per question) and a pass mark of 72%
+- Mistake review: questions you missed are saved on your device and can be drilled again
+- Readiness by section so you can see weak areas
+- English and Spanish interface
+- No account or sign-up. Everything stays on your device.
+
+The ASVAB format is described publicly at officialasvab.com; the questions are original.
+Original practice questions. Check the official exam body for current rules and requirements.
+
+Developed by RoidNet.
+
+Support: info@roidnet.com
+
+Primary Category: Education
+
+What's New (v1.0.0):
+First release.
+
+App Store Connect Products: none.
