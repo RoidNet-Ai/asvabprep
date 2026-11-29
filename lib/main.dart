@@ -4,6 +4,7 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'core/answer_layout.dart';
 import 'core/questions.dart';
 import 'core/strings.dart';
 
@@ -231,7 +232,7 @@ class _QuizPageState extends State<QuizPage> {
   Widget build(BuildContext context) {
     final t = widget.t;
     if (i >= widget.items.length) return _result();
-    final q = widget.items[i].value;
+    final q = widget.items[i].value.laidOut(widget.items[i].key);
     return Scaffold(
       appBar: AppBar(title: Text(
           '${i + 1}/${widget.items.length}${widget.mock ? '  -  ${t('time')}: ${_left ~/ 60}:${(_left % 60).toString().padLeft(2, '0')}' : ''}')),
