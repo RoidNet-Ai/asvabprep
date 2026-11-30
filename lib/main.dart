@@ -46,6 +46,22 @@ const ui = <String, Map<String, String>>{
     'correct_of': 'correctas',
     'disclaimer': 'Preguntas de práctica originales - no material oficial.',
   },
+  'ar': {
+    'practice': 'تدريب',
+    'mock': 'اختبار تجريبي',
+    'review': 'مراجعة الأخطاء',
+    'readiness': 'الجاهزية حسب القسم',
+    'passed': 'ناجح',
+    'failed': 'ليس بعد، واصل التدريب',
+    'score': 'النتيجة',
+    'time': 'الوقت المتبقي',
+    'next': 'التالي',
+    'finish': 'إنهاء',
+    'restart': 'إعادة',
+    'no_mistakes': 'لا أخطاء حتى الآن، أحسنت!',
+    'correct_of': 'صحيحة',
+    'disclaimer': 'أسئلة تدريب أصلية وليست مادة الاختبار الرسمية. الأسئلة بالإنجليزية. واجهة التطبيق بالعربية لم تُراجع من متحدث أصلي.',
+  },
 };
 
 void main() => runApp(const ExamApp());
@@ -70,6 +86,9 @@ class _ExamAppState extends State<ExamApp> {
             useMaterial3: true,
             colorScheme: ColorScheme.fromSeed(
                 seedColor: seedColor, brightness: Brightness.dark)),
+        builder: (context, child) => Directionality(
+            textDirection: lang == 'ar' ? TextDirection.rtl : TextDirection.ltr,
+            child: child!),
         home: HomePage(t: t, onLang: (l) => setState(() => lang = l), lang: lang),
       );
 }
@@ -119,8 +138,10 @@ class _HomePageState extends State<HomePage> {
     return Scaffold(
       appBar: AppBar(title: Text(s[widget.lang]!['app_name'] ?? 'Exam Prep'), actions: [
         TextButton(
-          onPressed: () => widget.onLang(widget.lang == 'en' ? 'es' : 'en'),
-          child: Text(widget.lang == 'en' ? 'ES' : 'EN',
+          onPressed: () => widget.onLang(
+              widget.lang == 'en' ? 'es' : (widget.lang == 'es' ? 'ar' : 'en')),
+          child: Text(
+              widget.lang == 'en' ? 'ES' : (widget.lang == 'es' ? 'AR' : 'EN'),
               style: const TextStyle(color: Colors.white)),
         ),
       ]),

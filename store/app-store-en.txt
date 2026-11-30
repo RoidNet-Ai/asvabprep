@@ -18,7 +18,7 @@ FEATURES
 - Practice mode, a timed mock exam of 25 questions (one minute per question) and a pass mark of 72%
 - Mistake review: questions you missed are saved on your device and can be drilled again
 - Readiness by section so you can see weak areas
-- English and Spanish interface
+- English, Spanish and Arabic interface (Arabic not native-reviewed). Questions stay in English
 - No account or sign-up. Everything stays on your device.
 
 The ASVAB format is described publicly at officialasvab.com; the questions are original.
