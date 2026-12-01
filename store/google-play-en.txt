@@ -7,10 +7,10 @@ Short Description (79/80):
 ASVAB practice questions with explanations, timed mock exam and mistake review.
 
 Full Description (789/4,000):
-ASVAB Prep helps you practise for the ASVAB with 174 original questions.
+ASVAB Prep helps you practise for the ASVAB with 261 original questions.
 
 FEATURES
-- 174 original questions on arithmetic, math, word knowledge, paragraph comprehension, science, mechanical, electronics and auto topics
+- 261 original questions on arithmetic, math, word knowledge, paragraph comprehension, science, mechanical, electronics and auto topics
 - An explanation after every answer
 - Practice mode, a timed mock exam of 25 questions (one minute per question) and a pass mark of 72%
 - Mistake review: questions you missed are saved on your device and can be drilled again
