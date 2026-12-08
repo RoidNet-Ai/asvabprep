@@ -8,6 +8,7 @@ import 'core/answer_layout.dart';
 import 'core/questions.dart';
 import 'core/strings.dart';
 
+import 'features/settings/settings_page.dart';
 const seedColor = Color(0xFF33691E); // overridden per app
 const examLength = 25;
 const passRatio = 0.72; // 18/25
@@ -137,6 +138,11 @@ class _HomePageState extends State<HomePage> {
     final r = readiness();
     return Scaffold(
       appBar: AppBar(title: Text(s[widget.lang]!['app_name'] ?? 'Exam Prep'), actions: [
+          IconButton(
+            icon: const Icon(Icons.settings_outlined),
+            onPressed: () => Navigator.of(context).push(
+                MaterialPageRoute(builder: (_) => const RoidnetSettingsPage())),
+          ),
         TextButton(
           onPressed: () => widget.onLang(
               widget.lang == 'en' ? 'es' : (widget.lang == 'es' ? 'ar' : 'en')),
