@@ -68,14 +68,14 @@ adb shell input swipe 540 1800 540 700 400; sleep 2
 shot 05_sections
 see_text "locked"
 adb shell input swipe 540 700 540 1800 400; sleep 2
-tap_text "Practice"
+adb shell input tap 310 1900; sleep 3
 sleep 3
 shot 06_question
 # Answer the first choice (below the question text).
 adb shell input tap 540 1150; sleep 3
 shot 07_explanation
 adb shell input keyevent KEYCODE_BACK; sleep 3
-tap_text "Settings"
+adb shell input tap 810 2260; sleep 3
 sleep 3
 shot 08_settings
 see_text "Language"

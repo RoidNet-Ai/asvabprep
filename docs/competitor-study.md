@@ -19,7 +19,7 @@
    Fix here: every explanation is free, in the free tier too, and the
    listing/paywall say so.
 3. Paywall after only a few tests / tiny free tier, $9.99/week entry.
-   Fix here: 35% of every section free (165 of 485 questions), counts
+   Fix here: 35% of every section free (165 of 486 questions), counts
    shown per section, rewarded video opens +10 more, entry weekly price
    below every rival above.
 4. Pop-up ads interrupting answering. Fix here: banner above a slim
@@ -36,11 +36,11 @@
   pro_lifetime_discount $29.99.
 - Yearly matches the cheapest rival yearly while our free tier and
   free explanations beat theirs; lifetime undercuts every rival
-  lifetime ($49.99+). Content is 485 original questions across all
+  lifetime ($49.99+). Content is 486 original questions across all
   8 sections (Assembling Objects excluded: it needs figure items;
   stated honestly in the listing).
 
 ## Content counts (verified by test/free_tier_test.dart)
-Arithmetic 107, Math 105, Word knowledge 60, Paragraph 30,
-Science 57, Mechanical 48, Electronics 39, Auto 39 = 485 total.
+Arithmetic 108, Math 105, Word knowledge 60, Paragraph 30,
+Science 57, Mechanical 48, Electronics 39, Auto 39 = 486 total.
 Free (35% per section, cap 100): 37+36+21+10+19+16+13+13 = 165.
