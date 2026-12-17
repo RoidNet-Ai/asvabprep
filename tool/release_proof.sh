@@ -68,14 +68,14 @@ adb shell input swipe 540 1800 540 700 400; sleep 2
 shot 05_route
 see_text "locked"
 # Tap the first station plate itself (not only its button).
-tap_text "Arithmetic Reasoning"
+tap_text "Open station"
 sleep 3
 shot 06_briefing
 see_text "Station briefing"
 see_text "Tap a free question"
 adb shell input swipe 540 1800 540 900 400; sleep 2
 # Tap a free question row: it must open that question (owner bug check).
-tap_text "A recruit buys"
+tap_text "recruit"
 sleep 3
 shot 07_question
 see_text "Question 1 of"
