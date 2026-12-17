@@ -1,6 +1,6 @@
 ASVAB Prep 2027 is an independent study app for the ASVAB military
 entrance test. It is not affiliated with or endorsed by the U.S.
-Department of Defense or any branch of the armed forces. All 485
+Department of Defense or any branch of the armed forces. All 486
 practice questions are original, written for this app.
 
 Audience: people preparing for the ASVAB. No account, no sign-up, no

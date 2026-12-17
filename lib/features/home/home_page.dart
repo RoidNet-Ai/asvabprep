@@ -89,7 +89,7 @@ class HomePage extends ConsumerWidget {
           const SizedBox(height: 16),
           FilledButton.icon(
             icon: const Icon(Icons.timer_outlined),
-            label: Text('${l.mockExam} • ${l.mockSub(AppConfig.mockQuestionCount)}'),
+            label: Text('${l.mockExam} • ${AppConfig.mockQuestionCount}'),
             onPressed: () {
               final pool = FreeTier.openPool(rewarded, pro)..shuffle();
               context.push('/quiz',
