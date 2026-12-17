@@ -170,7 +170,9 @@ def ensure_offering(lookup, packages_map):
         if missing:
             write(f"attach {suf} to {lookup}/{lookup_key}",
                   f"/projects/{PID}/packages/{pkg['id']}/actions/attach_products",
-                  {"product_ids": missing})
+                  {"products": [{"product_id": m,
+                                  "eligibility_criteria": "all"}
+                                 for m in missing]})
     print("OFFERING", lookup, off["id"])
 
 ensure_offering("default", DEFAULT_PACKAGES)
