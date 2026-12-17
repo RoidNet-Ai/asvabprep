@@ -1,8 +1,8 @@
 {
   "@@locale": "ar",
   "appName": "ASVAB Prep",
-  "homeTitle": "ASVAB Prep 2027",
-  "heroTitle": "مهمتك: اجتز اختبار ASVAB",
+  "homeTitle": "ASVAB Prep Enlist Path 2027",
+  "heroTitle": "مهمتك: تدرّب لاختبار ASVAB",
   "heroSub": "اتبع مسار التجنيد محطة بعد محطة. شرح بسيط في كل خطوة.",
   "sectionsTitle": "الأقسام",
   "freeOf": "{free} من {total} مجانًا",
@@ -50,7 +50,7 @@
   "practice": "افتح المحطة",
   "disclaimer": "أسئلة تدريب أصلية. ليست مادة الاختبار الرسمية ولا علاقة لها بوزارة الدفاع الأمريكية. الأسئلة بالإنجليزية.",
   "onboarding1Title": "مسارك نحو التجنيد",
-  "onboarding1Body": "8 محطات: حساب ورياضيات وكلمات وقراءة وعلوم وميكانيكا وإلكترونيات وسيارات. محطة واحدة في كل مرة.",
+  "onboarding1Body": "9 محطات: حساب ورياضيات وكلمات وقراءة وعلوم وميكانيكا وإلكترونيات وسيارات وورشة. محطة واحدة في كل مرة.",
   "onboarding2Title": "إحاطة لكل إجابة",
   "onboarding2Body": "اضغط أي سؤال مجاني ليفتح. لكل إجابة شرح بسيط، مجانًا أو مع Pro.",
   "onboarding3Title": "ابدأ مجانًا واصعد في الرتبة",
@@ -105,6 +105,7 @@
   "sectionMechanical": "الفهم الميكانيكي",
   "sectionElectronics": "معلومات الإلكترونيات",
   "sectionAuto": "معلومات السيارات",
+  "sectionShop": "معلومات الورشة",
   "home": "المهمة",
   "adLabel": "إعلان",
   "freeQuestions": "{count} سؤالًا مجانيًا",
@@ -124,7 +125,7 @@
     }
   },
   "missionTag": "المهمة: التجنيد",
-  "routeTitle": "مسارك: 8 أقسام",
+  "routeTitle": "مسارك: 9 أقسام",
   "routeSub": "اضغط أي محطة لترى أسئلتها.",
   "station": "المحطة {number}",
   "@station": {

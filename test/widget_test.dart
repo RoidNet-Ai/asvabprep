@@ -33,9 +33,9 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('MISSION: ENLISTMENT'), findsOneWidget);
     await tester.scrollUntilVisible(
-        find.text('Your route: 8 sections'), 300);
+        find.text('Your route: 9 sections'), 300);
     await tester.pumpAndSettle();
-    expect(find.text('Your route: 8 sections'), findsOneWidget);
+    expect(find.text('Your route: 9 sections'), findsOneWidget);
     expect(find.textContaining('free'), findsWidgets);
   });
 
@@ -66,10 +66,10 @@ void main() {
     await tester.pumpWidget(
         await _app({'onboarding_done': true, 'locale': 'ar'}));
     await tester.pumpAndSettle();
-    await tester.scrollUntilVisible(find.text('مسارك: 8 أقسام'), 300);
+    await tester.scrollUntilVisible(find.text('مسارك: 9 أقسام'), 300);
     await tester.pumpAndSettle();
-    expect(find.text('مسارك: 8 أقسام'), findsOneWidget);
-    final dir = Directionality.of(tester.element(find.text('مسارك: 8 أقسام')));
+    expect(find.text('مسارك: 9 أقسام'), findsOneWidget);
+    final dir = Directionality.of(tester.element(find.text('مسارك: 9 أقسام')));
     expect(dir, TextDirection.rtl);
   });
 }

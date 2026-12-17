@@ -22,6 +22,7 @@ const _sectionIcons = <String, IconData>{
   'Mechanical': Icons.settings_suggest_outlined,
   'Electronics': Icons.electrical_services_outlined,
   'Auto': Icons.directions_car_outlined,
+  'Shop': Icons.handyman_outlined,
 };
 
 String sectionTitle(AppLocalizations l, String section) => switch (section) {
@@ -33,11 +34,12 @@ String sectionTitle(AppLocalizations l, String section) => switch (section) {
       'Mechanical' => l.sectionMechanical,
       'Electronics' => l.sectionElectronics,
       'Auto' => l.sectionAuto,
+      'Shop' => l.sectionShop,
       _ => section,
     };
 
 /// Home is a mission map, not a generic section list: a navy map panel
-/// with the shield badge and the dashed enlistment route, then the 8
+/// with the shield badge and the dashed enlistment route, then the 9
 /// stations on a vertical route line. Tapping a station plate anywhere
 /// opens its briefing with the question list.
 class HomePage extends ConsumerWidget {

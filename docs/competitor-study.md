@@ -19,7 +19,7 @@
    Fix here: every explanation is free, in the free tier too, and the
    listing/paywall say so.
 3. Paywall after only a few tests / tiny free tier, $9.99/week entry.
-   Fix here: 35% of every section free (165 of 486 questions), counts
+   Fix here: 35% of every section free (383 of 1104 questions after expansion), counts
    shown per section, rewarded video opens +10 more, entry weekly price
    below every rival above.
 4. Pop-up ads interrupting answering. Fix here: banner above a slim
@@ -36,11 +36,37 @@
   pro_lifetime_discount $29.99.
 - Yearly matches the cheapest rival yearly while our free tier and
   free explanations beat theirs; lifetime undercuts every rival
-  lifetime ($49.99+). Content is 486 original questions across all
-  8 sections (Assembling Objects excluded: it needs figure items;
-  stated honestly in the listing).
+  lifetime ($49.99+). Content after the 2026-12-17 expansion below:
+  1104 original questions across 9 sections (Assembling Objects
+  excluded: it needs figure items; stated honestly in the listing).
 
-## Content counts (verified by test/free_tier_test.dart)
+## Content counts before expansion (superseded, see update below)
 Arithmetic 108, Math 105, Word knowledge 60, Paragraph 30,
 Science 57, Mechanical 48, Electronics 39, Auto 39 = 486 total.
 Free (35% per section, cap 100): 37+36+21+10+19+16+13+13 = 165.
+
+## Update 2026-12-17 (owner order: more questions, higher quality)
+Fresh check of rival listings/reviews (ABC, ASVAB Practice Test 2026,
+ASVAB Test Prep 2026, ASVAB Mastery, ExamReady) confirms the same gaps:
+wrong answer keys (especially electronics/math), explanations locked
+behind Pro or restating the answer, paid content still locked after
+purchase, hard-to-cancel subscriptions, and questions called
+unrepresentative. Search terms rivals target: asvab, afqt, military,
+army, navy, arithmetic, mechanical, electronics, science, vocabulary,
+shop. The official ASVAB has 10 CAT subtests; AFQT uses Arithmetic
+Reasoning, Mathematics Knowledge, Word Knowledge and Paragraph
+Comprehension.
+
+Response in v1.3.0+4: bank grown 486 -> 1104 original questions and a
+new ninth section, Shop Information, added (Assembling Objects still
+excluded honestly, it needs figures). Every new numeric item is
+computed so key and worked explanation cannot disagree; every fact
+item explains what each wrong choice describes; paragraph items mix
+main idea, detail, inference and purpose. Free tier stays 35% per
+section (383 free), explanations free for everyone, restore purchase
+in paywall/settings, no pass/enlistment promise, clear non-affiliation
+with the U.S. Department of Defense.
+
+Counts after: Arithmetic 198, Math 195, Word knowledge 126,
+Paragraph 70, Science 123, Mechanical 114, Electronics 105, Auto 95,
+Shop 78 = 1104. Free: 69+68+44+24+43+39+36+33+27 = 383.

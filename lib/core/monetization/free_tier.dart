@@ -21,6 +21,7 @@ class FreeTier {
     'Mechanical',
     'Electronics',
     'Auto',
+    'Shop',
   ];
 
   /// Bank indexes of one section, in bank order.

@@ -3,8 +3,9 @@ import 'package:flutter/foundation.dart';
 /// The AdMob identifiers this app is wired to.
 ///
 /// STATUS 2026-12-17: no AdMob app record exists for asvabprep yet on
-/// account pub-1953373847953177 (verified by the read-only AdMob audit,
-/// ykstytdeneme run 49981689963: 100 apps, no asvabprep), and the AdMob
+/// account pub-1953373847953177 (fresh read-only audit ykstytdeneme
+/// run 50023038046: 111 apps, no asvabprep; create attempt run
+/// 50023515004 still returns 403 PERMISSION_DENIED), and the AdMob
 /// API create methods are blocked account-wide with 403 PERMISSION_DENIED
 /// (known limited-access gate). The owner creates the two app records
 /// (Android + iOS, name "asvabprep") with the five standard units each in

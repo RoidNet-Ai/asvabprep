@@ -33,7 +33,7 @@ jobs:
           flutter-version: 3.50.3
           cache: true
       - run: flutter pub get
-      - run: flutter test test/owner_rules_guard_test.dart test/free_tier_test.dart test/widget_test.dart
+      - run: flutter test test/owner_rules_guard_test.dart test/free_tier_test.dart test/bank_test.dart test/bank_quality_test.dart test/answer_length_test.dart test/answer_layout_test.dart test/widget_test.dart
       - name: Prepare Android signing (org secrets if present)
         env:
           KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
@@ -107,4 +107,4 @@ jobs:
           VERSION=$(grep '^version:' pubspec.yaml | awk '{print $2}')
           SEND_PATH="asvabprep-v${VERSION}.apk"
           cp build/app/outputs/flutter-apk/app-release.apk "$SEND_PATH"
-          python .github/scripts/send_to_telegram.py "$SEND_PATH" "🚀 asvabprep v${VERSION} — هوية عسكرية جديدة: خريطة مهمة ومسار تجنيد، محطات مرقّمة، اضغط أي سؤال مجاني ليفتح، أيقونة درع ونجمة. جرّبها."
+          python .github/scripts/send_to_telegram.py "$SEND_PATH" "🚀 asvabprep v${VERSION} — 1104 سؤال أصلي في 9 أقسام (أضفنا قسم الورشة)، 383 مجانيًا وكل شرح مجاني. جرّبها."

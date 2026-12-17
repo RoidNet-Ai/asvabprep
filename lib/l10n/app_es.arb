@@ -1,8 +1,8 @@
 {
   "@@locale": "es",
   "appName": "ASVAB Prep",
-  "homeTitle": "ASVAB Prep 2027",
-  "heroTitle": "Tu misión: aprueba el ASVAB",
+  "homeTitle": "ASVAB Prep Enlist Path 2027",
+  "heroTitle": "Tu misión: entrena para el ASVAB",
   "heroSub": "Sigue la ruta de alistamiento, estación por estación. Una explicación simple en cada paso.",
   "sectionsTitle": "Secciones",
   "freeOf": "{free} de {total} gratis",
@@ -50,7 +50,7 @@
   "practice": "Abrir estación",
   "disclaimer": "Preguntas de práctica originales. No es material oficial del examen ni está afiliado al Departamento de Defensa de EE. UU. Las preguntas están en inglés.",
   "onboarding1Title": "Tu ruta al alistamiento",
-  "onboarding1Body": "8 estaciones: aritmética, matemáticas, palabras, lectura, ciencia, mecánica, electrónica y autos. Una estación a la vez.",
+  "onboarding1Body": "9 estaciones: aritmética, matemáticas, palabras, lectura, ciencia, mecánica, electrónica, autos y taller. Una estación a la vez.",
   "onboarding2Title": "Un informe para cada respuesta",
   "onboarding2Body": "Toca cualquier pregunta gratis para abrirla. Cada respuesta tiene una explicación simple, gratis o Pro.",
   "onboarding3Title": "Empieza gratis, sube de rango",
@@ -105,6 +105,7 @@
   "sectionMechanical": "Comprensión mecánica",
   "sectionElectronics": "Información electrónica",
   "sectionAuto": "Información de autos",
+  "sectionShop": "Información de taller",
   "home": "Misión",
   "adLabel": "Anuncio",
   "freeQuestions": "{count} preguntas gratis",
@@ -124,7 +125,7 @@
     }
   },
   "missionTag": "MISIÓN: ALISTAMIENTO",
-  "routeTitle": "Tu ruta: 8 secciones",
+  "routeTitle": "Tu ruta: 9 secciones",
   "routeSub": "Toca una estación para ver sus preguntas.",
   "station": "Estación {number}",
   "@station": {
