@@ -1,0 +1,4 @@
+// AdMob application id: empty until the owner creates the asvabprep
+// AdMob app record (API create is blocked account-wide, 403). Fill the
+// real ca-app-pub id here and in lib/core/ads/ad_config.dart together.
+ADMOB_APP_ID =

@@ -1,0 +1,126 @@
+{
+  "@@locale": "en",
+  "appName": "ASVAB Prep",
+  "homeTitle": "ASVAB Prep 2027",
+  "heroTitle": "Pass your ASVAB with confidence",
+  "heroSub": "Practice every section. Simple explanations. No surprises.",
+  "sectionsTitle": "Sections",
+  "freeOf": "{free} of {total} free",
+  "@freeOf": {
+    "placeholders": {
+      "free": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "lockedCount": "{count} locked",
+  "@lockedCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "allOpen": "All questions open",
+  "watchAd": "Watch a video, open +10 questions",
+  "adUnavailable": "Video ads are not ready yet. Please try again later.",
+  "adUnlocked": "+10 questions opened in this section",
+  "mockExam": "Timed mock exam",
+  "mockSub": "{count} questions, like the real test pace",
+  "@mockSub": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "mistakes": "Review my mistakes",
+  "mistakesSub": "{count} questions to fix",
+  "@mistakesSub": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "noMistakes": "No mistakes yet. Great work!",
+  "practice": "Practice",
+  "disclaimer": "Original practice questions. Not official exam material and not affiliated with the U.S. Department of Defense. Questions are in English.",
+  "onb1Title": "Every ASVAB section",
+  "onb1Body": "Arithmetic, math, words, reading, science, mechanical, electronics, and auto. One clear step at a time.",
+  "onb2Title": "Learn from every answer",
+  "onb2Body": "Each question has a simple explanation, free or Pro. No locked explanations.",
+  "onb3Title": "Start free, upgrade anytime",
+  "onb3Body": "A big free part in every section. Watch a video to open 10 more, or go Pro for everything and no ads.",
+  "next": "Next",
+  "start": "Start",
+  "skip": "Skip",
+  "finish": "Finish",
+  "correct": "Correct!",
+  "wrongAnswer": "Not quite",
+  "score": "Your score",
+  "passed": "Passed",
+  "notYet": "Not yet. Keep going!",
+  "restart": "Back to home",
+  "timeLeft": "Time left",
+  "questionOf": "Question {current} of {total}",
+  "@questionOf": {
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "paywallTitle": "Go Pro, open everything",
+  "paywallSub": "All questions in every section, timed mocks, and no ads. Explanations stay free for everyone.",
+  "discountTitle": "Wait, a special offer",
+  "discountSub": "A lower price for the same Pro. This offer shows once.",
+  "weekly": "Weekly",
+  "monthly": "Monthly",
+  "yearly": "Yearly",
+  "lifetime": "Lifetime",
+  "bestValue": "Best value",
+  "restore": "Restore purchase",
+  "close": "Close",
+  "plansUnavailable": "Plans are not available right now. Check your connection and try again.",
+  "purchaseFailed": "Purchase did not finish. Please try again.",
+  "proActive": "Pro is active. Everything is open and ads are off.",
+  "terms": "Terms of Use",
+  "privacy": "Privacy Policy",
+  "settings": "Settings",
+  "language": "Language",
+  "goPro": "Go Pro",
+  "proOn": "Pro active",
+  "sectionArithmetic": "Arithmetic Reasoning",
+  "sectionMath": "Mathematics Knowledge",
+  "sectionWord": "Word Knowledge",
+  "sectionParagraph": "Paragraph Comprehension",
+  "sectionScience": "General Science",
+  "sectionMechanical": "Mechanical Comprehension",
+  "sectionElectronics": "Electronics Information",
+  "sectionAuto": "Auto Information",
+  "home": "Home",
+  "adLabel": "Ad",
+  "freeQuestions": "{count} free questions",
+  "@freeQuestions": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "totalQuestions": "{count} questions in all",
+  "@totalQuestions": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  }
+}

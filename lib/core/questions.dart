@@ -1,3 +1,5 @@
+import 'extra_questions.dart';
+
 /// Original ASVAB-style practice questions written for this app.
 /// Domains: Arithmetic Reasoning, Word Knowledge, Paragraph
 /// Comprehension, Mathematics Knowledge, General Science. The ASVAB
@@ -12,7 +14,7 @@ class Q {
   final String why;
 }
 
-const bank = <Q>[
+const _coreBank = <Q>[
   Q('Arithmetic', 'A recruit buys 3 packs of socks at \$4.50 each. Total cost?',
       ['\$12.50', '\$13.50', '\$14.50', '\$15.00'],
       1, '3 packs x \$4.50 each = \$13.50 total.'),
@@ -797,3 +799,6 @@ const bank = <Q>[
       ['36', '26', '42', '35'],
       0, '5 + 2 = 7; 6 x 7 = 42; minus 6 = 36. The answer is 36.'),
 ];
+
+/// The full bank: the original questions plus the balancing additions.
+final List<Q> bank = [..._coreBank, ...extraBank];

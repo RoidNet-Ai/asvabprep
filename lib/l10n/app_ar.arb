@@ -1,0 +1,126 @@
+{
+  "@@locale": "ar",
+  "appName": "ASVAB Prep",
+  "homeTitle": "ASVAB Prep 2027",
+  "heroTitle": "اجتز اختبار ASVAB بثقة",
+  "heroSub": "تدرّب على كل قسم. شرح بسيط. بلا مفاجآت.",
+  "sectionsTitle": "الأقسام",
+  "freeOf": "{free} من {total} مجانًا",
+  "@freeOf": {
+    "placeholders": {
+      "free": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "lockedCount": "{count} مقفل",
+  "@lockedCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "allOpen": "كل الأسئلة مفتوحة",
+  "watchAd": "شاهد فيديو وافتح +10 أسئلة",
+  "adUnavailable": "إعلانات الفيديو ليست جاهزة بعد. حاول لاحقًا.",
+  "adUnlocked": "تم فتح +10 أسئلة في هذا القسم",
+  "mockExam": "اختبار تجريبي بوقت",
+  "mockSub": "{count} سؤالًا بسرعة الاختبار الحقيقي",
+  "@mockSub": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "mistakes": "راجع أخطائي",
+  "mistakesSub": "{count} سؤالًا يحتاج إصلاحًا",
+  "@mistakesSub": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "noMistakes": "لا أخطاء بعد. عمل رائع!",
+  "practice": "تدريب",
+  "disclaimer": "أسئلة تدريب أصلية. ليست مادة الاختبار الرسمية ولا علاقة لها بوزارة الدفاع الأمريكية. الأسئلة بالإنجليزية.",
+  "onb1Title": "كل أقسام ASVAB",
+  "onb1Body": "حساب ورياضيات وكلمات وقراءة وعلوم وميكانيكا وإلكترونيات وسيارات. خطوة واضحة في كل مرة.",
+  "onb2Title": "تعلّم من كل إجابة",
+  "onb2Body": "لكل سؤال شرح بسيط، مجانًا أو مع Pro. الشرح ليس مقفلًا أبدًا.",
+  "onb3Title": "ابدأ مجانًا وطوّر متى شئت",
+  "onb3Body": "جزء مجاني كبير في كل قسم. شاهد فيديو لتفتح 10 أسئلة إضافية، أو اشترك في Pro لفتح كل شيء وبلا إعلانات.",
+  "next": "التالي",
+  "start": "ابدأ",
+  "skip": "تخطي",
+  "finish": "إنهاء",
+  "correct": "صحيح!",
+  "wrongAnswer": "ليس تمامًا",
+  "score": "نتيجتك",
+  "passed": "ناجح",
+  "notYet": "ليس بعد. واصل!",
+  "restart": "عودة للرئيسية",
+  "timeLeft": "الوقت المتبقي",
+  "questionOf": "السؤال {current} من {total}",
+  "@questionOf": {
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "paywallTitle": "اشترك في Pro وافتح كل شيء",
+  "paywallSub": "كل الأسئلة في كل قسم واختبارات بوقت وبلا إعلانات. الشرح يبقى مجانيًا للجميع.",
+  "discountTitle": "انتظر، عرض خاص",
+  "discountSub": "سعر أقل لنفس Pro. يظهر هذا العرض مرة واحدة.",
+  "weekly": "أسبوعي",
+  "monthly": "شهري",
+  "yearly": "سنوي",
+  "lifetime": "مدى الحياة",
+  "bestValue": "أفضل قيمة",
+  "restore": "استعادة الشراء",
+  "close": "إغلاق",
+  "plansUnavailable": "الخطط غير متاحة الآن. تحقق من الاتصال وحاول مجددًا.",
+  "purchaseFailed": "لم يكتمل الشراء. حاول مجددًا.",
+  "proActive": "Pro مفعّل. كل شيء مفتوح والإعلانات متوقفة.",
+  "terms": "شروط الاستخدام",
+  "privacy": "سياسة الخصوصية",
+  "settings": "الإعدادات",
+  "language": "اللغة",
+  "goPro": "اشترك في Pro",
+  "proOn": "Pro مفعّل",
+  "sectionArithmetic": "الاستدلال الحسابي",
+  "sectionMath": "معرفة الرياضيات",
+  "sectionWord": "معرفة الكلمات",
+  "sectionParagraph": "فهم الفقرات",
+  "sectionScience": "العلوم العامة",
+  "sectionMechanical": "الفهم الميكانيكي",
+  "sectionElectronics": "معلومات الإلكترونيات",
+  "sectionAuto": "معلومات السيارات",
+  "home": "الرئيسية",
+  "adLabel": "إعلان",
+  "freeQuestions": "{count} سؤالًا مجانيًا",
+  "@freeQuestions": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "totalQuestions": "{count} سؤالًا في الكل",
+  "@totalQuestions": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  }
+}

@@ -1,0 +1,126 @@
+{
+  "@@locale": "es",
+  "appName": "ASVAB Prep",
+  "homeTitle": "ASVAB Prep 2027",
+  "heroTitle": "Aprueba tu ASVAB con confianza",
+  "heroSub": "Practica cada sección. Explicaciones simples. Sin sorpresas.",
+  "sectionsTitle": "Secciones",
+  "freeOf": "{free} de {total} gratis",
+  "@freeOf": {
+    "placeholders": {
+      "free": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "lockedCount": "{count} bloqueadas",
+  "@lockedCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "allOpen": "Todas las preguntas abiertas",
+  "watchAd": "Mira un video y abre +10 preguntas",
+  "adUnavailable": "Los anuncios de video aún no están listos. Inténtalo más tarde.",
+  "adUnlocked": "+10 preguntas abiertas en esta sección",
+  "mockExam": "Examen simulado con tiempo",
+  "mockSub": "{count} preguntas, al ritmo del examen real",
+  "@mockSub": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "mistakes": "Repasar mis errores",
+  "mistakesSub": "{count} preguntas por corregir",
+  "@mistakesSub": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "noMistakes": "Sin errores aún. ¡Buen trabajo!",
+  "practice": "Práctica",
+  "disclaimer": "Preguntas de práctica originales. No es material oficial del examen ni está afiliado al Departamento de Defensa de EE. UU. Las preguntas están en inglés.",
+  "onb1Title": "Cada sección del ASVAB",
+  "onb1Body": "Aritmética, matemáticas, palabras, lectura, ciencias, mecánica, electrónica y autos. Un paso claro a la vez.",
+  "onb2Title": "Aprende de cada respuesta",
+  "onb2Body": "Cada pregunta tiene una explicación simple, gratis o Pro. Sin explicaciones bloqueadas.",
+  "onb3Title": "Empieza gratis, mejora cuando quieras",
+  "onb3Body": "Una gran parte gratis en cada sección. Mira un video para abrir 10 más, o pasa a Pro para todo y sin anuncios.",
+  "next": "Siguiente",
+  "start": "Empezar",
+  "skip": "Saltar",
+  "finish": "Terminar",
+  "correct": "¡Correcto!",
+  "wrongAnswer": "No exactamente",
+  "score": "Tu puntuación",
+  "passed": "Aprobado",
+  "notYet": "Aún no. ¡Sigue así!",
+  "restart": "Volver al inicio",
+  "timeLeft": "Tiempo restante",
+  "questionOf": "Pregunta {current} de {total}",
+  "@questionOf": {
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "paywallTitle": "Pasa a Pro y abre todo",
+  "paywallSub": "Todas las preguntas de cada sección, exámenes con tiempo y sin anuncios. Las explicaciones siguen gratis para todos.",
+  "discountTitle": "Espera, una oferta especial",
+  "discountSub": "Un precio más bajo por el mismo Pro. Esta oferta se muestra una vez.",
+  "weekly": "Semanal",
+  "monthly": "Mensual",
+  "yearly": "Anual",
+  "lifetime": "De por vida",
+  "bestValue": "Mejor valor",
+  "restore": "Restaurar compra",
+  "close": "Cerrar",
+  "plansUnavailable": "Los planes no están disponibles ahora. Revisa tu conexión e inténtalo de nuevo.",
+  "purchaseFailed": "La compra no terminó. Inténtalo de nuevo.",
+  "proActive": "Pro está activo. Todo está abierto y sin anuncios.",
+  "terms": "Términos de uso",
+  "privacy": "Política de privacidad",
+  "settings": "Ajustes",
+  "language": "Idioma",
+  "goPro": "Pasar a Pro",
+  "proOn": "Pro activo",
+  "sectionArithmetic": "Razonamiento aritmético",
+  "sectionMath": "Conocimiento matemático",
+  "sectionWord": "Conocimiento de palabras",
+  "sectionParagraph": "Comprensión de párrafos",
+  "sectionScience": "Ciencias generales",
+  "sectionMechanical": "Comprensión mecánica",
+  "sectionElectronics": "Información electrónica",
+  "sectionAuto": "Información de autos",
+  "home": "Inicio",
+  "adLabel": "Anuncio",
+  "freeQuestions": "{count} preguntas gratis",
+  "@freeQuestions": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "totalQuestions": "{count} preguntas en total",
+  "@totalQuestions": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  }
+}
