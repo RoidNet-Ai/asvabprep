@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../core/billing/billing.dart';
 import '../../core/state/app_state.dart';
+import '../../core/widgets/mission_ui.dart';
 import '../../core/widgets/roidnet_settings_section.dart';
 import '../../l10n/app_localizations.dart';
 
@@ -20,8 +21,26 @@ class SettingsPage extends ConsumerWidget {
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
+          Material(
+            color: MissionColors.navy,
+            shape: cutShape(cut: 20),
+            clipBehavior: Clip.antiAlias,
+            child: MissionMap(
+              child: Padding(
+                padding: const EdgeInsets.all(16),
+                child: Row(children: [
+                  const ShieldBadge(size: 44),
+                  const SizedBox(width: 12),
+                  StencilTag(text: l.missionTag),
+                  const Spacer(),
+                  const RankChevrons(count: 2, width: 36),
+                ]),
+              ),
+            ),
+          ),
+          const SizedBox(height: 14),
           ListTile(
-            leading: const Icon(Icons.workspace_premium_outlined),
+            leading: const Icon(Icons.military_tech_outlined),
             title: Text(pro ? l.proOn : l.goPro),
             subtitle: pro ? Text(l.proActive) : null,
             trailing: const Icon(Icons.chevron_right),

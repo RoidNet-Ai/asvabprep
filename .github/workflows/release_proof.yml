@@ -107,4 +107,4 @@ jobs:
           VERSION=$(grep '^version:' pubspec.yaml | awk '{print $2}')
           SEND_PATH="asvabprep-v${VERSION}.apk"
           cp build/app/outputs/flutter-apk/app-release.apk "$SEND_PATH"
-          python .github/scripts/send_to_telegram.py "$SEND_PATH" "🚀 asvabprep v${VERSION} — كل الأقسام، مجاني 35% لكل قسم، شرح مجاني دائمًا، نافذة شراء + خصم، أيقونة جديدة. جرّبها."
+          python .github/scripts/send_to_telegram.py "$SEND_PATH" "🚀 asvabprep v${VERSION} — هوية عسكرية جديدة: خريطة مهمة ومسار تجنيد، محطات مرقّمة، اضغط أي سؤال مجاني ليفتح، أيقونة درع ونجمة. جرّبها."

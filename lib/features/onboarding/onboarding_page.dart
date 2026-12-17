@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../core/billing/billing.dart';
 import '../../core/state/app_state.dart';
+import '../../core/widgets/mission_ui.dart';
 import '../../l10n/app_localizations.dart';
 
 /// Three simple pages, one idea per page. Finishing shows the paywall
@@ -39,17 +40,19 @@ class _OnboardingPageState extends ConsumerState<OnboardingPage> {
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context)!;
     final pages = [
-      (Icons.grid_view_outlined, l.onboarding1Title, l.onboarding1Body),
-      (Icons.lightbulb_outline, l.onboarding2Title, l.onboarding2Body),
-      (Icons.workspace_premium_outlined, l.onboarding3Title, l.onboarding3Body),
+      (Icons.map_outlined, l.onboarding1Title, l.onboarding1Body),
+      (Icons.assignment_outlined, l.onboarding2Title, l.onboarding2Body),
+      (Icons.military_tech_outlined, l.onboarding3Title, l.onboarding3Body),
     ];
     return Scaffold(
-      body: SafeArea(
+      backgroundColor: MissionColors.navy,
+      body: MissionMap(
+        child: SafeArea(
         child: Column(
           children: [
             Align(
               alignment: AlignmentDirectional.centerEnd,
-              child: TextButton(onPressed: _finish, child: Text(l.skip)),
+              child: TextButton(onPressed: _finish, style: TextButton.styleFrom(foregroundColor: MissionColors.goldBright), child: Text(l.skip)),
             ),
             Expanded(
               child: PageView.builder(
@@ -61,20 +64,25 @@ class _OnboardingPageState extends ConsumerState<OnboardingPage> {
                   child: Column(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
-                      CircleAvatar(
-                        radius: 52,
-                        backgroundColor: const Color(0xFF1B2A6B),
-                        child: Icon(pages[i].$1,
-                            size: 52, color: const Color(0xFFF2A900)),
-                      ),
+                      const ShieldBadge(size: 92),
+                      const SizedBox(height: 14),
+                      Icon(pages[i].$1,
+                          size: 40, color: MissionColors.goldBright),
                       const SizedBox(height: 28),
                       Text(pages[i].$2,
                           textAlign: TextAlign.center,
-                          style: Theme.of(context).textTheme.headlineSmall),
+                          style: const TextStyle(
+                              color: MissionColors.paper,
+                              fontSize: 28,
+                              fontWeight: FontWeight.w900)),
                       const SizedBox(height: 12),
                       Text(pages[i].$3,
                           textAlign: TextAlign.center,
-                          style: Theme.of(context).textTheme.bodyLarge),
+                          style: TextStyle(
+                              color: MissionColors.paper
+                                  .withValues(alpha: 0.88),
+                              fontSize: 18,
+                              height: 1.45)),
                     ],
                   ),
                 ),
@@ -84,15 +92,14 @@ class _OnboardingPageState extends ConsumerState<OnboardingPage> {
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
                 for (var i = 0; i < pages.length; i++)
-                  Container(
-                    margin: const EdgeInsets.all(4),
-                    width: i == _page ? 22 : 9,
-                    height: 9,
-                    decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(5),
-                      color: i == _page
-                          ? const Color(0xFFF2A900)
-                          : Colors.grey.shade400,
+                  Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 6),
+                    child: RankChevrons(
+                      count: i + 1,
+                      width: 34,
+                      color: i <= _page
+                          ? MissionColors.goldBright
+                          : MissionColors.paper.withValues(alpha: 0.3),
                     ),
                   ),
               ],
@@ -102,6 +109,11 @@ class _OnboardingPageState extends ConsumerState<OnboardingPage> {
               child: SizedBox(
                 width: double.infinity,
                 child: FilledButton(
+                  style: FilledButton.styleFrom(
+                    backgroundColor: MissionColors.gold,
+                    foregroundColor: MissionColors.navy,
+                    padding: const EdgeInsets.symmetric(vertical: 16),
+                  ),
                   onPressed: () {
                     if (_page == pages.length - 1) {
                       _finish();
@@ -116,6 +128,7 @@ class _OnboardingPageState extends ConsumerState<OnboardingPage> {
               ),
             ),
           ],
+        ),
         ),
       ),
     );
