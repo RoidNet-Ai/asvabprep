@@ -16,8 +16,8 @@ List<Q> _fromFacts(String domain, List<(String, String)> facts, String stem) {
       facts[(i + 7) % facts.length].$2,
       facts[(i + 13) % facts.length].$2,
     ];
-    out.add(Q(domain, stem.replaceAll('{term}', term),
-        [meaning, ...wrong], 0, '$term: $meaning.'));
+    out.add(Q(domain, stem.replaceAll('{term}', term), [meaning, ...wrong], 0,
+        '$term means: $meaning. Remember this fact for the test.'));
   }
   return out;
 }
@@ -25,7 +25,7 @@ List<Q> _fromFacts(String domain, List<(String, String)> facts, String stem) {
 const _wordFacts = <(String, String)>[
   ('DILIGENT', 'hard-working and careful'),
   ('OBSCURE', 'hard to see or understand'),
-  ('VIVID', 'bright and clear'),
+  ('LUCID', 'clear and easy to understand'),
   ('HASTY', 'done too quickly'),
   ('MODEST', 'not proud or showy'),
   ('RIGID', 'stiff and not bending'),

@@ -39,9 +39,9 @@ class _OnboardingPageState extends ConsumerState<OnboardingPage> {
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context)!;
     final pages = [
-      (Icons.grid_view_outlined, l.onb1Title, l.onb1Body),
-      (Icons.lightbulb_outline, l.onb2Title, l.onb2Body),
-      (Icons.workspace_premium_outlined, l.onb3Title, l.onb3Body),
+      (Icons.grid_view_outlined, l.onboarding1Title, l.onboarding1Body),
+      (Icons.lightbulb_outline, l.onboarding2Title, l.onboarding2Body),
+      (Icons.workspace_premium_outlined, l.onboarding3Title, l.onboarding3Body),
     ];
     return Scaffold(
       body: SafeArea(
