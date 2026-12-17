@@ -9,13 +9,18 @@ import '../../core/answer_layout.dart';
 import '../../core/config/app_config.dart';
 import '../../core/questions.dart';
 import '../../core/state/app_state.dart';
+import '../../core/widgets/mission_ui.dart';
 import '../../l10n/app_localizations.dart';
 import '../home/home_page.dart' show sectionTitle;
 
 class QuizArgs {
-  const QuizArgs({required this.indexes, required this.mock});
+  const QuizArgs({required this.indexes, required this.mock, this.startAt = 0});
   final List<int> indexes;
   final bool mock;
+
+  /// Position inside [indexes] to open first, so tapping a question in
+  /// the station briefing opens exactly that question.
+  final int startAt;
 }
 
 class QuizPage extends ConsumerStatefulWidget {
@@ -26,7 +31,7 @@ class QuizPage extends ConsumerStatefulWidget {
 }
 
 class _QuizPageState extends ConsumerState<QuizPage> {
-  int _i = 0;
+  late int _i;
   int _correct = 0;
   int? _picked;
   late int _left;
@@ -35,6 +40,7 @@ class _QuizPageState extends ConsumerState<QuizPage> {
   @override
   void initState() {
     super.initState();
+    _i = widget.args.startAt.clamp(0, widget.args.indexes.length);
     _left = widget.args.indexes.length * AppConfig.mockSecondsPerQuestion;
     if (widget.args.mock) {
       _timer = Timer.periodic(const Duration(seconds: 1), (_) {
@@ -76,7 +82,15 @@ class _QuizPageState extends ConsumerState<QuizPage> {
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
-          Chip(label: Text(sectionTitle(l, q.domain))),
+          Row(children: [
+            StencilTag(
+              text: sectionTitle(l, q.domain).toUpperCase(),
+              background: MissionColors.olive,
+              foreground: Colors.white,
+            ),
+            const Spacer(),
+            const RankChevrons(count: 2, color: MissionColors.olive, width: 34),
+          ]),
           const SizedBox(height: 12),
           // Questions stay in English (the real ASVAB is in English).
           Directionality(
@@ -86,13 +100,12 @@ class _QuizPageState extends ConsumerState<QuizPage> {
           const SizedBox(height: 16),
           for (var c = 0; c < q.choices.length; c++) _choice(q, c, bankIndex),
           if (_picked != null && !widget.args.mock) ...[
-            Card(
+            MissionPlate(
               color: _picked == q.answer
                   ? scheme.secondaryContainer
                   : scheme.errorContainer,
-              child: Padding(
-                padding: const EdgeInsets.all(14),
-                child: Column(
+              padding: const EdgeInsets.all(14),
+              child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(_picked == q.answer ? l.correct : l.wrongAnswer,
@@ -105,7 +118,6 @@ class _QuizPageState extends ConsumerState<QuizPage> {
                     ),
                   ],
                 ),
-              ),
             ),
             const SizedBox(height: 12),
           ],
@@ -132,7 +144,7 @@ class _QuizPageState extends ConsumerState<QuizPage> {
   Widget _choice(Q q, int c, int bankIndex) {
     Color? bg;
     if (_picked != null && !widget.args.mock) {
-      if (c == q.answer) bg = Colors.green.shade100;
+      if (c == q.answer) bg = const Color(0xFFDCE5C8);
       if (c == _picked && _picked != q.answer) bg = Colors.red.shade100;
     }
     return Padding(
@@ -140,6 +152,12 @@ class _QuizPageState extends ConsumerState<QuizPage> {
       child: ElevatedButton(
         style: ElevatedButton.styleFrom(
           backgroundColor: bg,
+          foregroundColor: MissionColors.ink,
+          elevation: 0,
+          shape: cutShape(
+            cut: 12,
+            side: const BorderSide(color: MissionColors.olive, width: 1.4),
+          ),
           padding: const EdgeInsets.symmetric(vertical: 16, horizontal: 14),
         ),
         onPressed: _picked != null
@@ -152,11 +170,33 @@ class _QuizPageState extends ConsumerState<QuizPage> {
                 }),
         child: Align(
           alignment: Alignment.centerLeft,
-          child: Directionality(
-            textDirection: TextDirection.ltr,
-            child: Text(q.choices[c],
-                style: const TextStyle(fontSize: 17)),
-          ),
+          child: Row(children: [
+            Container(
+              width: 30,
+              height: 30,
+              decoration: ShapeDecoration(
+                color: MissionColors.navy,
+                shape: cutShape(cut: 8),
+              ),
+              alignment: Alignment.center,
+              child: Text(
+                'ABCD'[c],
+                style: const TextStyle(
+                  color: MissionColors.goldBright,
+                  fontWeight: FontWeight.w900,
+                ),
+              ),
+            ),
+            const SizedBox(width: 12),
+            Expanded(
+              child: Directionality(
+                textDirection: TextDirection.ltr,
+                child: Text(q.choices[c],
+                    style: const TextStyle(
+                        fontSize: 17, fontWeight: FontWeight.bold)),
+              ),
+            ),
+          ]),
         ),
       ),
     );
@@ -174,8 +214,9 @@ class _QuizPageState extends ConsumerState<QuizPage> {
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              Icon(passed ? Icons.emoji_events_outlined : Icons.school_outlined,
-                  size: 64, color: const Color(0xFFF2A900)),
+              const ShieldBadge(size: 84),
+              const SizedBox(height: 10),
+              const RankChevrons(count: 3, width: 52),
               const SizedBox(height: 16),
               Text('$_correct / $total',
                   style: const TextStyle(
@@ -188,7 +229,7 @@ class _QuizPageState extends ConsumerState<QuizPage> {
                     style: TextStyle(
                         fontSize: 22,
                         fontWeight: FontWeight.bold,
-                        color: passed ? Colors.green : Colors.orange)),
+                        color: passed ? MissionColors.oliveDark : MissionColors.gold)),
               ],
               const SizedBox(height: 24),
               FilledButton(

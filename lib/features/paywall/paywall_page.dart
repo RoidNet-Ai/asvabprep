@@ -6,6 +6,7 @@ import 'package:url_launcher/url_launcher.dart';
 import '../../core/billing/billing.dart';
 import '../../core/billing/store.dart';
 import '../../core/config/app_config.dart';
+import '../../core/widgets/mission_ui.dart';
 import '../../l10n/app_localizations.dart';
 
 /// Paywall with real store prices only. Closing the first paywall opens
@@ -57,8 +58,34 @@ class PaywallPage extends ConsumerWidget {
       body: ListView(
         padding: const EdgeInsets.all(20),
         children: [
-          const Icon(Icons.star, color: Color(0xFFF2A900), size: 48),
-          const SizedBox(height: 12),
+          Material(
+            color: MissionColors.navy,
+            shape: cutShape(cut: 24),
+            clipBehavior: Clip.antiAlias,
+            child: MissionMap(
+              child: Padding(
+                padding: const EdgeInsets.all(18),
+                child: Row(children: [
+                  const ShieldBadge(size: 56),
+                  const SizedBox(width: 14),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        StencilTag(
+                            text: discount
+                                ? l.discountTitle.toUpperCase()
+                                : l.missionTag),
+                        const SizedBox(height: 8),
+                        const RankChevrons(count: 3, width: 42),
+                      ],
+                    ),
+                  ),
+                ]),
+              ),
+            ),
+          ),
+          const SizedBox(height: 16),
           Text(discount ? l.discountSub : l.paywallSub,
               style: Theme.of(context).textTheme.bodyLarge),
           const SizedBox(height: 20),
@@ -141,19 +168,12 @@ class _PlanCard extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final scheme = Theme.of(context).colorScheme;
-    return Card(
-      color: best ? scheme.primaryContainer : null,
-      child: ListTile(
-        title: Row(children: [
-          Text(label, style: Theme.of(context).textTheme.titleMedium),
-          if (best) ...[
-            const SizedBox(width: 8),
-            Chip(label: Text(bestLabel)),
-          ],
-        ]),
-        trailing: Text(plan.priceString,
-            style: Theme.of(context).textTheme.titleLarge),
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 10),
+      child: MissionPlate(
+        color: best ? MissionColors.navy : null,
+        borderColor: best ? MissionColors.gold : null,
+        padding: EdgeInsets.zero,
         onTap: loading
             ? null
             : () async {
@@ -161,6 +181,26 @@ class _PlanCard extends ConsumerWidget {
                     await ref.read(billingProvider.notifier).buy(plan);
                 if (ok && context.mounted) context.go('/');
               },
+        child: ListTile(
+        title: Row(children: [
+          Text(label,
+              style: TextStyle(
+                fontSize: 18,
+                fontWeight: FontWeight.bold,
+                color: best ? MissionColors.paper : null,
+              )),
+          if (best) ...[
+            const SizedBox(width: 8),
+            StencilTag(text: bestLabel.toUpperCase()),
+          ],
+        ]),
+        trailing: Text(plan.priceString,
+            style: TextStyle(
+              fontSize: 22,
+              fontWeight: FontWeight.w900,
+              color: best ? MissionColors.goldBright : null,
+            )),
+        ),
       ),
     );
   }

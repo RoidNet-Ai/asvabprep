@@ -7,26 +7,84 @@ import 'core/ads/fullscreen_ads.dart';
 import 'core/billing/billing.dart';
 import 'core/config/app_config.dart';
 import 'core/state/app_state.dart';
+import 'core/widgets/mission_ui.dart';
 import 'features/home/home_page.dart';
 import 'features/onboarding/onboarding_page.dart';
 import 'features/paywall/paywall_page.dart';
 import 'features/quiz/quiz_page.dart';
+import 'features/section/section_page.dart';
 import 'features/settings/settings_page.dart';
 import 'l10n/app_localizations.dart';
 
-/// Deep navy + gold identity, distinct from sibling exam apps.
+/// Military identity: deep navy + olive + earth gold on warm paper,
+/// sharp cut-corner plates and stencil tags. Deliberately unlike the
+/// soft rounded template of the sibling exam apps.
 ThemeData _theme(Brightness brightness) {
+  final dark = brightness == Brightness.dark;
   final scheme = ColorScheme.fromSeed(
-    seedColor: const Color(0xFF1B2A6B),
+    seedColor: MissionColors.navy,
     brightness: brightness,
-  ).copyWith(secondary: const Color(0xFFF2A900));
+  ).copyWith(
+    primary: dark ? MissionColors.goldBright : MissionColors.navy,
+    onPrimary: dark ? MissionColors.navy : MissionColors.paper,
+    secondary: MissionColors.olive,
+    onSecondary: Colors.white,
+    tertiary: MissionColors.gold,
+    surface: dark ? MissionColors.navySoft : Colors.white,
+  );
+  final buttonShape = WidgetStatePropertyAll(cutShape(cut: 10));
   return ThemeData(
     useMaterial3: true,
     colorScheme: scheme,
+    scaffoldBackgroundColor: dark ? MissionColors.navy : MissionColors.paper,
     fontFamily: 'Almarai',
+    appBarTheme: const AppBarTheme(
+      backgroundColor: MissionColors.navy,
+      foregroundColor: MissionColors.paper,
+      elevation: 0,
+      titleTextStyle: TextStyle(
+        color: MissionColors.paper,
+        fontSize: 21,
+        fontWeight: FontWeight.w900,
+        letterSpacing: 0.4,
+      ),
+    ),
+    cardTheme: CardThemeData(
+      shape: cutShape(
+        side: BorderSide(color: MissionColors.olive.withValues(alpha: 0.45)),
+      ),
+      elevation: 0,
+    ),
+    filledButtonTheme: FilledButtonThemeData(
+      style: ButtonStyle(
+        shape: buttonShape,
+        backgroundColor: const WidgetStatePropertyAll(MissionColors.oliveDark),
+        foregroundColor: const WidgetStatePropertyAll(Colors.white),
+        textStyle: const WidgetStatePropertyAll(
+          TextStyle(fontSize: 17, fontWeight: FontWeight.bold),
+        ),
+        padding: const WidgetStatePropertyAll(
+          EdgeInsets.symmetric(horizontal: 18, vertical: 14),
+        ),
+      ),
+    ),
+    outlinedButtonTheme: OutlinedButtonThemeData(
+      style: ButtonStyle(
+        shape: buttonShape,
+        side: const WidgetStatePropertyAll(
+          BorderSide(color: MissionColors.olive, width: 1.6),
+        ),
+        textStyle: const WidgetStatePropertyAll(
+          TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+        ),
+        padding: const WidgetStatePropertyAll(
+          EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+        ),
+      ),
+    ),
     textTheme: const TextTheme(
-      headlineSmall: TextStyle(fontSize: 26, fontWeight: FontWeight.bold),
-      titleLarge: TextStyle(fontSize: 22, fontWeight: FontWeight.bold),
+      headlineSmall: TextStyle(fontSize: 27, fontWeight: FontWeight.w900),
+      titleLarge: TextStyle(fontSize: 22, fontWeight: FontWeight.w900),
       titleMedium: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
       bodyLarge: TextStyle(fontSize: 17),
       bodyMedium: TextStyle(fontSize: 15),
@@ -52,6 +110,10 @@ final _routerProvider = Provider<GoRouter>((ref) {
           GoRoute(path: '/', builder: (_, _) => const HomePage()),
           GoRoute(path: '/settings', builder: (_, _) => const SettingsPage()),
         ],
+      ),
+      GoRoute(
+        path: '/section',
+        builder: (_, state) => SectionPage(section: state.extra! as String),
       ),
       GoRoute(
         path: '/quiz',
@@ -90,8 +152,9 @@ class AsvabApp extends ConsumerWidget {
   }
 }
 
-/// Slim bottom bar with the banner directly above it. The banner
-/// collapses to nothing until an ad loads, and Pro removes both ads.
+/// Slim navy bottom bar (mission map / HQ settings) with the banner
+/// directly above it. The banner collapses to nothing until an ad
+/// loads, and Pro removes ads.
 class _Shell extends ConsumerWidget {
   const _Shell({required this.child});
   final Widget child;
@@ -110,15 +173,35 @@ class _Shell extends ConsumerWidget {
           const BannerAdBar(),
           NavigationBar(
             height: 60,
+            backgroundColor: MissionColors.navy,
+            indicatorColor: MissionColors.gold,
+            labelTextStyle: WidgetStateProperty.resolveWith(
+              (states) => TextStyle(
+                color: states.contains(WidgetState.selected)
+                    ? MissionColors.goldBright
+                    : MissionColors.paper.withValues(alpha: 0.75),
+                fontWeight: FontWeight.bold,
+                fontSize: 13,
+              ),
+            ),
             selectedIndex: index,
             onDestinationSelected: (i) =>
                 context.go(i == 0 ? '/' : '/settings'),
             destinations: [
               NavigationDestination(
-                  icon: const Icon(Icons.home_outlined), label: l.home),
+                icon: const Icon(Icons.map_outlined,
+                    color: MissionColors.paper),
+                selectedIcon:
+                    const Icon(Icons.map, color: MissionColors.navy),
+                label: l.home,
+              ),
               NavigationDestination(
-                  icon: const Icon(Icons.settings_outlined),
-                  label: l.settings),
+                icon: const Icon(Icons.tune_outlined,
+                    color: MissionColors.paper),
+                selectedIcon:
+                    const Icon(Icons.tune, color: MissionColors.navy),
+                label: l.settings,
+              ),
             ],
           ),
         ],

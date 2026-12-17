@@ -50,11 +50,11 @@ adb logcat -c || true
 adb shell am start -W -n "$PKG/.MainActivity" >/dev/null 2>&1 || true
 sleep 10
 shot 01_onboarding
-see_text "Every ASVAB section"
+see_text "Your route to enlistment"
 adb shell input tap 995 195; sleep 3
 sleep 4
 shot 02_paywall
-see_text "Go Pro"
+see_text "Unlock the full mission"
 adb shell input tap 70 160; sleep 3
 sleep 3
 shot 03_discount
@@ -62,29 +62,41 @@ see_text "special offer"
 adb shell input tap 70 160; sleep 3
 sleep 3
 shot 04_home
-see_text "Sections"
+see_text "MISSION: ENLISTMENT"
 see_text "free"
 adb shell input swipe 540 1800 540 700 400; sleep 2
-shot 05_sections
+shot 05_route
 see_text "locked"
-adb shell input swipe 540 700 540 1800 400; sleep 2
-adb shell input tap 310 1900; sleep 3
+# Tap the first station plate itself (not only its button).
+tap_text "Arithmetic Reasoning"
 sleep 3
-shot 06_question
-# Answer the first choice (below the question text).
-adb shell input tap 540 1150; sleep 3
-shot 07_explanation
+shot 06_briefing
+see_text "Station briefing"
+see_text "Tap a free question"
+adb shell input swipe 540 1800 540 900 400; sleep 2
+# Tap a free question row: it must open that question (owner bug check).
+tap_text "A recruit buys"
+sleep 3
+shot 07_question
+see_text "Question 1 of"
+# Answer it and check the explanation briefing appears.
+tap_text "13.50"
+sleep 3
+shot 08_explanation
+see_text "Correct"
 adb shell input keyevent KEYCODE_BACK; sleep 3
+adb shell input keyevent KEYCODE_BACK; sleep 3
+adb shell input swipe 540 700 540 1800 400; sleep 2
 adb shell input tap 810 2260; sleep 3
 sleep 3
-shot 08_settings
+shot 09_settings
 see_text "Language"
 # Background/foreground cycle (app-open gate) must not crash.
 adb shell input keyevent KEYCODE_HOME; sleep 3
-shot 09_launcher
+shot 10_launcher
 adb shell am start -W -n "$PKG/.MainActivity" >/dev/null 2>&1 || true
 sleep 5
-shot 10_resumed
+shot 11_resumed
 echo "--- AdsInit/Billing log lines ---"
 adb logcat -d 2>/dev/null | grep -E 'AdsInit|Billing' | tail -20 || true
 if adb logcat -d 2>/dev/null | grep -E 'FATAL EXCEPTION|ANR in com.roidnet.asvabprep' >/dev/null; then

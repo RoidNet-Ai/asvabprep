@@ -1,7 +1,7 @@
 name: asvabprep
 description: "ASVAB Prep 2027: original practice questions for every ASVAB section with simple explanations, timed mocks, and mistakes review."
 publish_to: 'none'
-version: 1.1.0+2
+version: 1.2.0+3
 
 environment:
   sdk: ^3.14.0
@@ -49,5 +49,5 @@ flutter_launcher_icons:
   ios: true
   image_path: "assets/icon/icon.png"
   remove_alpha_ios: true
-  adaptive_icon_background: "#1B2A6B"
+  adaptive_icon_background: "#0C1B2E"
   adaptive_icon_foreground: "assets/icon/icon_foreground.png"

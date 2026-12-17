@@ -19,11 +19,11 @@ void main() {
       (tester) async {
     await tester.pumpWidget(await _app({}));
     await tester.pumpAndSettle();
-    expect(find.text('Every ASVAB section'), findsOneWidget);
+    expect(find.text('Your route to enlistment'), findsOneWidget);
     await tester.tap(find.text('Skip'));
     await tester.pumpAndSettle();
     // One paywall right after onboarding.
-    expect(find.text('Go Pro, open everything'), findsOneWidget);
+    expect(find.text('Unlock the full mission'), findsOneWidget);
     // Closing it shows the discount offer, not home.
     await tester.tap(find.byIcon(Icons.close));
     await tester.pumpAndSettle();
@@ -31,8 +31,34 @@ void main() {
     // Closing the discount goes home with sections and free counts.
     await tester.tap(find.byIcon(Icons.close));
     await tester.pumpAndSettle();
-    expect(find.text('Sections'), findsOneWidget);
+    expect(find.text('MISSION: ENLISTMENT'), findsOneWidget);
+    await tester.scrollUntilVisible(
+        find.text('Your route: 8 sections'), 300);
+    await tester.pumpAndSettle();
+    expect(find.text('Your route: 8 sections'), findsOneWidget);
     expect(find.textContaining('free'), findsWidgets);
+  });
+
+  testWidgets('tapping a station then a free question opens that question',
+      (tester) async {
+    await tester.pumpWidget(await _app({'onboarding_done': true}));
+    await tester.pumpAndSettle();
+    // Scroll the first station into view and tap the plate itself.
+    await tester.scrollUntilVisible(
+        find.textContaining('Arithmetic Reasoning'), 300);
+    await tester.pumpAndSettle();
+    await tester.tap(find.textContaining('Arithmetic Reasoning').first);
+    await tester.pumpAndSettle();
+    expect(find.textContaining('Station briefing'), findsOneWidget);
+    expect(find.textContaining('Tap a free question'), findsOneWidget);
+    // Tap the first free question row: it must open the drill.
+    await tester.scrollUntilVisible(
+        find.textContaining('A recruit buys'), 200);
+    await tester.pumpAndSettle();
+    await tester.tap(find.textContaining('A recruit buys').first);
+    await tester.pumpAndSettle();
+    expect(find.textContaining('Question 1 of'), findsOneWidget);
+    expect(find.textContaining('A recruit buys'), findsOneWidget);
   });
 
   testWidgets('returning user goes straight home, Arabic is RTL',
@@ -40,8 +66,10 @@ void main() {
     await tester.pumpWidget(
         await _app({'onboarding_done': true, 'locale': 'ar'}));
     await tester.pumpAndSettle();
-    expect(find.text('الأقسام'), findsOneWidget);
-    final dir = Directionality.of(tester.element(find.text('الأقسام')));
+    await tester.scrollUntilVisible(find.text('مسارك: 8 أقسام'), 300);
+    await tester.pumpAndSettle();
+    expect(find.text('مسارك: 8 أقسام'), findsOneWidget);
+    final dir = Directionality.of(tester.element(find.text('مسارك: 8 أقسام')));
     expect(dir, TextDirection.rtl);
   });
 }
