@@ -311,7 +311,7 @@ List<Q> _computedMath() {
     out.add(Q('Math', 'Solve for x: ${a}x + $b = $c. What is x?',
         ['x = $x', 'x = ${x + 1}', 'x = ${x - 1}', 'x = ${x + 2}'], 0,
         'Subtract $b: ${a}x = ${c - b}, then divide by $a: x = $x.'));
-    final side = 4 + i;
+    final side = 5 + i;
     out.add(Q('Math', 'What is the area of a square with side $side?',
         ['${side * side}', '${side * 4}', '${side * side + side}', '${side * 2}'],
         0, 'Area of a square = side x side = $side x $side = ${side * side}.'));

@@ -1,8 +1,8 @@
-import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:flutter_localizations/flutter_localizations.dart'
+    hide GlobalCupertinoLocalizations, GlobalMaterialLocalizations;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-import 'package:material_ui/material_ui.dart'
-    hide GlobalMaterialLocalizations;
+import 'package:material_ui/material_ui.dart';
 
 import 'core/ads/banner_ad_bar.dart';
 import 'core/ads/fullscreen_ads.dart';
@@ -87,7 +87,6 @@ class AsvabApp extends ConsumerWidget {
         AppLocalizations.delegate,
         GlobalMaterialLocalizations.delegate,
         GlobalWidgetsLocalizations.delegate,
-        GlobalCupertinoLocalizations.delegate,
       ],
       routerConfig: ref.watch(_routerProvider),
     );
