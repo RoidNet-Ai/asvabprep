@@ -1,7 +1,7 @@
 // RoidNet standard settings section (skills: flutter/reference/settings-page.md).
 // Self-contained: needs only AppConfig, url_launcher, share_plus,
 // in_app_review and package_info_plus. Locale comes from the app's Locale.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:in_app_review/in_app_review.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 import 'package:share_plus/share_plus.dart';
@@ -39,6 +39,21 @@ const Map<String, Map<String, String>> _roidnetStrings = {
     'contact': 'تواصل معنا عبر واتساب',
     'website': 'الموقع الإلكتروني',
     'version': 'الإصدار',
+  },
+  'es': {
+    'rate': 'Califica la app',
+    'feedback': 'Enviar comentarios',
+    'share': 'Compartir la app',
+    'shareText': 'Prueba esta app:',
+    'apps': 'Más apps de RoidNet',
+    'channel': 'Nuestro canal de apps (WhatsApp)',
+    'iqra': 'Cursos de Iqra Academy',
+    'privacy': 'Política de privacidad',
+    'terms': 'Términos de uso',
+    'dev': 'Desarrollado por RoidNet',
+    'contact': 'Contáctanos por WhatsApp',
+    'website': 'Sitio web',
+    'version': 'Versión',
   },
   'tr': {
     'rate': 'Uygulamayı değerlendir',

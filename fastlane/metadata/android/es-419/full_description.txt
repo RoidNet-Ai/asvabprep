@@ -1,9 +1,20 @@
-ASVAB Prep te ayuda a prepararte con preguntas de práctica originales.
+Aprueba tu ASVAB con confianza.
 
-- Modo práctica con explicación para cada respuesta
-- Examen simulado con tiempo y puntuación de aprobado
-- Repaso de errores y preparación por sección
-- Inglés, español y árabe (árabe sin revisión de hablante nativo)
-- Sin cuenta, sin registro, sin rastreo: todo queda en tu dispositivo
+ASVAB Prep 2027 te da 485 preguntas de práctica originales en 8 secciones: razonamiento aritmético, conocimiento matemático, conocimiento de palabras, comprensión de párrafos, ciencias generales, comprensión mecánica, información electrónica e información de autos. Ensamblaje de objetos no está incluido.
 
-Preguntas de práctica originales - no material oficial del examen.
+POR QUÉ ESTA APP
+- Cada explicación es gratis. Sin explicaciones bloqueadas, nunca.
+- 165 preguntas gratis para empezar: el 35% de cada sección, con los conteos gratis y bloqueados claros.
+- Mira un video corto para abrir 10 preguntas más en una sección.
+- Lenguaje simple y un paso claro a la vez, con texto grande y legible.
+- Examen simulado con tiempo (25 preguntas) al ritmo real, y repaso de errores.
+- Interfaz en inglés, árabe y español. Las preguntas siguen en inglés, como el ASVAB real.
+- Sin cuenta y sin registro. Tu progreso queda en tu dispositivo.
+
+PRO
+Pasa a Pro para abrir las 485 preguntas y quitar los anuncios: semanal, mensual, anual o de por vida. Los precios se muestran en la app desde la tienda. Las suscripciones se renuevan automáticamente salvo cancelación al menos 24 horas antes del fin del período; gestiónalas o cancélalas en tu cuenta de la tienda. De por vida es una compra única y no se renueva.
+
+Es una app de estudio independiente con preguntas originales. No está afiliada ni respaldada por el Departamento de Defensa de EE. UU. ni por ninguna rama de las fuerzas armadas, y no es material oficial del examen.
+
+Terms of Use (EULA): https://roidnet.com/links/app-terms.html
+Privacy Policy: https://roidnet.com/links/app-privacy.html
