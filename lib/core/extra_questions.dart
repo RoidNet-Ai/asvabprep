@@ -11,13 +11,17 @@ List<Q> _fromFacts(String domain, List<(String, String)> facts, String stem) {
   final out = <Q>[];
   for (var i = 0; i < facts.length; i++) {
     final (term, meaning) = facts[i];
-    final wrong = <String>[
-      facts[(i + 1) % facts.length].$2,
-      facts[(i + 7) % facts.length].$2,
-      facts[(i + 13) % facts.length].$2,
-    ];
-    out.add(Q(domain, stem.replaceAll('{term}', term), [meaning, ...wrong], 0,
-        '$term means: $meaning. Remember this fact for the test.'));
+    final w1 = facts[(i + 1) % facts.length];
+    final w2 = facts[(i + 7) % facts.length];
+    final w3 = facts[(i + 13) % facts.length];
+    out.add(Q(
+        domain,
+        stem.replaceAll('{term}', term),
+        [meaning, w1.$2, w2.$2, w3.$2],
+        0,
+        'Correct: $term — $meaning. The other choices describe '
+        '${w1.$1.toLowerCase()}, ${w2.$1.toLowerCase()} and '
+        '${w3.$1.toLowerCase()}, so they do not fit $term.'));
   }
   return out;
 }
@@ -260,7 +264,7 @@ List<Q> _paragraphQuestions() => [
       for (final (passage, main, wrong) in _paragraphs)
         Q('Paragraph',
             'Read: "$passage" The main idea is:',
-            [main, ...wrong], 0, 'The passage mainly says: $main'),
+            [main, ...wrong], 0, 'The passage mainly says: $main The other choices go beyond or against what the passage states.'),
     ];
 
 /// Computed arithmetic word problems with exact keys.
@@ -275,7 +279,7 @@ List<Q> _computedArithmetic() {
         'A unit buys $count radios at \$$price each. What is the total cost?',
         ['\$$total', '\$${total + price}', '\$${total - price}', '\$${total + 10}'],
         0,
-        '$count radios x \$$price each = \$$total.'));
+        '$count radios x \$$price each = \$$total. The other choices are one radio too many or too few.'));
     final miles = 120 + i * 40;
     final hours = 2 + (i % 4);
     final speed = miles ~/ hours;
@@ -285,7 +289,7 @@ List<Q> _computedArithmetic() {
           'A truck drives $miles miles in $hours hours. What is its average speed?',
           ['$speed mph', '${speed + 5} mph', '${speed - 5} mph', '${speed + 10} mph'],
           0,
-          'Speed = distance / time = $miles / $hours = $speed mph.'));
+          'Speed = distance / time = $miles / $hours = $speed mph. Check: $speed x $hours = $miles miles.'));
     }
     final pct = 10 + i * 5;
     final base = 200;
@@ -295,7 +299,7 @@ List<Q> _computedArithmetic() {
         'What is $pct% of $base?',
         ['$part', '${part + 10}', '${part - 10}', '${part + 20}'],
         0,
-        '$pct% of $base = $base x ${pct / 100} = $part.'));
+        '$pct% of $base = $base x ${pct / 100} = $part. Percent means parts per hundred.'));
   }
   return out;
 }
@@ -310,15 +314,15 @@ List<Q> _computedMath() {
     final c = a * x + b;
     out.add(Q('Math', 'Solve for x: ${a}x + $b = $c. What is x?',
         ['x = $x', 'x = ${x + 1}', 'x = ${x - 1}', 'x = ${x + 2}'], 0,
-        'Subtract $b: ${a}x = ${c - b}, then divide by $a: x = $x.'));
+        'Subtract $b: ${a}x = ${c - b}, then divide by $a: x = $x. Check by putting $x back into the equation.'));
     final side = 5 + i;
     out.add(Q('Math', 'What is the area of a square with side $side?',
         ['${side * side}', '${side * 4}', '${side * side + side}', '${side * 2}'],
-        0, 'Area of a square = side x side = $side x $side = ${side * side}.'));
+        0, 'Area of a square = side x side = $side x $side = ${side * side}. Perimeter would be 4 x $side instead.'));
     final n = 6 + i * 2;
     out.add(Q('Math', 'What is the square root of ${n * n}?',
         ['$n', '${n + 2}', '${n - 2}', '${n * 2}'], 0,
-        '$n x $n = ${n * n}, so the square root is $n.'));
+        '$n x $n = ${n * n}, so the square root is $n. The root undoes the squaring.'));
   }
   return out;
 }

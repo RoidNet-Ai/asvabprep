@@ -1,24 +1,12 @@
-ASVAB Prep Enlist Path 2027 is an independent study app for the ASVAB military
+ASVAB Prep 2027 is an independent study app for the ASVAB military
 entrance test. It is not affiliated with or endorsed by the U.S.
-Department of Defense or any branch of the armed forces. All 486
+Department of Defense or any branch of the armed forces. All 1104
 practice questions are original, written for this app.
-
-Distinct identity (not a copy of our other exam apps): this app is
-only for people preparing to enlist through the ASVAB military
-entrance test. Its 486 original questions cover the ASVAB sections
-named in the listing (Arithmetic Reasoning, Mathematics Knowledge,
-Word Knowledge, Paragraph Comprehension, General Science, Mechanical
-Comprehension, Electronics Information, and Auto Information), its
-store name and screenshots use a military-entry identity, and its
-audience and content differ from our nursing, project-management,
-real-estate, English-language, and college-admission apps. The
-ASVAB name is used only to say which test this app helps users
-study for.
 
 Audience: people preparing for the ASVAB. No account, no sign-up, no
 demo credentials needed. Everything works offline on the device.
 
-Free and paid access: 35% of every section is free (165 questions),
+Free and paid access: 35% of every section is free (383 questions),
 with the free/locked counts shown per section. Every explanation is
 free. A rewarded ad opens 10 more questions in a section. Pro
 (subscription or lifetime) opens all questions and removes ads.

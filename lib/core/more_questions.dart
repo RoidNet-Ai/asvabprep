@@ -1,0 +1,925 @@
+// Original ASVAB-style questions added 2026-12-17 (owner order: more
+// questions, higher quality, better than competitors). Design rules:
+// - Fact questions use distractors from the same table, and the
+//   explanation names what each wrong choice actually describes, so
+//   every option is explained, not only the key.
+// - Arithmetic, Math, Electronics and Mechanical numeric items are
+//   computed from the same numbers that build the stem, the key and
+//   the worked explanation, so a wrong key is impossible by
+//   construction (the top competitor complaint is wrong answer keys).
+// - Paragraph items mix main idea, detail, inference and purpose.
+// - Shop Information is a new ninth section; Assembling Objects needs
+//   figure items and stays excluded, stated honestly in the listing.
+import 'questions.dart';
+
+/// Builds fact questions; the explanation covers every choice.
+List<Q> _facts(String domain, List<(String, String)> facts, String stem) {
+  final out = <Q>[];
+  final n = facts.length;
+  for (var i = 0; i < n; i++) {
+    final (term, meaning) = facts[i];
+    final w1 = facts[(i + 3) % n];
+    final w2 = facts[(i + 11) % n];
+    final w3 = facts[(i + 23) % n];
+    out.add(Q(
+      domain,
+      stem.replaceAll('{term}', term),
+      [meaning, w1.$2, w2.$2, w3.$2],
+      0,
+      'Correct: $term — $meaning. The other choices describe '
+      '${w1.$1.toLowerCase()}, ${w2.$1.toLowerCase()} and '
+      '${w3.$1.toLowerCase()}, so they do not fit $term.',
+    ));
+  }
+  return out;
+}
+
+/// Word Knowledge in context: the word inside a plain sentence.
+List<Q> _wordContext() {
+  const items = <(String, String, String, List<String>)>[
+    ('The sergeant gave a TERSE order and the squad moved at once.', 'TERSE',
+        'short and direct', ['loud and angry', 'long and detailed', 'soft and kind']),
+    ('After weeks of training, her running time began to WANE.', 'WANE',
+        'grow smaller or weaker', ['grow faster', 'stay the same', 'be measured']),
+    ('The map was AMBIGUOUS, so two drivers took different roads.',
+        'AMBIGUOUS', 'open to more than one meaning',
+        ['drawn in color', 'very old', 'easy to fold']),
+    ('He was RELUCTANT to sign before reading every page.', 'RELUCTANT',
+        'unwilling or hesitant', ['eager and ready', 'forced by law', 'unable to read']),
+    ('The bridge was STURDY enough for heavy trucks.', 'STURDY',
+        'strong and solid', ['new and shiny', 'long and narrow', 'built of wood']),
+    ('She gave a CANDID answer about her weak subjects.', 'CANDID',
+        'honest and direct', ['rude and loud', 'short and unclear', 'written by hand']),
+    ('The instructions were EXPLICIT, leaving no room for doubt.',
+        'EXPLICIT', 'clearly stated', ['hard to find', 'very long', 'secret']),
+    ('A VIGILANT guard noticed the open gate at once.', 'VIGILANT',
+        'watchful and alert', ['tired and slow', 'new to the job', 'armed and tall']),
+    ('The two plans were IDENTICAL in every detail.', 'IDENTICAL',
+        'exactly the same', ['almost ready', 'both approved', 'easy to follow']),
+    ('His argument was PLAUSIBLE, so the team tested it.', 'PLAUSIBLE',
+        'seeming reasonable', ['proven false', 'very loud', 'hard to hear']),
+    ('The old engine was OBSOLETE and parts were gone.', 'OBSOLETE',
+        'out of date, no longer used', ['very powerful', 'recently repaired', 'made of steel']),
+    ('She kept a METICULOUS log of every repair.', 'METICULOUS',
+        'very careful about details', ['secret and locked', 'short and rough', 'written in pencil']),
+    ('The road was TREACHEROUS after the ice storm.', 'TREACHEROUS',
+        'dangerous and risky', ['closed to trucks', 'freshly paved', 'full of traffic']),
+    ('He spoke in a MONOTONE that put listeners to sleep.', 'MONOTONE',
+        'one flat tone with no change', ['very loud voice', 'foreign accent', 'fast whisper']),
+    ('The supply room had AMPLE space for all the crates.', 'AMPLE',
+        'plenty, more than enough', ['barely enough', 'no extra', 'locked and dark']),
+    ('Her NOVEL idea solved a problem no one else could.', 'NOVEL',
+        'new and original', ['written as a book', 'very simple', 'copied from others']),
+    ('The deadline is IMMINENT, so finish the report today.', 'IMMINENT',
+        'about to happen soon', ['already missed', 'not important', 'set by law']),
+    ('He remained COMPOSED during the emergency drill.', 'COMPOSED',
+        'calm and in control', ['silent and still', 'busy and rushed', 'angry but quiet']),
+  ];
+  return [
+    for (final (sentence, word, meaning, wrong) in items)
+      Q(
+        'Word knowledge',
+        '"$sentence" In this sentence, $word most nearly means:',
+        [meaning, ...wrong],
+        0,
+        'In context, $word means: $meaning. The sentence shows it: '
+        '"$sentence" The other choices do not fit that meaning.',
+      ),
+  ];
+}
+
+const _wordFacts2 = <(String, String)>[
+  ('ABOLISH', 'to end or do away with'),
+  ('ABSURD', 'ridiculous, making no sense'),
+  ('ACCUMULATE', 'to gather or pile up'),
+  ('ADEPT', 'skilled, very good at something'),
+  ('ADJACENT', 'next to, adjoining'),
+  ('ALERT', 'watchful and ready'),
+  ('ALLEVIATE', 'to make less severe'),
+  ('ANONYMOUS', 'without a known name'),
+  ('APPREHENSIVE', 'worried about what may happen'),
+  ('ARROGANT', 'thinking too highly of oneself'),
+  ('ASCEND', 'to go up, to climb'),
+  ('ASSESS', 'to judge or estimate value'),
+  ('ASTONISH', 'to surprise greatly'),
+  ('AUTHENTIC', 'real, genuine'),
+  ('AVOID', 'to keep away from'),
+  ('BARREN', 'empty, producing nothing'),
+  ('BIASED', 'favoring one side unfairly'),
+  ('BRIEF', 'short in time or length'),
+  ('CAPABLE', 'able to do something'),
+  ('CEASE', 'to stop'),
+  ('COHERENT', 'clear and logically connected'),
+  ('COMPEL', 'to force someone to act'),
+  ('CONCEAL', 'to hide'),
+  ('ELUSIVE', 'hard to catch or pin down'),
+  ('CONFLICT', 'a serious disagreement or fight'),
+  ('CONSENT', 'permission or agreement'),
+  ('CONTEMPLATE', 'to think about deeply'),
+  ('CONTRADICT', 'to say the opposite'),
+  ('CONVINCE', 'to persuade someone to believe'),
+  ('COURAGEOUS', 'brave'),
+  ('CREDIBLE', 'believable, trustworthy'),
+  ('DECLINE', 'to refuse, or to go down'),
+  ('DEDICATE', 'to give time or effort to a purpose'),
+  ('DELIBERATE', 'done on purpose, or to think carefully'),
+  ('DEMAND', 'to ask for firmly'),
+  ('DEMONSTRATE', 'to show clearly'),
+  ('DENSE', 'thick, closely packed'),
+  ('DEPRIVE', 'to take away from'),
+  ('DESCEND', 'to go down'),
+  ('DESPISE', 'to hate strongly, look down on'),
+  ('DETECT', 'to notice or discover'),
+  ('DETER', 'to discourage or prevent'),
+  ('DEVASTATE', 'to destroy or ruin completely'),
+  ('DIVERSE', 'varied, of many kinds'),
+  ('DOMINANT', 'most powerful or controlling'),
+  ('DREAD', 'great fear of what is coming'),
+  ('EFFICIENT', 'working well without waste'),
+  ('ELABORATE', 'detailed and complicated'),
+];
+
+const _scienceFacts2 = <(String, String)>[
+  ('The nucleus of a cell', 'the part that controls the cell and holds DNA'),
+  ('Chlorophyll', 'the green pigment plants use to catch sunlight'),
+  ('A gene', 'a section of DNA that carries one trait'),
+  ('The cell membrane', 'the thin layer that controls what enters a cell'),
+  ('Cytoplasm', 'the jelly-like material inside a cell'),
+  ('A predator', 'an animal that hunts other animals for food'),
+  ('Prey', 'an animal hunted by another for food'),
+  ('An ecosystem', 'living things and their environment together'),
+  ('A habitat', 'the natural home of a plant or animal'),
+  ('Extinction', 'when a species dies out completely'),
+  ('A fossil', 'preserved remains or traces of ancient life'),
+  ('The food chain', 'who eats whom in nature, in order'),
+  ('An omnivore', 'an animal that eats plants and meat'),
+  ('The ozone layer', 'the part of the atmosphere that blocks ultraviolet light'),
+  ('The atmosphere', 'the layer of gases around Earth'),
+  ('Carbon dioxide', 'the gas plants absorb and animals breathe out'),
+  ('Oxygen', 'the gas animals need to breathe'),
+  ('Nitrogen', 'the most common gas in Earth air'),
+  ('An acid', 'a substance with a pH below 7'),
+  ('A base', 'a substance with a pH above 7'),
+  ('pH 7', 'neutral, neither acid nor base'),
+  ('A neutron', 'a neutral particle in an atom nucleus'),
+  ('A proton', 'a positive particle in an atom nucleus'),
+  ('An electron', 'a negative particle moving around the nucleus'),
+  ('The periodic table', 'the chart that organizes all chemical elements'),
+  ('Iron, symbol Fe', 'a common metal that rusts and is magnetic'),
+  ('Sodium, symbol Na', 'a soft metal found in table salt'),
+  ('A chemical reaction', 'a change that forms new substances'),
+  ('Melting', 'a solid turning into a liquid'),
+  ('Freezing', 'a liquid turning into a solid'),
+  ('Density', 'mass divided by volume'),
+  ('Mass', 'the amount of matter in an object'),
+  ('Weight', 'the pull of gravity on mass'),
+  ('Inertia', 'the tendency of objects to resist change in motion'),
+  ('A simple machine', 'a basic tool that changes force or direction'),
+  ('Kinetic energy', 'the energy of a moving object'),
+  ('Potential energy', 'stored energy, ready to be used'),
+  ('A wave', 'a disturbance that carries energy'),
+  ('Frequency of a wave', 'how many waves pass each second'),
+  ('The speed of light', 'about 300,000 kilometers per second'),
+  ('A convex lens', 'a lens thicker in the middle that focuses light'),
+  ('Reflection', 'light bouncing off a surface'),
+  ('Refraction', 'light bending as it passes into a new material'),
+  ('An electric circuit', 'a closed path that current can flow through'),
+  ('The Moon phases', 'the changing lit shapes of the Moon we see'),
+  ('A solar eclipse', 'the Moon passing between Earth and the Sun'),
+  ('A lunar eclipse', 'Earth passing between the Sun and the Moon'),
+  ('The equator', 'the imaginary line around Earth middle'),
+  ('A hemisphere', 'half of Earth, north or south'),
+  ('Latitude', 'distance north or south of the equator'),
+  ('Longitude', 'distance east or west of the prime meridian'),
+  ('The water table', 'the level below which ground is soaked with water'),
+  ('Erosion', 'wearing away of land by water, wind or ice'),
+  ('A glacier', 'a huge slow-moving mass of ice'),
+  ('Magma', 'hot melted rock under Earth surface'),
+  ('Lava', 'melted rock that reaches the surface'),
+  ('An earthquake fault', 'a crack in rock where movement happens'),
+  ('The Richter scale', 'a scale that measures earthquake strength'),
+  ('A hurricane', 'a huge rotating storm over warm ocean water'),
+  ('Humidity', 'the amount of water vapor in the air'),
+  ('The boiling point of water in Fahrenheit', '212 degrees at sea level'),
+  ('The freezing point of water', '0 degrees Celsius, 32 Fahrenheit'),
+  ('A mammal', 'a warm-blooded animal that feeds milk to its young'),
+  ('An amphibian', 'an animal that lives in water and on land, like a frog'),
+  ('A reptile', 'a cold-blooded animal with scales, like a snake'),
+  ('The circulatory system', 'the heart and blood vessels that move blood'),
+];
+
+const _mechanicalFacts2 = <(String, String)>[
+  ('A class 1 lever', 'a lever with the fulcrum between effort and load'),
+  ('A wheelbarrow', 'a class 2 lever with the load between fulcrum and effort'),
+  ('Tweezers', 'a class 3 lever with effort between fulcrum and load'),
+  ('A block and tackle', 'pulleys combined to lift heavy loads with less force'),
+  ('A movable pulley', 'a pulley that moves with the load and halves the force'),
+  ('Gear teeth meshing', 'teeth fitting together so one gear drives another'),
+  ('An idler gear', 'a gear between two others that reverses direction back'),
+  ('A belt drive', 'a belt linking two pulleys to pass turning motion'),
+  ('A chain drive', 'a chain linking sprockets, used on bicycles'),
+  ('A shaft', 'a rotating rod that carries turning power'),
+  ('A coupling', 'a part that joins two shafts together'),
+  ('A clutch in a machine', 'a device that connects or disconnects rotating shafts'),
+  ('A brake shoe', 'a part pressed against a drum to slow rotation'),
+  ('Pressure', 'force spread over an area'),
+  ('A hydraulic jack', 'a jack that lifts loads using liquid pressure'),
+  ('Pascal principle', 'pressure in a fluid spreads equally in all directions'),
+  ('Buoyancy', 'the upward force a fluid puts on an object'),
+  ('Displacement of water', 'water pushed aside by an object placed in it'),
+  ('A siphon', 'a tube that moves liquid over a high point by gravity'),
+  ('Surface tension', 'the skin-like pull on a liquid surface'),
+  ('Viscosity', 'how thick and slow-flowing a liquid is'),
+  ('A thermometer', 'a tool that measures temperature'),
+  ('Thermal expansion', 'materials growing larger when heated'),
+  ('A bimetallic strip', 'two metals joined that bend when heated'),
+  ('Convection', 'heat carried by moving liquid or gas'),
+  ('Radiation of heat', 'heat traveling as waves, like from the Sun'),
+  ('An insulator for heat', 'material that slows heat flow, like foam'),
+  ('A conductor of heat', 'material that passes heat easily, like copper'),
+  ('Static friction', 'friction that keeps a still object from moving'),
+  ('Kinetic friction', 'friction between surfaces already sliding'),
+  ('Rolling friction', 'friction of a wheel rolling, smaller than sliding'),
+  ('A ball bearing', 'balls between rings that cut friction in rotation'),
+  ('A grease fitting', 'a small port for pumping grease into a bearing'),
+  ('Tensile strength', 'how much pulling force a material can take'),
+  ('Shear force', 'a force that slides layers of material past each other'),
+  ('A truss', 'a frame of triangles that carries loads in bridges'),
+  ('A beam', 'a horizontal part that carries loads across a span'),
+  ('A column', 'a vertical part that carries weight downward'),
+  ('An arch', 'a curved structure that spreads load to its sides'),
+  ('A spring', 'a part that stores energy by bending or coiling'),
+  ('Spring rate', 'how much force it takes to compress a spring a set distance'),
+  ('A damper', 'a device that slows motion and absorbs shock'),
+  ('Centripetal force', 'the inward force that keeps objects moving in a circle'),
+  ('Angular velocity', 'how fast something rotates, in turns per time'),
+  ('A governor', 'a device that holds engine speed steady'),
+  ('A carburetor', 'an older device that mixes fuel and air for an engine'),
+  ('A piston', 'a part that moves up and down inside a cylinder'),
+  ('A crankshaft', 'a shaft that turns piston motion into rotation'),
+  ('A connecting rod', 'a rod linking a piston to the crankshaft'),
+  ('Compression ratio', 'how much the fuel-air mix is squeezed in a cylinder'),
+];
+
+const _electronicsFacts2 = <(String, String)>[
+  ('An ohmmeter', 'a tool that measures resistance only'),
+  ('A voltmeter', 'a tool that measures voltage, connected in parallel'),
+  ('An ammeter', 'a tool that measures current, connected in series'),
+  ('An oscilloscope', 'a tool that shows voltage waves on a screen'),
+  ('Capacitance', 'how much charge a capacitor can store, in farads'),
+  ('Inductance', 'how much a coil resists current change, in henries'),
+  ('An inductor', 'a coil of wire that stores energy in a magnetic field'),
+  ('A rectifier', 'a circuit that changes AC into DC'),
+  ('An inverter', 'a circuit that changes DC into AC'),
+  ('A Zener diode', 'a diode that holds a steady voltage in reverse'),
+  ('An LED driver', 'a circuit that limits current to an LED'),
+  ('A photodiode', 'a diode that reacts to light'),
+  ('A thermistor', 'a resistor whose value changes with temperature'),
+  ('A potentiometer', 'a variable resistor used as a volume control'),
+  ('A rheostat', 'a two-terminal variable resistor for current control'),
+  ('A switch', 'a device that opens or closes a circuit by hand'),
+  ('A push-button switch', 'a switch that works only while pressed'),
+  ('A circuit board', 'a board that holds and connects electronic parts'),
+  ('A trace on a board', 'a thin copper path that carries current'),
+  ('A ground plane', 'a large copper area used as a common ground'),
+  ('Static electricity', 'charge built up on a surface, released as a spark'),
+  ('An ESD wrist strap', 'a strap that drains static charge to protect parts'),
+  ('A battery in series', 'cells joined to add their voltages'),
+  ('Batteries in parallel', 'cells joined to add capacity at the same voltage'),
+  ('Ampere-hours', 'a measure of battery capacity over time'),
+  ('A solar cell', 'a device that turns sunlight into electricity'),
+  ('A generator', 'a machine that turns motion into electricity'),
+  ('An electric motor', 'a machine that turns electricity into motion'),
+  ('A solenoid', 'a coil that pulls a metal rod when powered'),
+  ('An electromagnet', 'a magnet made by current in a coil, switchable'),
+  ('A permanent magnet', 'a magnet that keeps its field without power'),
+  ('Magnetic poles', 'the north and south ends of a magnet'),
+  ('Like poles of magnets', 'they push each other away, they repel'),
+  ('Unlike poles of magnets', 'they pull toward each other, they attract'),
+  ('Hertz', 'the unit of frequency, cycles per second'),
+  ('A waveform', 'the shape of a signal over time'),
+  ('A sine wave', 'the smooth wave shape of household AC'),
+  ('Amplitude', 'the height or strength of a wave'),
+  ('Wavelength', 'the distance from one wave peak to the next'),
+  ('An amplifier', 'a circuit that makes a signal stronger'),
+  ('Gain', 'how much an amplifier increases a signal'),
+  ('An oscillator', 'a circuit that produces a repeating signal'),
+  ('A filter circuit', 'a circuit that passes some frequencies, blocks others'),
+  ('An integrated circuit', 'many tiny parts built into one chip'),
+  ('A microprocessor', 'a chip that carries out program instructions'),
+  ('Digital signal', 'a signal with two states, on and off'),
+  ('Analog signal', 'a signal that varies smoothly'),
+  ('A coaxial cable', 'a cable with a center wire and shield, used for TV signals'),
+  ('Fiber optic cable', 'a cable that carries light signals in glass strands'),
+  ('A fuse rating', 'the current at which a fuse melts and opens'),
+];
+
+const _autoFacts2 = <(String, String)>[
+  ('The engine block', 'the main metal body that holds the cylinders'),
+  ('A cylinder head', 'the top part of the engine holding the valves'),
+  ('Valves in an engine', 'parts that let fuel-air in and exhaust out'),
+  ('A camshaft', 'a shaft whose lobes open the engine valves'),
+  ('A head gasket', 'a seal between the engine block and cylinder head'),
+  ('The oil pan', 'the pan under the engine that holds oil'),
+  ('An oil filter', 'a filter that removes dirt from engine oil'),
+  ('The fuel pump', 'the pump that moves fuel from tank to engine'),
+  ('A fuel filter', 'a filter that cleans fuel before the engine'),
+  ('The throttle', 'a valve that controls air entering the engine'),
+  ('An exhaust manifold', 'pipes that collect exhaust from the cylinders'),
+  ('The tailpipe', 'the pipe where exhaust leaves the car'),
+  ('An oxygen sensor', 'a sensor that measures oxygen in exhaust gas'),
+  ('The engine control unit', 'the computer that manages engine operation'),
+  ('A drive shaft', 'a shaft that carries power to the rear wheels'),
+  ('A CV joint', 'a joint that lets a drive axle bend while turning'),
+  ('A universal joint', 'a joint that lets a shaft turn at an angle'),
+  ('The flywheel in a car', 'a heavy wheel that smooths engine rotation'),
+  ('A torque converter', 'a fluid coupling in an automatic transmission'),
+  ('Gear oil', 'thick oil that lubricates transmission gears'),
+  ('A disc brake', 'a brake where pads squeeze a spinning rotor'),
+  ('A drum brake', 'a brake where shoes press inside a drum'),
+  ('An anti-lock brake system', 'a system that stops wheels locking in hard braking'),
+  ('A brake booster', 'a device that uses vacuum to ease pedal effort'),
+  ('A master cylinder', 'the part that creates brake fluid pressure'),
+  ('A wheel alignment', 'adjusting wheel angles so tires wear evenly'),
+  ('Camber', 'the inward or outward tilt of a wheel top'),
+  ('Toe-in', 'fronts of wheels pointing slightly toward each other'),
+  ('A coil spring', 'a spring that supports the car weight'),
+  ('A strut', 'a suspension part combining spring and shock absorber'),
+  ('A sway bar', 'a bar that reduces body roll in turns'),
+  ('Ball joints', 'pivots that let wheels steer and move up and down'),
+  ('Tie rods', 'rods linking the steering gear to the wheels'),
+  ('A rack and pinion', 'a steering gear turning wheel motion into side motion'),
+  ('Tire pressure', 'air pressure inside a tire, checked with a gauge'),
+  ('A spare tire', 'an extra tire carried for emergencies'),
+  ('A car jack', 'a tool that lifts one corner of a car'),
+  ('Jumper cables', 'cables used to start a car from another battery'),
+  ('Battery terminals', 'the posts where cables connect to a battery'),
+  ('Corrosion on terminals', 'crusty buildup that weakens battery contact'),
+  ('A serpentine belt', 'one long belt driving several engine accessories'),
+  ('A belt tensioner', 'a part that keeps a drive belt tight'),
+  ('Coolant', 'the fluid that carries heat away from the engine'),
+  ('A heater core', 'a small radiator that warms the car cabin'),
+  ('An air conditioning compressor', 'the pump that pressurizes refrigerant'),
+  ('Refrigerant', 'the fluid that carries heat in air conditioning'),
+  ('A cabin air filter', 'a filter that cleans air entering the cabin'),
+  ('Windshield wipers', 'blades that clear rain from the windshield'),
+  ('A defroster', 'a system that clears fog or ice from glass'),
+  ('Headlight aim', 'the direction headlights point, adjusted for safety'),
+  ('A turn signal relay', 'a device that makes turn lights flash'),
+  ('A car fuse box', 'a box holding fuses for car electrical circuits'),
+  ('The ignition switch', 'the switch that starts the car electrical system'),
+  ('A key fob', 'a remote that locks and unlocks the car'),
+  ('Cruise control', 'a system that holds a set driving speed'),
+  ('A tachometer', 'the gauge that shows engine revolutions per minute'),
+];
+
+const _shopFacts = <(String, String)>[
+  ('A claw hammer', 'a hammer with a claw for pulling nails'),
+  ('A ball-peen hammer', 'a hammer with a round end for shaping metal'),
+  ('A mallet', 'a hammer with a soft head that will not mar surfaces'),
+  ('A flathead screwdriver', 'a screwdriver with a single flat tip'),
+  ('A Phillips screwdriver', 'a screwdriver with a cross-shaped tip'),
+  ('A Torx driver', 'a driver with a star-shaped tip'),
+  ('An Allen wrench', 'an L-shaped wrench for hex-socket screws'),
+  ('A combination wrench', 'a wrench with open and box ends of one size'),
+  ('An adjustable wrench', 'a wrench whose jaw size can be changed'),
+  ('A socket wrench', 'a ratcheting handle used with sockets'),
+  ('A torque wrench', 'a wrench that tightens to a set twisting force'),
+  ('Pliers', 'a tool for gripping and turning small parts'),
+  ('Needle-nose pliers', 'pliers with long thin jaws for tight spaces'),
+  ('Locking pliers', 'pliers that clamp and stay locked on work'),
+  ('Wire cutters', 'a tool for cutting wire cleanly'),
+  ('A utility knife', 'a knife with a retractable replaceable blade'),
+  ('A tape measure', 'a flexible ruler that retracts into a case'),
+  ('A combination square', 'a tool for marking right angles and depths'),
+  ('A level', 'a tool that shows if a surface is horizontal'),
+  ('A plumb bob', 'a weight on a string that shows true vertical'),
+  ('A chalk line', 'a string with chalk that snaps a straight line'),
+  ('A handsaw', 'a saw worked by hand for cutting wood'),
+  ('A crosscut saw', 'a saw for cutting across wood grain'),
+  ('A rip saw', 'a saw for cutting along wood grain'),
+  ('A coping saw', 'a thin saw for cutting curves and shapes'),
+  ('A hacksaw', 'a saw with a fine blade for cutting metal'),
+  ('A circular saw', 'a power saw with a round spinning blade'),
+  ('A jigsaw', 'a power saw with a short blade for curves'),
+  ('A table saw', 'a saw with a blade rising through a table'),
+  ('A miter saw', 'a saw that cuts wood at set angles'),
+  ('A band saw', 'a saw with a continuous loop blade'),
+  ('A drill press', 'a fixed machine that drills straight holes'),
+  ('A twist drill bit', 'a spiral bit for drilling holes'),
+  ('A spade bit', 'a flat bit for large holes in wood'),
+  ('A countersink', 'a tool that widens a hole top for a screw head'),
+  ('A tap', 'a tool that cuts threads inside a hole'),
+  ('A die', 'a tool that cuts threads on a rod or bolt'),
+  ('A file', 'a tool with teeth for smoothing metal or wood'),
+  ('A rasp', 'a coarse file for shaping wood quickly'),
+  ('Sandpaper grit', 'a number for roughness; higher means finer'),
+  ('A wood chisel', 'a sharp tool for carving and trimming wood'),
+  ('A plane', 'a tool that shaves thin layers off wood'),
+  ('A clamp', 'a device that holds work firmly in place'),
+  ('A bench vise', 'a fixed clamp on a workbench for holding work'),
+  ('Wood grain', 'the direction of fibers in a piece of wood'),
+  ('Plywood', 'thin wood layers glued with grains crossed'),
+  ('A board foot', 'a wood measure: 12 by 12 by 1 inch'),
+  ('A nail set', 'a tool that drives a nail head below the surface'),
+  ('A wood screw', 'a screw with threads that grip wood'),
+  ('A lag bolt', 'a heavy screw for fastening thick wood'),
+  ('A carriage bolt', 'a bolt with a smooth round head'),
+  ('A washer', 'a flat ring that spreads load under a nut'),
+  ('A lock washer', 'a washer that resists loosening from vibration'),
+  ('A wing nut', 'a nut tightened by hand with two wings'),
+  ('Galvanized steel', 'steel coated with zinc to resist rust'),
+  ('Stainless steel', 'steel alloy that resists rust well'),
+  ('Cast iron', 'iron cast in molds, strong but brittle'),
+  ('A weld', 'a joint made by melting metals together'),
+  ('Arc welding', 'welding with an electric arc to melt metal'),
+  ('A soldering iron', 'a heated tool that melts solder for joints'),
+  ('Flux', 'a substance that cleans metal so solder flows'),
+  ('A pipe wrench', 'a wrench with teeth that grip round pipe'),
+  ('Thread seal tape', 'tape wrapped on pipe threads to stop leaks'),
+  ('A stud finder', 'a tool that locates framing behind a wall'),
+  ('Drywall', 'gypsum panels used for interior walls'),
+  ('A putty knife', 'a flat blade for spreading filler or scraping'),
+  ('Wood glue', 'adhesive made for bonding wood joints'),
+  ('Epoxy', 'a two-part glue that hardens very strong'),
+  ('Safety glasses', 'eye protection worn when cutting or grinding'),
+  ('Hearing protection', 'earplugs or muffs that guard against loud noise'),
+  ('A dust mask', 'a mask that filters dust from breathing air'),
+  ('Work gloves', 'gloves that protect hands from cuts and heat'),
+  ('A fire extinguisher', 'a device that puts out small fires'),
+  ('A ground fault outlet', 'an outlet that cuts power when current leaks'),
+  ('A circuit tester', 'a tool that checks if a wire is live'),
+  ('A wire stripper', 'a tool that removes insulation from wire ends'),
+  ('Electrical tape', 'insulating tape for covering wire joints'),
+  ('A stud', 'a vertical framing board inside a wall'),
+];
+
+/// Numeric choice set with distinct distractors around [answer].
+List<String> _numChoices(num answer, num step, String unit) {
+  String f(num v) =>
+      v == v.roundToDouble() ? '${v.toInt()}$unit' : '$v$unit';
+  return [f(answer), f(answer + step), f(answer - step), f(answer + 2 * step)];
+}
+
+/// Computed Arithmetic Reasoning word problems (9 families x 10).
+List<Q> _arith2() {
+  final out = <Q>[];
+  const items = [
+    'notebooks', 'water bottles', 'pairs of gloves', 'flashlights',
+    'meal kits', 'tool sets', 'rain ponchos', 'first aid kits',
+    'sleeping mats', 'backpacks',
+  ];
+  for (var i = 0; i < 10; i++) {
+    // 1. Unit price total.
+    final count = 6 + i * 2;
+    final price = 7 + i * 3;
+    final total = count * price;
+    out.add(Q('Arithmetic',
+        'A team buys $count ${items[i]} at \$$price each. What is the total cost?',
+        _numChoices(total, price, '').map((s) => '\$$s').toList(), 0,
+        'Multiply count by unit price: $count x \$$price = \$$total. '
+        'Adding the price once more or once less gives the wrong choices.'));
+    // 2. Discount sale price.
+    final base = 80 + i * 40;
+    final pct = 10 + (i % 4) * 5;
+    final sale = base - base * pct ~/ 100;
+    out.add(Q('Arithmetic',
+        'A jacket priced at \$$base is $pct% off. What is the sale price?',
+        _numChoices(sale, base * pct ~/ 100, '').map((s) => '\$$s').toList(),
+        0,
+        'Discount = $pct% of \$$base = \$${base * pct ~/ 100}. '
+        'Sale price = \$$base - \$${base * pct ~/ 100} = \$$sale. '
+        'The discount alone is not the sale price.'));
+    // 3. Tax added to a bill.
+    final bill = 50 + i * 25;
+    final taxPct = 4 + (i % 3) * 2;
+    final tax = bill * taxPct ~/ 100;
+    out.add(Q('Arithmetic',
+        'A repair bill is \$$bill before $taxPct% tax. What is the total with tax?',
+        _numChoices(bill + tax, tax, '').map((s) => '\$$s').toList(), 0,
+        'Tax = $taxPct% of \$$bill = \$$tax. Total = \$$bill + \$$tax '
+        '= \$${bill + tax}. Paying only the tax or skipping it is wrong.'));
+    // 4. Time from distance and speed.
+    final speed = 30 + i * 5;
+    final hours = 2 + (i % 5);
+    final miles = speed * hours;
+    out.add(Q('Arithmetic',
+        'A convoy drives $miles miles at $speed mph. How many hours does the trip take?',
+        _numChoices(hours, 1, ' hours'), 0,
+        'Time = distance / speed = $miles / $speed = $hours hours. '
+        'Multiplying distance by speed would give a far larger number.'));
+    // 5. Inverse work rate.
+    final workers = 4 + i;
+    final days = 12;
+    final work = workers * days;
+    final fewer = workers - 2;
+    final needDays = work ~/ fewer;
+    if (work % fewer == 0) {
+      out.add(Q('Arithmetic',
+          '$workers workers finish a job in $days days. At the same rate, how long do $fewer workers need?',
+          _numChoices(needDays, 2, ' days'), 0,
+          'Total work = $workers x $days = $work worker-days. '
+          '$work / $fewer = $needDays days. Fewer workers need more days, '
+          'not fewer.'));
+    } else {
+      out.add(Q('Arithmetic',
+          'A crew of $workers paints $work rooms in $days days, each worker painting at the same rate. How many rooms does one worker paint per day?',
+          _numChoices(work ~/ (workers * days), 1, ' rooms'), 0,
+          'Rooms per worker-day = $work / ($workers x $days) = '
+          '${work ~/ (workers * days)} room. Divide by both workers and days.'));
+    }
+    // 6. Ratio split.
+    final r1 = 2 + (i % 4);
+    final r2 = r1 + 3;
+    final part = 15 + i * 5;
+    final sum = (r1 + r2) * part;
+    out.add(Q('Arithmetic',
+        'Two units split \$$sum in the ratio $r1:$r2. How much does the larger unit get?',
+        _numChoices(r2 * part, part, '').map((s) => '\$$s').toList(), 0,
+        'Total parts = $r1 + $r2 = ${r1 + r2}. Each part = \$$sum / '
+        '${r1 + r2} = \$$part. Larger share = $r2 x \$$part = '
+        '\$${r2 * part}.'));
+    // 7. Missing score for a target average.
+    final a = 70 + i * 2;
+    final b = 76 + i;
+    final target = 80;
+    final need = target * 3 - a - b;
+    out.add(Q('Arithmetic',
+        'Scores of $a and $b are recorded. What third score gives an average of $target?',
+        _numChoices(need, 4, ''), 0,
+        'Three scores must total $target x 3 = ${target * 3}. '
+        '${target * 3} - $a - $b = $need. Averaging only two scores is '
+        'the common trap.'));
+    // 8. Percent growth.
+    final start = 400 + i * 200;
+    final grow = 5 + (i % 4) * 5;
+    final grown = start + start * grow ~/ 100;
+    out.add(Q('Arithmetic',
+        'A town of $start people grows by $grow%. What is the new population?',
+        _numChoices(grown, start * grow ~/ 100, ''), 0,
+        'Growth = $grow% of $start = ${start * grow ~/ 100}. '
+        'New population = $start + ${start * grow ~/ 100} = $grown.'));
+    // 9. Fuel use and cost.
+    final mpg = 20 + (i % 5) * 5;
+    final gallons = 6 + i;
+    final trip = mpg * gallons;
+    out.add(Q('Arithmetic',
+        'A truck uses 1 gallon every $mpg miles. How many gallons does a $trip-mile trip need?',
+        _numChoices(gallons, 2, ' gallons'), 0,
+        'Gallons = miles / miles per gallon = $trip / $mpg = $gallons '
+        'gallons. Multiplying would give miles, not gallons.'));
+  }
+  return out;
+}
+
+/// Computed Mathematics Knowledge items (9 families x 10).
+List<Q> _math2() {
+  final out = <Q>[];
+  for (var i = 0; i < 10; i++) {
+    // 1. Linear equation ax - b = c.
+    final a = 3 + (i % 5);
+    final x = 4 + i;
+    final b = 5 + i * 2;
+    final c = a * x - b;
+    out.add(Q('Math', 'Solve for x: ${a}x - $b = $c. What is x?',
+        ['x = $x', 'x = ${x + 1}', 'x = ${x - 1}', 'x = ${x + 2}'], 0,
+        'Add $b to both sides: ${a}x = ${c + b}. Divide by $a: x = $x. '
+        'Check: $a x $x - $b = $c.'));
+    // 2. System x + y and x - y.
+    final sx = 9 + i * 2;
+    final sy = 3 + i;
+    out.add(Q('Math',
+        'If x + y = ${sx + sy} and x - y = ${sx - sy}, what is x?',
+        ['x = $sx', 'x = $sy', 'x = ${sx + 2}', 'x = ${sx - 2}'], 0,
+        'Add the equations: 2x = ${(sx + sy) + (sx - sy)}, so x = $sx. '
+        'Then y = $sy, and $sx + $sy = ${sx + sy} checks out.'));
+    // 3. Exponents.
+    final base = 2 + (i % 3);
+    final e1 = 2 + (i ~/ 3);
+    final e2 = 1 + (i % 2);
+    var val = 1;
+    for (var k = 0; k < e1 + e2; k++) {
+      val *= base;
+    }
+    out.add(Q('Math',
+        'What is $base^$e1 x $base^$e2 as a single number?',
+        ['$val', '${val * base}', '${val ~/ base}', '${val + base}'], 0,
+        'Same base: add exponents, $base^${e1 + e2} = $val. '
+        'Multiplying the exponents instead is the common error.'));
+    // 4. Rectangle area and perimeter mix.
+    final len = 9 + i * 2;
+    final wid = 4 + (i % 6);
+    out.add(Q('Math',
+        'A rectangle is $len units long and $wid units wide. What is its perimeter?',
+        ['${2 * (len + wid)}', '${len * wid}', '${len + wid}',
+         '${2 * len + wid}'], 0,
+        'Perimeter = 2 x (length + width) = 2 x ${len + wid} = '
+        '${2 * (len + wid)}. Length x width would be the area, '
+        '${len * wid}.'));
+    // 5. Pythagorean triple scaled.
+    final scale = 1 + i;
+    final legA = 3 * scale;
+    final legB = 4 * scale;
+    final hyp = 5 * scale;
+    out.add(Q('Math',
+        'A right triangle has legs $legA and $legB. What is the hypotenuse?',
+        ['$hyp', '${legA + legB}', '${hyp + scale}', '${hyp - scale}'], 0,
+        'By Pythagoras: $legA^2 + $legB^2 = ${legA * legA + legB * legB} '
+        '= $hyp^2, so the hypotenuse is $hyp. Adding the legs is wrong.'));
+    // 6. Slope from two points.
+    final rise = 2 + (i % 5);
+    final run = 1 + (i % 3);
+    final x1 = i;
+    final y1 = 3 + i;
+    final x2 = x1 + run;
+    final y2 = y1 + rise;
+    final slope = rise / run;
+    final slopeText = slope == slope.roundToDouble()
+        ? '${slope.toInt()}'
+        : '$rise/$run';
+    out.add(Q('Math',
+        'What is the slope of the line through ($x1, $y1) and ($x2, $y2)?',
+        [slopeText, '$run/$rise', '${rise + run}', '${rise + run + 2}'], 0,
+        'Slope = rise / run = ($y2 - $y1) / ($x2 - $x1) = $rise/$run'
+        '${slopeText == '$rise/$run' ? '' : ' = $slopeText'}. '
+        'Run over rise would flip the fraction.'));
+    // 7. Roots of a quadratic.
+    final r1 = 2 + (i % 6);
+    final r2 = 3 + (i % 5);
+    out.add(Q('Math',
+        'What are the solutions of x^2 - ${r1 + r2}x + ${r1 * r2} = 0?',
+        ['x = $r1 and x = $r2', 'x = -$r1 and x = -$r2',
+         'x = ${r1 + r2} and x = ${r1 * r2}', 'x = 0 and x = ${r1 + r2}'], 0,
+        'Factor: (x - $r1)(x - $r2) = 0, because $r1 + $r2 = ${r1 + r2} '
+        'and $r1 x $r2 = ${r1 * r2}. So x = $r1 or x = $r2.'));
+    // 8. Inequality.
+    final m = 2 + (i % 4);
+    final bound = 5 + i;
+    final rhs = m * bound;
+    out.add(Q('Math', 'Solve the inequality: ${m}x < $rhs. The solution is:',
+        ['x < $bound', 'x > $bound', 'x < $rhs', 'x > ${bound + m}'], 0,
+        'Divide both sides by $m (positive, so the sign stays): '
+        'x < $rhs / $m = $bound. The sign flips only when dividing by '
+        'a negative number.'));
+    // 9. Probability with a bag of marbles.
+    final red = 3 + (i % 5);
+    final blue = 5 + (i % 4);
+    final totalM = red + blue;
+    out.add(Q('Math',
+        'A bag holds $red red and $blue blue marbles. What is the probability of drawing a red marble?',
+        ['$red/$totalM', '$blue/$totalM', '$red/$blue', '1/$totalM'], 0,
+        'Probability = favorable / total = $red / ($red + $blue) = '
+        '$red/$totalM. Using only blue or only red in the denominator '
+        'is the trap.'));
+  }
+  return out;
+}
+
+/// Computed Electronics items: Ohm law and power (16).
+List<Q> _electronicsComputed() {
+  final out = <Q>[];
+  for (var i = 0; i < 8; i++) {
+    final amps = 2 + i;
+    final ohms = 3 + (i % 5) * 2;
+    final volts = amps * ohms;
+    out.add(Q('Electronics',
+        'A $volts V source drives a $ohms ohm resistor. What current flows?',
+        _numChoices(amps, 1, ' A'), 0,
+        'Ohm law: I = V / R = $volts / $ohms = $amps A. Multiplying '
+        'voltage by resistance would give a huge, wrong current.'));
+    final v2 = 6 + i * 3;
+    final a2 = 2 + (i % 4);
+    final watts = v2 * a2;
+    out.add(Q('Electronics',
+        'A device runs at $v2 V and draws $a2 A. How much power does it use?',
+        _numChoices(watts, v2, ' W'), 0,
+        'Power P = V x I = $v2 x $a2 = $watts W. Dividing voltage by '
+        'current would give resistance, not power.'));
+  }
+  return out;
+}
+
+/// Computed Mechanical items: torque, gears, pressure, work (16).
+List<Q> _mechanicalComputed() {
+  final out = <Q>[];
+  for (var i = 0; i < 4; i++) {
+    final force = 20 + i * 10;
+    final arm = 2 + i;
+    out.add(Q('Mechanical',
+        'A force of $force N is applied $arm m from a pivot. What torque results?',
+        _numChoices(force * arm, force, ' N-m'), 0,
+        'Torque = force x lever arm = $force x $arm = ${force * arm} '
+        'N-m. A longer arm gives more torque for the same force.'));
+    final teethA = 12 + i * 4;
+    final teethB = teethA * 2;
+    final rpmA = 200 + i * 50;
+    out.add(Q('Mechanical',
+        'A $teethA-tooth gear turning at $rpmA rpm drives a $teethB-tooth gear. How fast does the large gear turn?',
+        _numChoices(rpmA ~/ 2, 25, ' rpm'), 0,
+        'The large gear has twice the teeth, so it turns half as fast: '
+        '$rpmA / 2 = ${rpmA ~/ 2} rpm, in the opposite direction.'));
+    final load = 400 + i * 200;
+    final area = 4 + i * 2;
+    out.add(Q('Mechanical',
+        'A load of $load N rests on an area of $area square meters. What pressure does it apply?',
+        _numChoices(load ~/ area, 10, ' Pa'), 0,
+        'Pressure = force / area = $load / $area = ${load ~/ area} Pa. '
+        'Spreading the same force over more area lowers pressure.'));
+    final push = 30 + i * 15;
+    final dist = 4 + i * 2;
+    out.add(Q('Mechanical',
+        'You push with $push N of force over $dist m. How much work do you do?',
+        _numChoices(push * dist, push, ' J'), 0,
+        'Work = force x distance = $push x $dist = ${push * dist} J. '
+        'Force alone, without distance, is not work.'));
+  }
+  return out;
+}
+
+/// Paragraph Comprehension: main idea, detail, inference, purpose.
+List<Q> _paragraphs2() {
+  const items = <(String, String, String, List<String>, String)>[
+    ('A first aid kit should hold bandages, antiseptic wipes, and gloves. Checking it every few months keeps supplies fresh and complete.',
+     'The main idea is:', 'A first aid kit needs regular checks to stay ready.',
+     ['Bandages are the only supply that matters.', 'Gloves are rarely used in first aid.', 'Kits should be checked once in a lifetime.'],
+     'Both sentences are about keeping the kit stocked and checked.'),
+    ('The ferry crosses the river every 30 minutes. On foggy mornings, crossings may be delayed until visibility improves.',
+     'According to the passage, crossings are delayed when:',
+     'fog makes it hard to see.',
+     ['the river level is too low.', 'passengers arrive late.', 'the ferry needs fuel.'],
+     'The passage names foggy mornings and poor visibility as the cause.'),
+    ('Maria saved for a year to buy a used car. She compared prices at four lots before choosing one with low mileage.',
+     'You can infer that Maria:', 'was careful with her money.',
+     ['bought the first car she saw.', 'did not need a car at all.', 'worked at a car lot.'],
+     'Saving a year and comparing four lots shows careful spending.'),
+    ('To assemble the shelf, first lay out all boards and screws. Then attach the sides to the top before adding the back panel.',
+     'The author purpose is to:', 'explain steps in order.',
+     ['sell a new kind of shelf.', 'describe a finished room.', 'warn against using screws.'],
+     'Words like first and then show a step-by-step order.'),
+    ('Bees communicate the location of flowers by dancing. The angle of the dance shows direction, and its length shows distance.',
+     'The dance of a bee tells other bees:', 'where flowers are located.',
+     ['when rain is coming.', 'how many bees are nearby.', 'which flowers are poisonous.'],
+     'Direction and distance together give the flower location.'),
+    ('The old lighthouse still guides ships along the rocky coast. Its lamp, once oil-fed, now runs on solar power.',
+     'The main idea is:', 'The lighthouse still works, with modern power.',
+     ['Oil lamps are better than solar power.', 'Ships no longer need guidance.', 'The coast is too rocky for ships.'],
+     'The passage stresses continued use with a power change.'),
+    ('Regular oil changes remove dirt that builds up in an engine. Skipping them lets grit wear down moving parts.',
+     'Skipping oil changes can cause:', 'extra wear inside the engine.',
+     ['the fuel to burn faster.', 'the tires to lose air.', 'the battery to charge slowly.'],
+     'Dirt and grit wearing parts is the stated result.'),
+    ('The committee postponed the vote until Friday. Several members wanted more time to read the full report.',
+     'The vote was postponed because:', 'members needed time to read the report.',
+     ['the report was already approved.', 'Friday is a holiday.', 'no members attended.'],
+     'The second sentence gives the reason directly.'),
+    ('Desert nights can be very cold even after hot days. Dry air and clear skies let heat escape quickly after sunset.',
+     'You can infer that desert heat:', 'does not stay long after sunset.',
+     ['makes nights warmer than days.', 'comes only from the sand.', 'lasts all winter.'],
+     'Heat escaping quickly means nights cool fast.'),
+    ('A resume should use action verbs like led, built, and trained. Such words show results more clearly than vague duties.',
+     'The author advises job seekers to:', 'use strong action verbs.',
+     ['list every duty in detail.', 'avoid showing results.', 'write very long resumes.'],
+     'The advice is to choose verbs that show results.'),
+    ('The river flooded after three days of heavy rain. Sandbags along the bank kept most homes dry.',
+     'Most homes stayed dry because:', 'sandbags held back the water.',
+     ['the rain stopped at once.', 'homes were built on hills.', 'the river changed course.'],
+     'Sandbags along the bank are credited in the passage.'),
+    ('Photosynthesis needs sunlight, water, and carbon dioxide. A plant missing any one of these cannot make food.',
+     'A plant cannot make food without:', 'sunlight, water, and carbon dioxide.',
+     ['soil and fertilizer only.', 'insects and birds.', 'shade and cold air.'],
+     'All three listed items are required.'),
+    ('The coach benched the star player for missing practice. Teammates said the rule applied to everyone equally.',
+     'You can infer the coach:', 'enforces rules fairly.',
+     ['dislikes the star player.', 'never holds practice.', 'wants to lose the game.'],
+     'Applying the rule to a star shows fairness.'),
+    ('Turn off the water before replacing a faucet washer. This prevents flooding while the valve is open.',
+     'The first step in the repair is to:', 'shut off the water supply.',
+     ['open the valve fully.', 'replace the washer at once.', 'fill the sink with water.'],
+     'The passage puts turning off water first.'),
+    ('Libraries now lend e-books as well as printed ones. Readers can borrow from home at any hour.',
+     'The main idea is:', 'Libraries offer digital borrowing too.',
+     ['Printed books are being removed.', 'Readers must visit at night.', 'E-books cost more than print.'],
+     'The passage adds e-books and home borrowing.'),
+    ('The hikers carried extra water because the trail had no streams. By noon, the sun made the climb much harder.',
+     'The hikers carried extra water because:', 'no water was available on the trail.',
+     ['the sun was already hot at dawn.', 'water was sold at the top.', 'their bottles were empty at home.'],
+     'The reason given is the lack of streams.'),
+    ('A budget that ignores small daily costs often fails. Coffee, snacks, and fees can add up to a large monthly sum.',
+     'The author warns that:', 'small costs can break a budget.',
+     ['coffee should never be bought.', 'budgets are useless.', 'fees are always small.'],
+     'Small daily costs adding up is the warning.'),
+    ('The museum offers free entry on the first Sunday each month. Crowds are largest on those days, so arriving early helps.',
+     'Visitors are advised to arrive early because:', 'free days draw large crowds.',
+     ['the museum closes at noon.', 'tickets sell out online.', 'parking is free only early.'],
+     'Largest crowds on free days is the reason.'),
+    ('Steel expands slightly when heated. Bridge builders leave gaps so the structure can move without cracking.',
+     'Gaps in bridges allow for:', 'expansion of steel in heat.',
+     ['rain to drain away.', 'cars to pass faster.', 'workers to cross safely.'],
+     'The gaps let heated steel expand without damage.'),
+    ('The letter apologized for the delay and promised a refund. It also gave a phone number for further questions.',
+     'The letter purpose was to:', 'apologize and offer a refund.',
+     ['announce a new product.', 'ask for a payment.', 'close an account.'],
+     'Apology, refund and contact number show the purpose.'),
+    ('Ants leave scent trails that other ants follow to food. When the food is gone, the trail slowly fades.',
+     'Ant scent trails:', 'guide ants to food and then fade.',
+     ['last forever once made.', 'keep other ants away.', 'are made only in winter.'],
+     'Following to food and fading is stated.'),
+    ('The new bus route cuts travel time by 20 minutes. Riders who once drove now leave their cars at home.',
+     'You can infer the new route:', 'attracted former drivers.',
+     ['is slower than driving.', 'runs only at night.', 'costs more than a car.'],
+     'Drivers leaving cars home shows the route won them over.'),
+    ('Wash hands before handling food to remove germs. Clean surfaces also stop bacteria from spreading to meals.',
+     'The passage is mainly about:', 'keeping food safe from germs.',
+     ['cooking food quickly.', 'buying fresh vegetables.', 'storing food in freezers.'],
+     'Handwashing and clean surfaces both target germs.'),
+    ('The treaty ended a war that had lasted six years. Both sides agreed to withdraw troops from the border.',
+     'Under the treaty, both sides would:', 'pull troops back from the border.',
+     ['pay for the war damage.', 'share one army.', 'close the border forever.'],
+     'Withdrawing troops is the stated agreement.'),
+    ('Ice floats because it is less dense than liquid water. This lets fish survive under frozen lakes in winter.',
+     'Fish can survive under ice because:', 'ice floats on top of the water.',
+     ['lakes never fully freeze.', 'fish sleep all winter.', 'water is warmest at the surface.'],
+     'Floating ice leaves liquid water below for fish.'),
+    ('The instructor repeated the safety rules before every drill. New recruits soon knew them by heart.',
+     'Repeating the rules helped recruits:', 'memorize them.',
+     ['skip the drills.', 'finish faster.', 'avoid the instructor.'],
+     'Knowing by heart means memorized.'),
+    ('A smartphone battery drains faster in cold weather. Keeping the phone in an inside pocket helps it last longer.',
+     'To save battery in cold weather, you should:', 'keep the phone warm near your body.',
+     ['turn the screen brighter.', 'charge it outdoors.', 'use it more often.'],
+     'The inside pocket keeps the phone warm.'),
+    ('The novel opens with a storm at sea. By the second chapter, the crew reaches a strange island.',
+     'The story begins:', 'with a storm during a voyage.',
+     ['on a strange island.', 'in a quiet harbor town.', 'after the crew returns home.'],
+     'The opening scene is the storm at sea.'),
+    ('Farmers rotate crops to keep soil healthy. Planting beans one year returns nitrogen that corn used the year before.',
+     'Crop rotation helps soil by:', 'replacing nutrients like nitrogen.',
+     ['using more fertilizer.', 'keeping fields empty.', 'attracting more insects.'],
+     'Beans returning nitrogen is the example given.'),
+    ('The advertisement claimed the shoes made runners faster. No test results were shown to support the claim.',
+     'The author suggests the claim:', 'lacks proof.',
+     ['was proven by tests.', 'is true for all runners.', 'came from a doctor.'],
+     'No test results means the claim is unsupported.'),
+    ('A compass works poorly near large metal objects. The needle may point toward the metal instead of north.',
+     'Near metal, a compass needle may:', 'point the wrong way.',
+     ['spin without stopping.', 'point south always.', 'stop moving at all.'],
+     'Pointing at metal instead of north is wrong direction.'),
+    ('The town built a levee after the flood of 2010. Since then, high water has not reached the main street.',
+     'The levee has:', 'kept floodwater from main street.',
+     ['caused more flooding.', 'been removed twice.', 'moved the river.'],
+     'High water not reaching the street shows it works.'),
+    ('Practice with a metronome improves timing. Musicians start slow, then raise the speed as accuracy grows.',
+     'Musicians raise speed only after:', 'accuracy improves at slow speed.',
+     ['buying a new instrument.', 'memorizing the piece fully.', 'playing in public.'],
+     'Speed rises as accuracy grows, in that order.'),
+    ('The report blamed the accident on worn brakes. Inspectors found the pads thinner than the safety limit.',
+     'The accident was blamed on:', 'brake pads worn too thin.',
+     ['a wet road surface.', 'driver fatigue.', 'a broken headlight.'],
+     'Thin pads below the limit are the cause named.'),
+    ('Honey never spoils if kept sealed and dry. Archaeologists found edible honey in ancient tombs.',
+     'The main idea is:', 'Sealed honey can last for ages.',
+     ['Tombs are good places for food.', 'Honey must be refrigerated.', 'Ancient people ate only honey.'],
+     'Edible ancient honey proves the long life.'),
+    ('The workshop requires safety glasses at all times. Anyone without them must leave the work area.',
+     'Workers without safety glasses must:', 'leave the work area.',
+     ['borrow tools instead.', 'work only at night.', 'sign a form and stay.'],
+     'Leaving is the stated rule.'),
+    ('A young tree needs water deep at its roots. Light daily sprinkling keeps roots near the surface, where they dry out.',
+     'Deep watering is better because:', 'it encourages roots to grow down.',
+     ['it uses less water overall.', 'sprinkling harms leaves.', 'roots dislike surface soil.'],
+     'Surface roots drying out is the problem avoided.'),
+    ('The ferry crew announced a 15-minute delay. Passengers were offered coffee while they waited on deck.',
+     'Passengers were given coffee because:', 'they had to wait during a delay.',
+     ['the ferry had no seats.', 'coffee is always free.', 'the trip was cancelled.'],
+     'Coffee during the wait follows the delay announcement.'),
+    ('Volunteers planted 200 trees along the riverbank. The roots will hold soil and shade the water for fish.',
+     'The trees will help by:', 'holding soil and shading the water.',
+     ['blocking the river flow.', 'feeding the volunteers.', 'marking the town border.'],
+     'Roots holding soil and shade are both named.'),
+    ('The instructions warned against mixing the two cleaners. Together they release a gas that harms lungs.',
+     'Mixing the cleaners is dangerous because:', 'it creates a harmful gas.',
+     ['it stains surfaces.', 'it wastes both products.', 'it smells unpleasant.'],
+     'Gas harming lungs is the danger stated.'),
+  ];
+  return [
+    for (final (passage, ask, correct, wrong, why) in items)
+      Q('Paragraph', 'Read: "$passage" $ask', [correct, ...wrong], 0,
+          '$why The other choices are not supported by the passage.'),
+  ];
+}
+
+/// Every question in this expansion, grouped by section.
+final List<Q> moreBank = [
+  ..._arith2(),
+  ..._math2(),
+  ..._wordContext(),
+  ..._facts('Word knowledge', _wordFacts2, '{term} most nearly means:'),
+  ..._paragraphs2(),
+  ..._facts('Science', _scienceFacts2, 'Which best describes {term}?'),
+  ..._facts('Mechanical', _mechanicalFacts2, 'Which best describes {term}?'),
+  ..._mechanicalComputed(),
+  ..._facts('Electronics', _electronicsFacts2, 'Which best describes {term}?'),
+  ..._electronicsComputed(),
+  ..._facts('Auto', _autoFacts2, 'Which best describes {term}?'),
+  ..._facts('Shop', _shopFacts, 'Which best describes {term}?'),
+];

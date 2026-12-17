@@ -1,8 +1,8 @@
 {
   "@@locale": "en",
   "appName": "ASVAB Prep",
-  "homeTitle": "ASVAB Prep 2027",
-  "heroTitle": "Your mission: pass the ASVAB",
+  "homeTitle": "ASVAB Prep Enlist Path 2027",
+  "heroTitle": "Your mission: train for the ASVAB",
   "heroSub": "Follow the enlistment route, station by station. A simple explanation at every step.",
   "sectionsTitle": "Sections",
   "freeOf": "{free} of {total} free",
@@ -50,7 +50,7 @@
   "practice": "Open station",
   "disclaimer": "Original practice questions. Not official exam material and not affiliated with the U.S. Department of Defense. Questions are in English.",
   "onboarding1Title": "Your route to enlistment",
-  "onboarding1Body": "8 stations: arithmetic, math, words, reading, science, mechanical, electronics and auto. One station at a time.",
+  "onboarding1Body": "9 stations: arithmetic, math, words, reading, science, mechanical, electronics, auto and shop. One station at a time.",
   "onboarding2Title": "A briefing for every answer",
   "onboarding2Body": "Tap any free question to open it. Each answer has a simple explanation, free or Pro.",
   "onboarding3Title": "Start free, earn your rank",
@@ -105,6 +105,7 @@
   "sectionMechanical": "Mechanical Comprehension",
   "sectionElectronics": "Electronics Information",
   "sectionAuto": "Auto Information",
+  "sectionShop": "Shop Information",
   "home": "Mission",
   "adLabel": "Ad",
   "freeQuestions": "{count} free questions",
@@ -124,7 +125,7 @@
     }
   },
   "missionTag": "MISSION: ENLISTMENT",
-  "routeTitle": "Your route: 8 sections",
+  "routeTitle": "Your route: 9 sections",
   "routeSub": "Tap a station to see its questions.",
   "station": "Station {number}",
   "@station": {

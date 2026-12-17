@@ -3,7 +3,7 @@ import 'package:asvabprep/core/questions.dart';
 
 void main() {
   test('bank is well formed', () {
-    expect(bank.length, greaterThanOrEqualTo(450));
+    expect(bank.length, greaterThanOrEqualTo(1100));
     for (final q in bank) {
       expect(q.choices.length, 4);
       expect(q.answer, inInclusiveRange(0, 3));

@@ -1,7 +1,7 @@
 name: asvabprep
-description: "ASVAB Prep 2027: original practice questions for every ASVAB section with simple explanations, timed mocks, and mistakes review."
+description: "ASVAB Prep Enlist Path 2027: 1104 original practice questions across 9 ASVAB sections with simple explanations for every answer, timed mocks, and mistakes review."
 publish_to: 'none'
-version: 1.2.0+3
+version: 1.3.0+4
 
 environment:
   sdk: ^3.14.0

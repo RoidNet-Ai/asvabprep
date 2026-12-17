@@ -1,20 +1,19 @@
-=== GOOGLE PLAY — EN (copy-paste ready) ===
-Source of truth: fastlane/metadata/ in this repo. Keep this file in sync with it.
+=== GOOGLE PLAY — EN (copy-paste ready, mirrors fastlane) ===
 
-Title/Name (27/30): ASVAB Prep Enlist Path 2027
-Subtitle (Play: use short description) (28/30): Military entry practice test
+App Title (27/30):
+ASVAB Prep Enlist Path 2027
 
-Short/Promotional:
-486 ASVAB questions for military entry. 165 free, explanations free.
+Short Description (71/80):
+1104 ASVAB questions, free explanations, timed mock. 383 free to start.
 
-Description:
-Prepare for military entry and pass your ASVAB with confidence.
+Full Description (1553/4,000):
+Train station by station for the ASVAB.
 
-ASVAB Prep Enlist Path 2027 gives you 486 original practice questions across 8 sections: Arithmetic Reasoning, Mathematics Knowledge, Word Knowledge, Paragraph Comprehension, General Science, Mechanical Comprehension, Electronics Information, and Auto Information. Assembling Objects is not included.
+ASVAB Prep Enlist Path 2027 gives you 1104 original practice questions across 9 sections: Arithmetic Reasoning, Mathematics Knowledge, Word Knowledge, Paragraph Comprehension, General Science, Mechanical Comprehension, Electronics Information, Auto Information, and Shop Information. Assembling Objects is not included.
 
 WHY THIS APP
 - Every explanation is free. No locked explanations, ever.
-- 165 questions are free to start: 35% of every section, with the free and locked counts shown clearly.
+- 383 questions are free to start: 35% of every section, with the free and locked counts shown clearly.
 - Watch a short video to open 10 more questions in a section.
 - Simple language and one clear step at a time, with large readable text.
 - Timed mock exam (25 questions) at real test pace, plus mistakes review.
@@ -22,9 +21,9 @@ WHY THIS APP
 - No account and no sign-up. Your progress stays on your device.
 
 PRO
-Go Pro to open all 486 questions and remove ads: weekly, monthly, yearly, or lifetime. Prices are shown in the app from the store. Subscriptions renew automatically unless cancelled at least 24 hours before the period ends; manage or cancel in your store account. Lifetime is a one-time purchase and does not renew.
+Go Pro to open all 1104 questions and remove ads: weekly, monthly, yearly, or lifetime. Prices are shown in the app from the store. Subscriptions renew automatically unless cancelled at least 24 hours before the period ends; manage or cancel in your store account. Lifetime is a one-time purchase and does not renew.
 
-This is an independent study app with original questions. It is not affiliated with or endorsed by the U.S. Department of Defense or any branch of the armed forces, and it is not official exam material. The ASVAB name is used only to say which test this app helps you study for.
+This is an independent study app with original questions. It is not affiliated with or endorsed by the U.S. Department of Defense or any branch of the armed forces, and it is not official exam material.
 
 Terms of Use (EULA): https://roidnet.com/links/app-terms.html
 Privacy Policy: https://roidnet.com/links/app-privacy.html

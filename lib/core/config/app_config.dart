@@ -8,7 +8,7 @@ class AppConfig {
   static const String packageSuffix = 'asvabprep';
   static const String appNameEn = 'ASVAB Prep';
   static const String appNameAr = 'ASVAB Prep';
-  static const String storeTitle = 'ASVAB Prep 2027: Practice Test';
+  static const String storeTitle = 'ASVAB Prep Enlist Path 2027';
   static const String developerName = 'RoidNet';
 
   // Monetization: free tier + Pro (RevenueCat) + AdMob.

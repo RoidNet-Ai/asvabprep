@@ -5,10 +5,10 @@ import 'package:asvabprep/core/questions.dart';
 void main() {
   test('bank is balanced across sections', () {
     for (final s in FreeTier.sections) {
-      expect(FreeTier.indexesOf(s).length, greaterThanOrEqualTo(30),
+      expect(FreeTier.indexesOf(s).length, greaterThanOrEqualTo(70),
           reason: '$s too thin');
     }
-    expect(bank.length, greaterThanOrEqualTo(450));
+    expect(bank.length, greaterThanOrEqualTo(1100));
   });
 
   test('free tier is 35% per section capped at 100', () {

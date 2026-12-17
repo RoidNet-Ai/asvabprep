@@ -1,1 +1,1 @@
-asvab,military,army,navy,air force,marines,arithmetic,mechanical,electronics,science,vocabulary,afqt
+asvab,afqt,military,army,navy,arithmetic,mechanical,electronics,shop,science,vocabulary

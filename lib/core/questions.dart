@@ -1,4 +1,5 @@
 import 'extra_questions.dart';
+import 'more_questions.dart';
 
 /// Original ASVAB-style practice questions written for this app.
 /// Domains: Arithmetic Reasoning, Word Knowledge, Paragraph
@@ -56,7 +57,7 @@ const _coreBank = <Q>[
       1, 'Area = (base x height) / 2 = 30.'),
   Q('Math', 'Simplify 4^3 / 4: what is the value?',
       ['4', '12', '16', '64'],
-      2, '4^3 = 64; 64 / 4 = 16.'),
+      2, '4^3 = 64; 64 / 4 = 16. The other choices do not match this result.'),
   Q('Science', 'The human body\'s basic unit of life is the:',
       ['organ', 'cell', 'tissue', 'atom'],
       1, 'Cells are the basic structural and functional units.'),
@@ -77,10 +78,10 @@ const _coreBank = <Q>[
       2, '3 + 5 = 8 parts; 40 / 8 = 5 per part; 5 x 5 = 25.'),
   Q('Arithmetic', 'The average of 12, 18, 20 and 22 is:',
       ['17', '18', '19', '20'],
-      1, 'Sum = 72; 72 / 4 = 18.'),
+      1, 'Sum = 72; 72 / 4 = 18. The other choices do not match this result.'),
   Q('Arithmetic', 'What is 3/4 of 96?',
       ['64', '70', '72', '78'],
-      2, '96 / 4 = 24, times 3 = 72.'),
+      2, '96 / 4 = 24, times 3 = 72. The other choices do not match this result.'),
   Q('Arithmetic', 'A price of \$250 rises by 20%. The new price is:',
       ['\$270', '\$280', '\$300', '\$320'],
       2, '20% of 250 = 50; 250 + 50 = 300.'),
@@ -92,13 +93,13 @@ const _coreBank = <Q>[
       2, 'Work = 7 x 6 = 42 worker-days; 42 / 3 = 14 days.'),
   Q('Arithmetic', '0.125 written as a fraction is:',
       ['1/6', '1/8', '1/10', '1/12'],
-      1, '0.125 = 125/1000 = 1/8.'),
+      1, '0.125 = 125/1000 = 1/8. The other choices do not match this result.'),
   Q('Arithmetic', '5! (5 factorial) equals:',
       ['25', '60', '120', '720'],
-      2, '5 x 4 x 3 x 2 x 1 = 120.'),
+      2, '5 x 4 x 3 x 2 x 1 = 120. The other choices do not match this result.'),
   Q('Arithmetic', 'A car drives 55 mph for 2.5 hours. Distance covered:',
       ['110 mi', '125.5 mi', '137.5 mi', '150 mi'],
-      2, '55 x 2.5 = 137.5 miles.'),
+      2, '55 x 2.5 = 137.5 miles. The other choices do not match this result.'),
   Q('Arithmetic', '\$1200 at 5% simple interest for 2 years earns:',
       ['\$60', '\$100', '\$120', '\$150'],
       2, '1200 x 0.05 x 2 = 120 dollars.'),
@@ -107,7 +108,7 @@ const _coreBank = <Q>[
       1, 'Perimeter = 2 x (length + width) = 2 x 14 = 28.'),
   Q('Arithmetic', 'A triangle has base 10 and height 6. Its area is:',
       ['16', '30', '60', '32'],
-      1, 'Area = (10 x 6) / 2 = 30.'),
+      1, 'Area = (10 x 6) / 2 = 30. The other choices do not match this result.'),
   Q('Arithmetic', '2/5 as a decimal is:',
       ['0.25', '0.4', '0.5', '0.45'],
       1, 'Divide numerator by denominator: 2 / 5 = 0.4.'),
@@ -116,7 +117,7 @@ const _coreBank = <Q>[
       2, 'Each term adds 5; 19 + 5 = 24.'),
   Q('Math', 'If x^2 = 49, then x equals:',
       ['7 only', '-7 only', '7 or -7', '49'],
-      2, 'Both 7 and -7 square to 49.'),
+      2, 'Both 7 and -7 square to 49. The other choices do not match this result.'),
   Q('Math', 'Solve for x: 3(x - 4) = 12. What is x?',
       ['x = 0', 'x = 4', 'x = 8', 'x = 6'],
       2, 'Divide both sides by 3: x - 4 = 4, so x = 8.'),
@@ -125,7 +126,7 @@ const _coreBank = <Q>[
       1, 'In y = mx + b, the slope is m = 3.'),
   Q('Math', '2^5 equals:',
       ['10', '25', '32', '64'],
-      2, '2 x 2 x 2 x 2 x 2 = 32.'),
+      2, '2 x 2 x 2 x 2 x 2 = 32. The other choices do not match this result.'),
   Q('Math', 'The square root of 144 is:',
       ['10', '11', '12', '14'],
       2, 'A dozen is 12, so a dozen dozen is 12 x 12 = 144.'),
@@ -134,7 +135,7 @@ const _coreBank = <Q>[
       0, 'Powers with the same base add: 3 + 4 = 7.'),
   Q('Math', 'x^2 + 5x + 6 factors as:',
       ['(x + 1)(x + 6)', '(x + 2)(x + 3)', '(x - 2)(x - 3)', '(x + 5)(x + 1)'],
-      1, '2 x 3 = 6 and 2 + 3 = 5.'),
+      1, '2 x 3 = 6 and 2 + 3 = 5. The other choices do not match this result.'),
   Q('Math', 'The angle supplementary to 65 degrees measures:',
       ['25', '105', '115', '295'],
       2, 'Supplementary angles sum to 180; 180 - 65 = 115.'),
@@ -281,7 +282,7 @@ const _coreBank = <Q>[
       2, 'Speed = distance / time = 300 / 5 = 60 mph.'),
   Q('Arithmetic', 'At \$18 per hour, 35 hours of work pays:',
       ['\$530', '\$600', '\$630', '\$650'],
-      2, '18 x 35 = 630 dollars.'),
+      2, '18 x 35 = 630 dollars. The other choices do not match this result.'),
   Q('Arithmetic', '6.4 / 0.8 equals:',
       ['0.8', '4', '8', '12'],
       2, 'Multiply both by 10 to clear decimals: 64 / 8 = 8.'),
@@ -290,10 +291,10 @@ const _coreBank = <Q>[
       1, '3 squared is 9 and 4 squared is 16; 9 + 16 = 25.'),
   Q('Arithmetic', '1/3 + 1/6 equals:',
       ['1/2', '2/9', '1/4', '2/3'],
-      0, '2/6 + 1/6 = 3/6 = 1/2.'),
+      0, '2/6 + 1/6 = 3/6 = 1/2. The other choices do not match this result.'),
   Q('Arithmetic', '45 is what percent of 180?',
       ['20%', '25%', '30%', '40%'],
-      1, '45 / 180 = 0.25 = 25%.'),
+      1, '45 / 180 = 0.25 = 25%. The other choices do not match this result.'),
   Q('Arithmetic', '17 x 6 equals:',
       ['92', '96', '102', '112'],
       2, '17 x 6 = (10 x 6) + (7 x 6) = 60 + 42 = 102.'),
@@ -314,7 +315,7 @@ const _coreBank = <Q>[
       2, 'Check by multiplication: 7 x 120 = 840 exactly.'),
   Q('Arithmetic', 'What is 15% of 60?',
       ['6', '9', '12', '15'],
-      1, '15% of 60 = 0.15 x 60 = 9.'),
+      1, '15% of 60 = 0.15 x 60 = 9. The other choices do not match this result.'),
   Q('Arithmetic', 'sqrt(81) + sqrt(16) equals:',
       ['11', '12', '13', '14'],
       2, 'sqrt(81) = 9 and sqrt(16) = 4; 9 + 4 = 13.'),
@@ -356,13 +357,13 @@ const _coreBank = <Q>[
       2, '7 squared is 49 and 4 squared is 16; 49 - 16 = 33.'),
   Q('Math', 'A value rises from 40 to 50. The percent increase is:',
       ['10%', '20%', '25%', '50%'],
-      2, '(50 - 40) / 40 = 0.25 = 25%.'),
+      2, '(50 - 40) / 40 = 0.25 = 25%. The other choices do not match this result.'),
   Q('Math', 'The mean of 5, 10 and 15 is:',
       ['8', '10', '12', '15'],
       1, 'Sum is 5 + 10 + 15 = 30; mean = 30 / 3 = 10.'),
   Q('Math', 'The perimeter of an equilateral triangle with side 6 is:',
       ['12', '18', '24', '36'],
-      1, '3 equal sides: 6 x 3 = 18.'),
+      1, '3 equal sides: 6 x 3 = 18. The other choices do not match this result.'),
   Q('Word knowledge', 'COMMENCE most nearly means:',
       ['begin', 'end', 'argue', 'travel'],
       0, 'Commence means to start or begin.'),
@@ -440,25 +441,25 @@ const _coreBank = <Q>[
       1, 'Chlorophyll absorbs light for photosynthesis.'),
   Q('Science', 'The SI unit of energy is the:',
       ['newton', 'joule', 'watt', 'pascal'],
-      1, 'Energy is measured in joules.'),
+      1, 'Energy is measured in joules. The other choices do not match this result.'),
   Q('Science', 'The atomic number of an element counts its:',
       ['neutrons', 'protons', 'electrons and neutrons', 'isotopes'],
       1, 'Atomic number equals the number of protons.'),
   Q('Science', 'Ice turning into liquid water is called:',
       ['freezing', 'condensation', 'melting', 'sublimation'],
-      2, 'Solid to liquid is melting.'),
+      2, 'Solid to liquid is melting. The other choices do not match this result.'),
   Q('Science', 'Table salt has the chemical formula:',
       ['NaCl', 'KCl', 'CO2', 'H2SO4'],
       0, 'Salt is sodium chloride, NaCl.'),
   Q('Electronics', 'Electrical power equals voltage times:',
       ['resistance', 'current', 'capacitance', 'inductance'],
-      1, 'P = V x I, measured in watts.'),
+      1, 'P = V x I, measured in watts. The other choices do not match this result.'),
   Q('Electronics', 'A fuse protects a circuit by breaking it when there is too much:',
       ['voltage', 'current', 'resistance', 'capacitance'],
       1, 'Fuses melt when current exceeds their rating.'),
   Q('Electronics', 'A 60 W bulb on a 120 V supply draws about:',
       ['0.5 A', '2 A', '5 A', '20 A'],
-      0, 'I = P / V = 60 / 120 = 0.5 A.'),
+      0, 'I = P / V = 60 / 120 = 0.5 A. The other choices do not match this result.'),
   Q('Electronics', 'In a series circuit, the current is:',
       ['different in each part', 'the same everywhere', 'zero', 'doubled'],
       1, 'One path means one current through all parts.'),
@@ -518,7 +519,7 @@ const _coreBank = <Q>[
       1, 'Rope segments share the load among pulleys.'),
   Q('Mechanical', 'Momentum equals mass times:',
       ['acceleration', 'velocity', 'distance', 'time'],
-      1, 'p = m x v by definition.'),
+      1, 'p = m x v by definition. The other choices do not match this result.'),
   Q('Mechanical', 'In physics, work equals force times:',
       ['speed', 'time', 'distance', 'mass'],
       2, 'W = F x d when force moves something.'),
@@ -800,5 +801,36 @@ const _coreBank = <Q>[
       0, '5 + 2 = 7; 6 x 7 = 42; minus 6 = 36. The answer is 36.'),
 ];
 
-/// The full bank: the original questions plus the balancing additions.
-final List<Q> bank = [..._coreBank, ...extraBank];
+/// The full bank: core, balancing and expansion questions interleaved
+/// round-robin inside each section, so the free tier (the first 35% of
+/// a section) contains a mix of every generation of questions instead
+/// of only the oldest ones. Section order matches FreeTier.sections.
+final List<Q> bank = _interleave();
+
+List<Q> _interleave() {
+  const order = [
+    'Arithmetic', 'Math', 'Word knowledge', 'Paragraph', 'Science',
+    'Mechanical', 'Electronics', 'Auto', 'Shop',
+  ];
+  final sources = [_coreBank, extraBank, moreBank];
+  final out = <Q>[];
+  for (final section in order) {
+    final queues = [
+      for (final src in sources)
+        [for (final q in src) if (q.domain == section) q],
+    ];
+    var added = true;
+    var round = 0;
+    while (added) {
+      added = false;
+      for (final queue in queues) {
+        if (round < queue.length) {
+          out.add(queue[round]);
+          added = true;
+        }
+      }
+      round++;
+    }
+  }
+  return out;
+}

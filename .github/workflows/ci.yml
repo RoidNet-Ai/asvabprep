@@ -1,6 +1,7 @@
 name: CI (analyze, test, release build)
 on:
   workflow_dispatch:
+  pull_request:
   push:
     branches: [main]
 concurrency:
