@@ -106,7 +106,14 @@ for app in (play, ios):
     if not app.get("id"):
         continue
     for suf in SUFFIXES:
-        store_id = f"{PKG}.{suf}"
+        # Play subscriptions need subscriptionId:basePlanId; the
+        # qualified discount id is too long for Play, plain id used.
+        if app.get("type") == "play_store" and "lifetime" not in suf:
+            store_id = ("pro_yearly_discount:yearly-discount"
+                        if suf == "pro_yearly_discount"
+                        else f"{PKG}.{suf}:{suf[4:]}")
+        else:
+            store_id = f"{PKG}.{suf}"
         existing = by_key.get((app["id"], store_id))
         if existing:
             created[(app["id"], suf)] = existing
@@ -140,10 +147,13 @@ def ensure_offering(lookup, packages_map):
     off = next((o for o in offerings if o.get("lookup_key") == lookup), None)
     if not off:
         off = write(f"create offering {lookup}", f"/projects/{PID}/offerings",
-                    {"lookup_key": lookup, "display_name": lookup,
-                     "is_current": lookup == "default"})
+                    {"lookup_key": lookup, "display_name": lookup})
     if not off.get("id"):
         return
+    if lookup == "default" and not off.get("is_current"):
+        write("set default offering current",
+              f"/projects/{PID}/offerings/{off['id']}",
+              {"is_current": True})
     pkgs = list_all(f"/projects/{PID}/offerings/{off['id']}/packages")
     for suf, lookup_key in packages_map.items():
         pkg = next((p for p in pkgs if p.get("lookup_key") == lookup_key), None)
