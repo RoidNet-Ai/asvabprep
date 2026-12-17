@@ -1,36 +1,30 @@
 === APP STORE — EN (copy-paste ready) ===
+Source of truth: fastlane/metadata/ in this repo. Keep this file in sync with it.
 
-App Name (10/30): ASVAB Prep
-Subtitle (28/30): Practice and timed mock exam
+Title/Name (27/30): ASVAB Prep Enlist Path 2027
+Subtitle (28/30): Military entry practice test
 
-Keyword Field (94/100, commas only):
-military,arithmetic,mechanical,electronics,science,vocabulary,paragraph,quiz,mistakes,sections
-
-Promotional Text (79/170):
-ASVAB practice questions with explanations, timed mock exam and mistake review.
+Short/Promotional:
+For military entry: 486 questions, 165 free, explanations free.
 
 Description:
-ASVAB Prep helps you practise for the ASVAB with 261 original questions.
+Prepare for military entry and pass your ASVAB with confidence.
 
-FEATURES
-- 261 original questions on arithmetic, math, word knowledge, paragraph comprehension, science, mechanical, electronics and auto topics
-- An explanation after every answer
-- Practice mode, a timed mock exam of 25 questions (one minute per question) and a pass mark of 72%
-- Mistake review: questions you missed are saved on your device and can be drilled again
-- Readiness by section so you can see weak areas
-- English, Spanish and Arabic interface (Arabic not native-reviewed). Questions stay in English
-- No account or sign-up. Everything stays on your device.
+ASVAB Prep Enlist Path 2027 gives you 486 original practice questions across 8 sections: Arithmetic Reasoning, Mathematics Knowledge, Word Knowledge, Paragraph Comprehension, General Science, Mechanical Comprehension, Electronics Information, and Auto Information. Assembling Objects is not included.
 
-The ASVAB format is described publicly at officialasvab.com; the questions are original.
-Original practice questions. Check the official exam body for current rules and requirements.
+WHY THIS APP
+- Every explanation is free. No locked explanations, ever.
+- 165 questions are free to start: 35% of every section, with the free and locked counts shown clearly.
+- Watch a short video to open 10 more questions in a section.
+- Simple language and one clear step at a time, with large readable text.
+- Timed mock exam (25 questions) at real test pace, plus mistakes review.
+- Interface in English, Arabic, and Spanish. Questions stay in English, like the real ASVAB.
+- No account and no sign-up. Your progress stays on your device.
 
-Developed by RoidNet.
+PRO
+Go Pro to open all 486 questions and remove ads: weekly, monthly, yearly, or lifetime. Prices are shown in the app from the store. Subscriptions renew automatically unless cancelled at least 24 hours before the period ends; manage or cancel in your store account. Lifetime is a one-time purchase and does not renew.
 
-Support: info@roidnet.com
+This is an independent study app with original questions. It is not affiliated with or endorsed by the U.S. Department of Defense or any branch of the armed forces, and it is not official exam material. The ASVAB name is used only to say which test this app helps you study for.
 
-Primary Category: Education
-
-What's New (v1.0.0):
-First release.
-
-App Store Connect Products: none.
+Terms of Use (EULA): https://roidnet.com/links/app-terms.html
+Privacy Policy: https://roidnet.com/links/app-privacy.html
