@@ -27,9 +27,11 @@ tap_text() {
 import re,sys
 needle=sys.argv[1].lower()
 xml=open('release-shots/ui.xml',encoding='utf8',errors='replace').read()
-for m in re.finditer(r'(?:text|content-desc)="([^"]*)"[^>]*bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"',xml):
-    if needle in m.group(1).lower():
-        print((int(m.group(2))+int(m.group(4)))//2,(int(m.group(3))+int(m.group(5)))//2); break
+for node in re.findall(r'<node[^>]*>',xml):
+    label=' '.join(re.findall(r'(?:text|content-desc)="([^"]*)"',node)).lower()
+    b=re.search(r'bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"',node)
+    if b and needle in label:
+        print((int(b.group(1))+int(b.group(3)))//2,(int(b.group(2))+int(b.group(4)))//2); break
 PY
 )
   if [ -z "$xy" ]; then echo "::error::tap_text MISS: $needle"; FAIL=1; return 1; fi
