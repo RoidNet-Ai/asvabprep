@@ -41,6 +41,9 @@ see_text() {
 }
 
 adb shell settings put global hide_error_dialogs 1 || true
+# Flutter exposes its semantics tree to uiautomator only when
+# accessibility is on; without it button labels are invisible to taps.
+adb shell settings put secure accessibility_enabled 1 || true
 adb uninstall "$PKG" >/dev/null 2>&1 || true
 adb install "$APK" || { echo "::error::install failed"; exit 1; }
 adb logcat -c || true
@@ -48,15 +51,15 @@ adb shell am start -W -n "$PKG/.MainActivity" >/dev/null 2>&1 || true
 sleep 10
 shot 01_onboarding
 see_text "Every ASVAB section"
-tap_text "Skip"
+adb shell input tap 995 195; sleep 3
 sleep 4
 shot 02_paywall
 see_text "Go Pro"
-tap_text "Close"
+adb shell input tap 70 160; sleep 3
 sleep 3
 shot 03_discount
 see_text "special offer"
-tap_text "Close"
+adb shell input tap 70 160; sleep 3
 sleep 3
 shot 04_home
 see_text "Sections"
