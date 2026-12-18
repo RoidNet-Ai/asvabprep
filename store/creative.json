@@ -1,0 +1,93 @@
+{
+  "asvabprep": {
+    "shots": [
+      "01_home",
+      "05_route",
+      "02_station",
+      "03_drill",
+      "04_explanation",
+      "06_shop",
+      "07_mock",
+      "08_review",
+      "09_science",
+      "10_onboarding"
+    ],
+    "en": [
+      "ASVAB Prep Enlist Path 2027",
+      "1,104 original questions",
+      "Independent prep. | Not affiliated with the U.S. military.",
+      [
+        "Train for the ASVAB",
+        "Follow 9 stations",
+        "Brief before you drill",
+        "Drill real topics",
+        "See why it works",
+        "Practice shop information",
+        "Try a timed mock",
+        "Revisit missed questions",
+        "Practice general science",
+        "Start your enlistment prep"
+      ]
+    ],
+    "ar": [
+      "طريق التجنيد",
+      "1,104 سؤالًا تدريبيًا",
+      "تدريب مستقل | غير تابع للقوات المسلحة الأمريكية.",
+      [
+        "تدرّب لاختبار التجنيد",
+        "تدرّب في 9 أقسام",
+        "اختر قسم التدريب",
+        "شاهد نتيجتك",
+        "تدرّب على الموضوعات التقنية",
+        "اكتشف قسم الورشة",
+        "تعلّم من الشرح",
+        "ابدأ بالأسئلة المجانية",
+        "استكشف محطات التدريب",
+        "ابدأ رحلة التدريب"
+      ]
+    ],
+    "es": [
+      "ASVAB Prep Enlist Path 2027",
+      "1,104 preguntas originales",
+      "Preparación independiente | Sin afiliación militar.",
+      [
+        "Entrena para el ASVAB",
+        "Recorre 9 estaciones",
+        "Elige tu área de estudio",
+        "Consulta tu resultado",
+        "Repasa temas técnicos",
+        "Explora la sección de taller",
+        "Aprende con explicaciones",
+        "Empieza con preguntas gratis",
+        "Explora las estaciones",
+        "Empieza tu preparación"
+      ]
+    ],
+    "locale_shots": {
+      "ar": [
+        "01_home",
+        "loc_route_start",
+        "loc_route_verbal",
+        "loc_score",
+        "loc_route_technical",
+        "loc_route_shop",
+        "loc_onboarding2",
+        "loc_onboarding3",
+        "loc_route_science",
+        "10_onboarding"
+      ],
+      "es": [
+        "01_home",
+        "loc_route_start",
+        "loc_route_verbal",
+        "loc_score",
+        "loc_route_technical",
+        "loc_route_shop",
+        "loc_onboarding2",
+        "loc_onboarding3",
+        "loc_route_science",
+        "10_onboarding"
+      ]
+    }
+  }
+}

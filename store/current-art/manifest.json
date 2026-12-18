@@ -1,0 +1,848 @@
+{
+  "play/en-US/phone/01.jpg": {
+    "width": 1080,
+    "height": 1920,
+    "bytes": 297599,
+    "sha256": "769ed970e6ecbafabdec43a45d737cc7760e5a10ae6ea55be61ccb58a3ea59b0"
+  },
+  "play/en-US/phone/02.jpg": {
+    "width": 1080,
+    "height": 1920,
+    "bytes": 267334,
+    "sha256": "ddfb12b8782842e76ddabcc2e66a99d924342169aa9de4de43e13d9d47123697"
+  },
+  "play/en-US/phone/03.jpg": {
+    "width": 1080,
+    "height": 1920,
+    "bytes": 315814,
+    "sha256": "4fd53b4822db2abb990be304b4b28dd0c662761c0249e0d9eb64d9743982b0db"
+  },
+  "play/en-US/phone/04.jpg": {
+    "width": 1080,
+    "height": 1920,
+    "bytes": 174879,
+    "sha256": "0bb5a7063e15b27082675fa1409858875448716e9f02334d9b45d6f85068fec2"
+  },
+  "play/en-US/phone/05.jpg": {
+    "width": 1080,
+    "height": 1920,
+    "bytes": 191702,
+    "sha256": "df9856b7a61c0c3dab367416daaad2a5c1dc897425da67c978a00653ae278b8b"
+  },
+  "play/en-US/phone/06.jpg": {
+    "width": 1080,
+    "height": 1920,
+    "bytes": 294920,
+    "sha256": "72784c1b035e00528424ec88830772eacffc1182da6fe547d55577afdddc020e"
+  },
+  "play/en-US/phone/07.jpg": {
+    "width": 1080,
+    "height": 1920,
+    "bytes": 201871,
+    "sha256": "3507257d470b6b579a6aacd9dcabf803cfa0cb46565f0c9d01b3f2c4a180ca92"
+  },
+  "play/en-US/phone/08.jpg": {
+    "width": 1080,
+    "height": 1920,
+    "bytes": 184075,
+    "sha256": "1b0bd0dae62615081bcb5cfdd1c79eb93e20608b0e2a13b6462ff70d329be102"
+  },
+  "play/en-US/tablet7/01.jpg": {
+    "width": 1200,
+    "height": 1920,
+    "bytes": 332361,
+    "sha256": "06dd1c16eba90d35031fbaeb9e8b2d774066f93bcfec53bcc7e7b2f0bc83d2a7"
+  },
+  "play/en-US/tablet7/02.jpg": {
+    "width": 1200,
+    "height": 1920,
+    "bytes": 293104,
+    "sha256": "a43a4d51e6738cea5cc1c012f46cbe2c182b82b41f40222e714a2b6c95629654"
+  },
+  "play/en-US/tablet7/03.jpg": {
+    "width": 1200,
+    "height": 1920,
+    "bytes": 347077,
+    "sha256": "328ac16a4afa64c57cf0d955e21bb1b9fce12275e0d8515bacc12d45c2a4f675"
+  },
+  "play/en-US/tablet7/04.jpg": {
+    "width": 1200,
+    "height": 1920,
+    "bytes": 181472,
+    "sha256": "d72f83ce1501faa3d6a66cb115cb7e90883867e26f5c41c2def997c122df5b89"
+  },
+  "play/en-US/tablet7/05.jpg": {
+    "width": 1200,
+    "height": 1920,
+    "bytes": 200527,
+    "sha256": "1ccf7fc55eee35a05da18a391740724ce2a70ae616a3be4872cd37d816292788"
+  },
+  "play/en-US/tablet7/06.jpg": {
+    "width": 1200,
+    "height": 1920,
+    "bytes": 329656,
+    "sha256": "5f71e38c6cb856fac0dd5f4bbf650d22d9c6f9a60847e66ad037ccba8e4a7205"
+  },
+  "play/en-US/tablet7/07.jpg": {
+    "width": 1200,
+    "height": 1920,
+    "bytes": 182519,
+    "sha256": "94f4c6f4fa10d2df7624479ada436649e6725b2e13cbe8373f4edd0c16987788"
+  },
+  "play/en-US/tablet7/08.jpg": {
+    "width": 1200,
+    "height": 1920,
+    "bytes": 192122,
+    "sha256": "e2226d54517a96dcacee5649936cf2efb7680900551b16864847e130ae104035"
+  },
+  "play/en-US/tablet10/01.jpg": {
+    "width": 1600,
+    "height": 2560,
+    "bytes": 476576,
+    "sha256": "f9efab1286e63ce90a16f1ad377e2bfb28969b84e6d79ef94cb255cc10bf7275"
+  },
+  "play/en-US/tablet10/02.jpg": {
+    "width": 1600,
+    "height": 2560,
+    "bytes": 438969,
+    "sha256": "d8456bec91109864dc62ce8776b1c5c11d456ec699d6ddcd6aadc522eebb103b"
+  },
+  "play/en-US/tablet10/03.jpg": {
+    "width": 1600,
+    "height": 2560,
+    "bytes": 505178,
+    "sha256": "c4c570532ba31f4a33c3c9cf73188b8c2cc7561c1db19d818f6cb2dcddef81d9"
+  },
+  "play/en-US/tablet10/04.jpg": {
+    "width": 1600,
+    "height": 2560,
+    "bytes": 240654,
+    "sha256": "08bfb34b79dae6b7f9459a5b7bb03f5e6ef1567ace8a3751059f7542eb3dbbcd"
+  },
+  "play/en-US/tablet10/05.jpg": {
+    "width": 1600,
+    "height": 2560,
+    "bytes": 263876,
+    "sha256": "df88ea9a87390e19986f0a41c17a5222d58778548857a0ff0209c4114d81cf6f"
+  },
+  "play/en-US/tablet10/06.jpg": {
+    "width": 1600,
+    "height": 2560,
+    "bytes": 479226,
+    "sha256": "4efc7f056c2bf26a94515d602784517e2b69474118776cda742be0f7967a483b"
+  },
+  "play/en-US/tablet10/07.jpg": {
+    "width": 1600,
+    "height": 2560,
+    "bytes": 258837,
+    "sha256": "856a083c4fa43cd9b449b182532274d8434a6f336b66ffb62048c95b2b258358"
+  },
+  "play/en-US/tablet10/08.jpg": {
+    "width": 1600,
+    "height": 2560,
+    "bytes": 255032,
+    "sha256": "0cedf8e998c36ac59b8427902816612b37857ac5911e08eb29b6c070d41cf8a9"
+  },
+  "apple/en-US/iphone-6.9/01.jpg": {
+    "width": 1320,
+    "height": 2868,
+    "bytes": 464550,
+    "sha256": "c83f75141ab53f5ee35db856bf5c68062644bf514e37e436f0375ddb07cbda59"
+  },
+  "apple/en-US/iphone-6.9/02.jpg": {
+    "width": 1320,
+    "height": 2868,
+    "bytes": 409911,
+    "sha256": "315d21de3bbca2a88abfaea5116f536db4c98f9fc1fc669900f3deefd37b3490"
+  },
+  "apple/en-US/iphone-6.9/03.jpg": {
+    "width": 1320,
+    "height": 2868,
+    "bytes": 493115,
+    "sha256": "3084404811c7578cebceec934c94bfe3dc0c6bd7fd7b3272d617ce3c7f7fe987"
+  },
+  "apple/en-US/iphone-6.9/04.jpg": {
+    "width": 1320,
+    "height": 2868,
+    "bytes": 255134,
+    "sha256": "c2970e1141ee24daa8b81f310485f213d99770bff28fcfc330b63bf10eaea956"
+  },
+  "apple/en-US/iphone-6.9/05.jpg": {
+    "width": 1320,
+    "height": 2868,
+    "bytes": 282387,
+    "sha256": "6776310c1dd33b2716c411883e3e2d3c771617ed6f276e38925bb5fae64459d1"
+  },
+  "apple/en-US/iphone-6.9/06.jpg": {
+    "width": 1320,
+    "height": 2868,
+    "bytes": 461521,
+    "sha256": "b86ad4f9b87a8742e8ad50244c0fe329ef18989d156a0576e5c95f5c9cca2c6e"
+  },
+  "apple/en-US/iphone-6.9/07.jpg": {
+    "width": 1320,
+    "height": 2868,
+    "bytes": 299753,
+    "sha256": "e1e3fcf51ba79c6def55ed189a87f75b91baa7bda357c9c7ffd3adcf3eaa827f"
+  },
+  "apple/en-US/iphone-6.9/08.jpg": {
+    "width": 1320,
+    "height": 2868,
+    "bytes": 265619,
+    "sha256": "b50aaba272dd73ab4864a88244d4eeb88d568021a29bede0d9a0d612f28e7126"
+  },
+  "apple/en-US/iphone-6.9/09.jpg": {
+    "width": 1320,
+    "height": 2868,
+    "bytes": 453782,
+    "sha256": "447ebba73526eb52b8b154524a0c41cf5d2e444a5c71026a724a72f06bad6226"
+  },
+  "apple/en-US/iphone-6.9/10.jpg": {
+    "width": 1320,
+    "height": 2868,
+    "bytes": 292475,
+    "sha256": "699024d59f275c291fe494193498ed8ccdf7a6d4f3ee5b94d9650e00ddf61b9f"
+  },
+  "apple/en-US/ipad-13/01.jpg": {
+    "width": 2064,
+    "height": 2752,
+    "bytes": 553210,
+    "sha256": "bb0ff0da2d0843f545b7f993219ff14e745cc8e6cc612cf0dd4c6431ebd3a880"
+  },
+  "apple/en-US/ipad-13/02.jpg": {
+    "width": 2064,
+    "height": 2752,
+    "bytes": 517884,
+    "sha256": "bc6d9cd1a91d0f6e8c8a7f9b1d39156ee72f941123af5d5e1f545cc1edfab1f5"
+  },
+  "apple/en-US/ipad-13/03.jpg": {
+    "width": 2064,
+    "height": 2752,
+    "bytes": 593537,
+    "sha256": "b567a440fb39d8cf595a88b446a0cffacc5c936709e1154895b32f16d633eb8e"
+  },
+  "apple/en-US/ipad-13/04.jpg": {
+    "width": 2064,
+    "height": 2752,
+    "bytes": 285710,
+    "sha256": "720a898130635bb9a98b03bc43c754863afbff088b2c6c27dd65b09bc5d6a789"
+  },
+  "apple/en-US/ipad-13/05.jpg": {
+    "width": 2064,
+    "height": 2752,
+    "bytes": 312780,
+    "sha256": "a9f604354f77ff512ebcee3dea98d60dc6df02fdefb8953fe3cde58bdf90c6cf"
+  },
+  "apple/en-US/ipad-13/06.jpg": {
+    "width": 2064,
+    "height": 2752,
+    "bytes": 570899,
+    "sha256": "454af17b8da3b534ee310b72db674f854991b7bb1a3e062d236755422dec1e75"
+  },
+  "apple/en-US/ipad-13/07.jpg": {
+    "width": 2064,
+    "height": 2752,
+    "bytes": 302061,
+    "sha256": "093fd8d759b24b0558dd98ba3f0f412731f7cbc9b5c65e6b823c422f1b3d0a10"
+  },
+  "apple/en-US/ipad-13/08.jpg": {
+    "width": 2064,
+    "height": 2752,
+    "bytes": 306137,
+    "sha256": "a1f7b820198796cf41aaa46dd33bcd027ffd54b1e11d801321a3338e4718798b"
+  },
+  "apple/en-US/ipad-13/09.jpg": {
+    "width": 2064,
+    "height": 2752,
+    "bytes": 561537,
+    "sha256": "c1851a5d9d5e4b9aa52e0463a1f33ac22ef72c0f1a1240e836395c0497f9e699"
+  },
+  "apple/en-US/ipad-13/10.jpg": {
+    "width": 2064,
+    "height": 2752,
+    "bytes": 344770,
+    "sha256": "2bdfc537ec9e80c2b71c4ec0dc88a45b1652c09370bd201e27cc6671557da278"
+  },
+  "play/en-US/feature-1024x500.jpg": {
+    "width": 1024,
+    "height": 500,
+    "bytes": 91955,
+    "sha256": "c1dbd30f9ed284f881ae0b4dc12a193a6488798e566cf41e858d4c53d8122564"
+  },
+  "apple/en-US/header-3840x1646.jpg": {
+    "width": 3840,
+    "height": 1646,
+    "bytes": 484351,
+    "sha256": "a7c97acf5511f7ad838752b14d21aea48a1a997f0d7d6dd0973395c8e3b32120"
+  },
+  "apple/en-US/search-3840x2560.jpg": {
+    "width": 3840,
+    "height": 2560,
+    "bytes": 535724,
+    "sha256": "ffd53294649333df708277944fa91b8f4ba06db1cf5f98221c325e6fd6c6e5e6"
+  },
+  "play/ar/phone/01.jpg": {
+    "width": 1080,
+    "height": 1920,
+    "bytes": 287221,
+    "sha256": "874fe9952ee2987265e0c7b6dde524e00a029f2c2b9eda09895f1fc6a9d143ac"
+  },
+  "play/ar/phone/02.jpg": {
+    "width": 1080,
+    "height": 1920,
+    "bytes": 275412,
+    "sha256": "0a9e5c30f278a420cb6a19959d54dcfe7a0c7a32a7c006e4308d16502e3e2105"
+  },
+  "play/ar/phone/03.jpg": {
+    "width": 1080,
+    "height": 1920,
+    "bytes": 258749,
+    "sha256": "7c7c12db0d380c1106b4b4319e3679c26b4deafbd4cffd010349309e662b04cd"
+  },
+  "play/ar/phone/04.jpg": {
+    "width": 1080,
+    "height": 1920,
+    "bytes": 118481,
+    "sha256": "2485c9e55bf847972af9c77c22ebd1d1805d6b7612c246cda294e6b216d31709"
+  },
+  "play/ar/phone/05.jpg": {
+    "width": 1080,
+    "height": 1920,
+    "bytes": 255953,
+    "sha256": "92c183911584f30b1170582fa41db9dcc41b8340ed46b0d408953408a3400be7"
+  },
+  "play/ar/phone/06.jpg": {
+    "width": 1080,
+    "height": 1920,
+    "bytes": 257828,
+    "sha256": "00ff937325c5df5b0bb041bfc9e77cbb3bf5e33f04074bcee292648b0278e6e8"
+  },
+  "play/ar/phone/07.jpg": {
+    "width": 1080,
+    "height": 1920,
+    "bytes": 164584,
+    "sha256": "7507250ca155178a23396de68681c79a3e540db175bfc76083361ddb2aaadb0d"
+  },
+  "play/ar/phone/08.jpg": {
+    "width": 1080,
+    "height": 1920,
+    "bytes": 181275,
+    "sha256": "82e21ee84cdc0dba75a315aca6ff726f784fc6ddeca017bf9e389ed3cf4ca0f5"
+  },
+  "play/ar/tablet7/01.jpg": {
+    "width": 1200,
+    "height": 1920,
+    "bytes": 309304,
+    "sha256": "c57c10a417f9866d501a555b8817af25e6b9b8fc33913f800e36c51c025917ed"
+  },
+  "play/ar/tablet7/02.jpg": {
+    "width": 1200,
+    "height": 1920,
+    "bytes": 290972,
+    "sha256": "e21803f109d5ef5f7a93da6685f8ea2ff899480acf14ce081ff00f10c3b28fd7"
+  },
+  "play/ar/tablet7/03.jpg": {
+    "width": 1200,
+    "height": 1920,
+    "bytes": 271432,
+    "sha256": "3449c724e19fe09a74e4fbbd9fbe22ea3c390f2cb70764c0a54b49025e2cb594"
+  },
+  "play/ar/tablet7/04.jpg": {
+    "width": 1200,
+    "height": 1920,
+    "bytes": 124676,
+    "sha256": "453472759fde239f635c926c81c54a279b4382eb2736ced7f163b02fd2cf7fab"
+  },
+  "play/ar/tablet7/05.jpg": {
+    "width": 1200,
+    "height": 1920,
+    "bytes": 278113,
+    "sha256": "66c56dfd0bf93843ad3c3a4120f598920491e67c271c9621e8e321f9c90fdc21"
+  },
+  "play/ar/tablet7/06.jpg": {
+    "width": 1200,
+    "height": 1920,
+    "bytes": 282981,
+    "sha256": "a34ce43978e3409ba1ca8814451c4538a9b1a5e6a3681887bc569298ea8f4d7e"
+  },
+  "play/ar/tablet7/07.jpg": {
+    "width": 1200,
+    "height": 1920,
+    "bytes": 176878,
+    "sha256": "4620d5fa92dd8f62fdb7b5998d501a675826852409129d87ddf40ae83efa89d3"
+  },
+  "play/ar/tablet7/08.jpg": {
+    "width": 1200,
+    "height": 1920,
+    "bytes": 193349,
+    "sha256": "ffb00fa8879f49550cd6ce4dd67fce96a9e19cd3f5aa9c8eff4727de833a897f"
+  },
+  "play/ar/tablet10/01.jpg": {
+    "width": 1600,
+    "height": 2560,
+    "bytes": 444688,
+    "sha256": "ca7a9c56a44de1176f90885a3ee03a410c75f8e1466a444f3342beddbcc32ca6"
+  },
+  "play/ar/tablet10/02.jpg": {
+    "width": 1600,
+    "height": 2560,
+    "bytes": 427686,
+    "sha256": "b4cda6fadea6db27cd976c8eebde111e8750498d50d2406d608d8c7478529b2e"
+  },
+  "play/ar/tablet10/03.jpg": {
+    "width": 1600,
+    "height": 2560,
+    "bytes": 415166,
+    "sha256": "23df794d44352c7c7429e2be42cbe2c2a34e9be209f981b1207c1a80a7b722ed"
+  },
+  "play/ar/tablet10/04.jpg": {
+    "width": 1600,
+    "height": 2560,
+    "bytes": 174080,
+    "sha256": "84e3119ba04130634af364f8503125de2f291b15151f091a092fc960fb31c47e"
+  },
+  "play/ar/tablet10/05.jpg": {
+    "width": 1600,
+    "height": 2560,
+    "bytes": 419412,
+    "sha256": "a6ea27b7de5c1848553cd8e83f0bb44f90522f1776a98863e0ad57cdf91c0cf1"
+  },
+  "play/ar/tablet10/06.jpg": {
+    "width": 1600,
+    "height": 2560,
+    "bytes": 422336,
+    "sha256": "48790e14287c4068ff8245fd19c326fa62279d22f800893651165b741aee8bbe"
+  },
+  "play/ar/tablet10/07.jpg": {
+    "width": 1600,
+    "height": 2560,
+    "bytes": 241868,
+    "sha256": "f32d6679f2cd7826de76f152b3c60616daf7385f7584fdfa4f4766f1cb28a089"
+  },
+  "play/ar/tablet10/08.jpg": {
+    "width": 1600,
+    "height": 2560,
+    "bytes": 260065,
+    "sha256": "b22b7c4c6b385ad8aa589842fd7905fe92bde86b04122bb1c0298621891b1cf1"
+  },
+  "apple/ar-SA/iphone-6.9/01.jpg": {
+    "width": 1320,
+    "height": 2868,
+    "bytes": 443305,
+    "sha256": "1a707c1bd45bedd6d87e79b51549b58f78b0d46435324e4076c3bc03a704fd5e"
+  },
+  "apple/ar-SA/iphone-6.9/02.jpg": {
+    "width": 1320,
+    "height": 2868,
+    "bytes": 420232,
+    "sha256": "bfcdf35bc278d5b5983acfbf3866cae9e19b4f5f26412993280c31e3cebddee0"
+  },
+  "apple/ar-SA/iphone-6.9/03.jpg": {
+    "width": 1320,
+    "height": 2868,
+    "bytes": 391453,
+    "sha256": "2ba9ac96556819ac2495f22127000af2fc7c2c574bb1c22a368e4ab77357ac5e"
+  },
+  "apple/ar-SA/iphone-6.9/04.jpg": {
+    "width": 1320,
+    "height": 2868,
+    "bytes": 168703,
+    "sha256": "6f056cb722761a9a799f4d9da027eef64395ba44e63820fade9615cc35ba451c"
+  },
+  "apple/ar-SA/iphone-6.9/05.jpg": {
+    "width": 1320,
+    "height": 2868,
+    "bytes": 393502,
+    "sha256": "0fee2e0a56a21aef1eeb76abb01d436039defbdeafb8ec0465e9805104fae093"
+  },
+  "apple/ar-SA/iphone-6.9/06.jpg": {
+    "width": 1320,
+    "height": 2868,
+    "bytes": 390281,
+    "sha256": "d379cb03ed3bee843c396719d8df0efc128910a37b1b6f560eea8189b1f017f0"
+  },
+  "apple/ar-SA/iphone-6.9/07.jpg": {
+    "width": 1320,
+    "height": 2868,
+    "bytes": 244575,
+    "sha256": "fae05041bc22a73361606b7d31055fd4dff3f2854d0c28fb3d90b13dc8856956"
+  },
+  "apple/ar-SA/iphone-6.9/08.jpg": {
+    "width": 1320,
+    "height": 2868,
+    "bytes": 270986,
+    "sha256": "9edce4b339de3b942c0809625a1d7aed5eb68874a722368fbf4c4cccf7a0221c"
+  },
+  "apple/ar-SA/iphone-6.9/09.jpg": {
+    "width": 1320,
+    "height": 2868,
+    "bytes": 394526,
+    "sha256": "1462d90ba6e4b363a449910c3c6c8ee5146a51a4fe8208c539ec2b6f081a740e"
+  },
+  "apple/ar-SA/iphone-6.9/10.jpg": {
+    "width": 1320,
+    "height": 2868,
+    "bytes": 256942,
+    "sha256": "2e330732eecf4800f41c9af367aed2bc8e519fdeb257c53405c91e1daf3803c9"
+  },
+  "apple/ar-SA/ipad-13/01.jpg": {
+    "width": 2064,
+    "height": 2752,
+    "bytes": 517524,
+    "sha256": "1498990ad67053f6427c9016bf27acc9d230d1f00028de94d960ea312022f206"
+  },
+  "apple/ar-SA/ipad-13/02.jpg": {
+    "width": 2064,
+    "height": 2752,
+    "bytes": 496623,
+    "sha256": "49e4005c755fd5cf92adcc7d245e68ebcd21b25ec3aa516ef0b8d98293c5142b"
+  },
+  "apple/ar-SA/ipad-13/03.jpg": {
+    "width": 2064,
+    "height": 2752,
+    "bytes": 473399,
+    "sha256": "7421684c3ae205aff5bfd8bc5a18fbebc6fe08fb6b313d540ad2d7429932cc19"
+  },
+  "apple/ar-SA/ipad-13/04.jpg": {
+    "width": 2064,
+    "height": 2752,
+    "bytes": 206494,
+    "sha256": "9a985bb4c87aff6aa7761468b3bccd32595fc7744408a6d06f746a8e5038a9a1"
+  },
+  "apple/ar-SA/ipad-13/05.jpg": {
+    "width": 2064,
+    "height": 2752,
+    "bytes": 494430,
+    "sha256": "756a2951a5294ed12a91bd4d851e2056c0dd8f98f33ba15af293e1c3e150ac15"
+  },
+  "apple/ar-SA/ipad-13/06.jpg": {
+    "width": 2064,
+    "height": 2752,
+    "bytes": 483208,
+    "sha256": "d7a4a4be7a7a766b96f3f5d8d2f25b7d729daa8f87ac4a948002a3889771c0d4"
+  },
+  "apple/ar-SA/ipad-13/07.jpg": {
+    "width": 2064,
+    "height": 2752,
+    "bytes": 291446,
+    "sha256": "bfb444ef037778c87d8954946eee2cf53426da716032bda61fcaed4ce3b5d2ab"
+  },
+  "apple/ar-SA/ipad-13/08.jpg": {
+    "width": 2064,
+    "height": 2752,
+    "bytes": 311976,
+    "sha256": "9c86e7f84201c216f4ec231b7bebda942e3af2d20d1d6716cb92ee0cc0c32293"
+  },
+  "apple/ar-SA/ipad-13/09.jpg": {
+    "width": 2064,
+    "height": 2752,
+    "bytes": 488995,
+    "sha256": "1a5d0c4d6dbcb95541118b5a950cf1840f592cec4d969aa08468f3413a2289da"
+  },
+  "apple/ar-SA/ipad-13/10.jpg": {
+    "width": 2064,
+    "height": 2752,
+    "bytes": 299306,
+    "sha256": "64cca703ab845262e69b13a7f017498dfaef9c589c2403b298f5800100b3ed19"
+  },
+  "play/ar/feature-1024x500.jpg": {
+    "width": 1024,
+    "height": 500,
+    "bytes": 85594,
+    "sha256": "414e3946b29fcd828e843f6d15331488b252a70f6ee8b154e42f2a4afa81ffd0"
+  },
+  "apple/ar-SA/header-3840x1646.jpg": {
+    "width": 3840,
+    "height": 1646,
+    "bytes": 440790,
+    "sha256": "211300aa256b9391784c4c562dab93969b29a0f59133a504e5d1e508c81c4561"
+  },
+  "apple/ar-SA/search-3840x2560.jpg": {
+    "width": 3840,
+    "height": 2560,
+    "bytes": 425919,
+    "sha256": "c72a8a8b4cd98733e6ac4c592105b84992ca517c0e4269f7507d96497771bd3a"
+  },
+  "play/es-419/phone/01.jpg": {
+    "width": 1080,
+    "height": 1920,
+    "bytes": 308099,
+    "sha256": "f132e1abf0e70d95904cd0b97e6ec82438a78b183b449ed6e874bcb1c13b1dbc"
+  },
+  "play/es-419/phone/02.jpg": {
+    "width": 1080,
+    "height": 1920,
+    "bytes": 290250,
+    "sha256": "9f5b4f8f420e98a3825f29f5a74c1bf454bc841c7cb346ab2ba48c576d3a960e"
+  },
+  "play/es-419/phone/03.jpg": {
+    "width": 1080,
+    "height": 1920,
+    "bytes": 280856,
+    "sha256": "9f16b11450e25ae5ec37c380c79b947b1c9476019076d5fc94e57bb0cea817ec"
+  },
+  "play/es-419/phone/04.jpg": {
+    "width": 1080,
+    "height": 1920,
+    "bytes": 141084,
+    "sha256": "e6f8c58ad2b4a2ec3501b6d80ae486058d011c71cdaa4dacb5e172321485a4b5"
+  },
+  "play/es-419/phone/05.jpg": {
+    "width": 1080,
+    "height": 1920,
+    "bytes": 272515,
+    "sha256": "8f6c2273e11e6e0cd0d69e6b468a09b9dce66dcc5c20377cdce8fa00d7fdac55"
+  },
+  "play/es-419/phone/06.jpg": {
+    "width": 1080,
+    "height": 1920,
+    "bytes": 281330,
+    "sha256": "3ec991a132c9fe53cb2e5420e04ced195782aeb6a27591c6ebbc232ea2f05318"
+  },
+  "play/es-419/phone/07.jpg": {
+    "width": 1080,
+    "height": 1920,
+    "bytes": 203152,
+    "sha256": "4a1cff085ec898e294eefeba9a88a1fb5bfad3234d633dbb9f69bf001eeb94d3"
+  },
+  "play/es-419/phone/08.jpg": {
+    "width": 1080,
+    "height": 1920,
+    "bytes": 206103,
+    "sha256": "19bb10d7dc93dae7824de53e589bed3e10208be176948d68b08a17b79bce5400"
+  },
+  "play/es-419/tablet7/01.jpg": {
+    "width": 1200,
+    "height": 1920,
+    "bytes": 351587,
+    "sha256": "eb70d6dd8adc127ed3aa852b8ec5c504b9565b0ce2e4e1c2eb698c317bf7d936"
+  },
+  "play/es-419/tablet7/02.jpg": {
+    "width": 1200,
+    "height": 1920,
+    "bytes": 336809,
+    "sha256": "20427308fbb13d8545eef670014eefa15d5fd8efa855d599bab0d3977295c048"
+  },
+  "play/es-419/tablet7/03.jpg": {
+    "width": 1200,
+    "height": 1920,
+    "bytes": 315883,
+    "sha256": "676521f3b7aa771835942151bbed8feae9f3018b75f6b24ac5fdbd58a93d944f"
+  },
+  "play/es-419/tablet7/04.jpg": {
+    "width": 1200,
+    "height": 1920,
+    "bytes": 148556,
+    "sha256": "a4928b1fcf99e9c3290d08af2a353935ead3d23ffe844fb9ee998fb06923d376"
+  },
+  "play/es-419/tablet7/05.jpg": {
+    "width": 1200,
+    "height": 1920,
+    "bytes": 317258,
+    "sha256": "c8f720e1520ce1c75d2fa2e8adb35dd8da5a8e7f180dfe3e0d68ee06a3a6ab07"
+  },
+  "play/es-419/tablet7/06.jpg": {
+    "width": 1200,
+    "height": 1920,
+    "bytes": 319809,
+    "sha256": "12f5a0d8791f84ebfd114dd19eacf211590e813a35bf02f26363986167228f25"
+  },
+  "play/es-419/tablet7/07.jpg": {
+    "width": 1200,
+    "height": 1920,
+    "bytes": 215433,
+    "sha256": "75e65de756dd28afd7ea13d809eb5e158b76e242922b236c0f27f9c92f2cc7f0"
+  },
+  "play/es-419/tablet7/08.jpg": {
+    "width": 1200,
+    "height": 1920,
+    "bytes": 220511,
+    "sha256": "44268e27155a5ba3cec50a220b0c811a44ac14bff9a52d3a3c47935543b8ca85"
+  },
+  "play/es-419/tablet10/01.jpg": {
+    "width": 1600,
+    "height": 2560,
+    "bytes": 504722,
+    "sha256": "6cdb28ca88b0a500446f17e1ac650f81eaf928ab12593e425584fb0b8ec46abf"
+  },
+  "play/es-419/tablet10/02.jpg": {
+    "width": 1600,
+    "height": 2560,
+    "bytes": 481265,
+    "sha256": "e82f5d9be55362b7b72537cf21c88e594c9bd458506319fdf1febcab502b66e9"
+  },
+  "play/es-419/tablet10/03.jpg": {
+    "width": 1600,
+    "height": 2560,
+    "bytes": 470681,
+    "sha256": "8cf8d598dc49f9925d21025902c96c3685958c52141178c6c38d91f6566ae805"
+  },
+  "play/es-419/tablet10/04.jpg": {
+    "width": 1600,
+    "height": 2560,
+    "bytes": 207826,
+    "sha256": "f5531ec71a15f035177cf6fd975ef9574cc7e54f59eb06b1a456c21416b1886b"
+  },
+  "play/es-419/tablet10/05.jpg": {
+    "width": 1600,
+    "height": 2560,
+    "bytes": 468510,
+    "sha256": "b66519d1140fee8d08ad9ac78ecb84e4278e9c001e4df9d6e17761383602a804"
+  },
+  "play/es-419/tablet10/06.jpg": {
+    "width": 1600,
+    "height": 2560,
+    "bytes": 460173,
+    "sha256": "524d1f44266f33dee9d37f443bdc2d7137e87e8e7935d82ae2e53202dacb2100"
+  },
+  "play/es-419/tablet10/07.jpg": {
+    "width": 1600,
+    "height": 2560,
+    "bytes": 289009,
+    "sha256": "5e5e82597e5aafc66f5eb216c41ee608db96644592a8310dbd9b809482eee0e2"
+  },
+  "play/es-419/tablet10/08.jpg": {
+    "width": 1600,
+    "height": 2560,
+    "bytes": 295272,
+    "sha256": "7c3745c5c24a8053d881f90627f490bd47c170b547991421f89ab0bf0e691960"
+  },
+  "apple/es-ES/iphone-6.9/01.jpg": {
+    "width": 1320,
+    "height": 2868,
+    "bytes": 477823,
+    "sha256": "afe58070007a1b796e162728711afadfb313ecb51e82f7f129ff6eb90e7ceaab"
+  },
+  "apple/es-ES/iphone-6.9/02.jpg": {
+    "width": 1320,
+    "height": 2868,
+    "bytes": 451111,
+    "sha256": "d345808771ac2808ccd49078d83ba3dc8f2923186c8c435442254d9222041c44"
+  },
+  "apple/es-ES/iphone-6.9/03.jpg": {
+    "width": 1320,
+    "height": 2868,
+    "bytes": 425017,
+    "sha256": "8909fa4fda8909608cf7a5a1afae600563cf298453dd43bbe2a67696e0b9bf95"
+  },
+  "apple/es-ES/iphone-6.9/04.jpg": {
+    "width": 1320,
+    "height": 2868,
+    "bytes": 201540,
+    "sha256": "7736de20662d9bf6eef0b9daba424ae7a012f427a96fe2084a22ce96432577f3"
+  },
+  "apple/es-ES/iphone-6.9/05.jpg": {
+    "width": 1320,
+    "height": 2868,
+    "bytes": 418656,
+    "sha256": "f33d1fb89e441044df55a1ae31ef032616da851f04486b77eb3378fdd2190bbd"
+  },
+  "apple/es-ES/iphone-6.9/06.jpg": {
+    "width": 1320,
+    "height": 2868,
+    "bytes": 429456,
+    "sha256": "4fd48b10ba03fde34931b2ade7a0f2697d070d81108ac807c32c1c6de5ad8ac0"
+  },
+  "apple/es-ES/iphone-6.9/07.jpg": {
+    "width": 1320,
+    "height": 2868,
+    "bytes": 305006,
+    "sha256": "8a3af26c13885933a2247ef2a1e5902530b89f7a6ffe55b0fee24023b4ba1fe1"
+  },
+  "apple/es-ES/iphone-6.9/08.jpg": {
+    "width": 1320,
+    "height": 2868,
+    "bytes": 310287,
+    "sha256": "a05bce2b99b67c631b146dfa95b07eedd0c1d1aeb876a551789c67bf3c41a03f"
+  },
+  "apple/es-ES/iphone-6.9/09.jpg": {
+    "width": 1320,
+    "height": 2868,
+    "bytes": 423010,
+    "sha256": "2ceb4f2f7cfa32422c5ea2b2d6793e0b7f3c8d764e48e2c28de0ffa7bb5df7b2"
+  },
+  "apple/es-ES/iphone-6.9/10.jpg": {
+    "width": 1320,
+    "height": 2868,
+    "bytes": 295037,
+    "sha256": "baf99bef1b4e27d9f3207b014a79412a5a48a40e5aa8d57e917d4f9e8fcd3b94"
+  },
+  "apple/es-ES/ipad-13/01.jpg": {
+    "width": 2064,
+    "height": 2752,
+    "bytes": 582900,
+    "sha256": "fe7ba96d157ffb5f4ef386e1d9a8f6a3f4e516614c05cdca5dd540e3e8efea01"
+  },
+  "apple/es-ES/ipad-13/02.jpg": {
+    "width": 2064,
+    "height": 2752,
+    "bytes": 557601,
+    "sha256": "9ea48fe207ce8a5ee88062982c6b95027662a9f081569dca29d6b5efb571e4b9"
+  },
+  "apple/es-ES/ipad-13/03.jpg": {
+    "width": 2064,
+    "height": 2752,
+    "bytes": 538643,
+    "sha256": "f69d74ba807908d4f257a00b33447dff242e7bc26e0fc6727693eff1e50d8478"
+  },
+  "apple/es-ES/ipad-13/04.jpg": {
+    "width": 2064,
+    "height": 2752,
+    "bytes": 244262,
+    "sha256": "62eb1e311f8b12c8824fbd2810d7d832d403f11cbd9b04eb48caef4a96c3de15"
+  },
+  "apple/es-ES/ipad-13/05.jpg": {
+    "width": 2064,
+    "height": 2752,
+    "bytes": 539975,
+    "sha256": "00f391b1c896c8cd77cf1d4119e4114d08807e38ed00e5d249e7534a77412b3a"
+  },
+  "apple/es-ES/ipad-13/06.jpg": {
+    "width": 2064,
+    "height": 2752,
+    "bytes": 542132,
+    "sha256": "db7f8901d921a8e150e8ca1c0e07aa29d3a01a7a7c7e0b6c6c0bf35b39685a74"
+  },
+  "apple/es-ES/ipad-13/07.jpg": {
+    "width": 2064,
+    "height": 2752,
+    "bytes": 351591,
+    "sha256": "8794a323085b12f7e80cafaeb63eb59a12171e1f722987a701953918122734de"
+  },
+  "apple/es-ES/ipad-13/08.jpg": {
+    "width": 2064,
+    "height": 2752,
+    "bytes": 355189,
+    "sha256": "780845afcb6b57ed9f43cd60caac042ad8dbeb6e0056d62e8597432e290242f0"
+  },
+  "apple/es-ES/ipad-13/09.jpg": {
+    "width": 2064,
+    "height": 2752,
+    "bytes": 541690,
+    "sha256": "8d767b2affc1f17177f412f344a6892939c771cc7d2d3be4d74eab4a68f09d3b"
+  },
+  "apple/es-ES/ipad-13/10.jpg": {
+    "width": 2064,
+    "height": 2752,
+    "bytes": 343657,
+    "sha256": "237b7cc845b54c9e0111482497058ef847721704cf5b2fad1473247ea41de527"
+  },
+  "play/es-419/feature-1024x500.jpg": {
+    "width": 1024,
+    "height": 500,
+    "bytes": 91913,
+    "sha256": "7b737eba8d7099a75d4a62178f25d34ef31834198e43c50750adc7715a772fbc"
+  },
+  "apple/es-ES/header-3840x1646.jpg": {
+    "width": 3840,
+    "height": 1646,
+    "bytes": 489634,
+    "sha256": "2b41fe56ae619b8253f8aeed2142ca2a66e849f2451e6ea30b0e5a324dc5ace6"
+  },
+  "apple/es-ES/search-3840x2560.jpg": {
+    "width": 3840,
+    "height": 2560,
+    "bytes": 472025,
+    "sha256": "8d099a1f8362879dd883578b5bb1f2890ab9da9a8aa12ba0c37472fc0929dbf6"
+  }
+}
