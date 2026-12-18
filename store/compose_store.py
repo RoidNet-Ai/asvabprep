@@ -157,11 +157,12 @@ def main():
     icon_path=ROOT/'assets/icon/icon.png'
     icon=Image.open(icon_path)
     for lang,meta in source.items():
-        if lang=='shots':
+        if lang in ('shots','locale_shots'):
             continue
         title,count,disclaimer,heads=meta
-        assert len(heads)==len(source['shots'])==10
-        for i,(shot,headline) in enumerate(zip(source['shots'],heads),1):
+        shots=source.get('locale_shots',{}).get(lang,source['shots'])
+        assert len(heads)==len(shots)==10
+        for i,(shot,headline) in enumerate(zip(shots,heads),1):
             phone=capture(opts.raw,'phone',lang,shot)
             sub=title if i != 1 else count
             for layout,folder,store,cap in [
@@ -173,7 +174,7 @@ def main():
                 loc=(PLAY if store=='play' else APPLE)[lang]
                 app_image=phone if layout in ('phone','apple') else capture(opts.raw,layout,lang,shot)
                 write(portrait(opts.app,cfg,DIMS[layout],app_image,lang,headline,sub,i),opts.out/store/loc/folder/f'{i:02d}.jpg')
-        home=capture(opts.raw,'phone',lang,source['shots'][0]); focus=capture(opts.raw,'phone',lang,source['shots'][3]);
+        home=capture(opts.raw,'phone',lang,shots[0]); focus=capture(opts.raw,'phone',lang,shots[3]);
         write(banner(opts.app,cfg,(1024,500),home,icon,lang,meta,'feature'),opts.out/'play'/PLAY[lang]/'feature-1024x500.jpg')
         write(banner(opts.app,cfg,(3840,1646),home,icon,lang,meta,'header'),opts.out/'apple'/APPLE[lang]/'header-3840x1646.jpg')
         write(banner(opts.app,cfg,(3840,2560),focus,icon,lang,meta,'search'),opts.out/'apple'/APPLE[lang]/'search-3840x2560.jpg')

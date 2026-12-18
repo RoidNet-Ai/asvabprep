@@ -2,7 +2,7 @@
 
 App version: 1.3.0+4. Locales: English, Arabic, Latin-American Spanish / Apple Spanish (Spain).
 
-The ASVAB practice questions and explanations are in English in every locale, as in the app. Arabic and Spanish interface text is captured in those languages. The Settings screen was replaced with the General Science station to exclude developer branding. Developer name, website and About/Settings rows are not shown. No upload to either store is implied. The Apple auxiliary files are separate from the iPhone and iPad screenshot slots.
+The ASVAB practice questions and explanations are in English in every locale, as in the app. Arabic and Spanish interface text is captured in those languages. Arabic and Spanish store art shows the localized mission map, onboarding and an actual sample drill result, while English art includes the English practice questions. Settings is excluded to keep developer branding out of the artwork. Developer name, website and About/Settings rows are not shown. No upload to either store is implied. The Apple auxiliary files are separate from the iPhone and iPad screenshot slots.
 
 | Platform | Files per locale | Pixel sizes |
 |---|---:|---|

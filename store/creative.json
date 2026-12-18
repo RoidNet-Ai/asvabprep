@@ -36,13 +36,13 @@
       [
         "تدرّب لاختبار التجنيد",
         "تدرّب في 9 أقسام",
-        "اختر محطة التدريب",
-        "حلّ أسئلة تدريبية",
-        "افهم سبب الإجابة",
-        "تدرّب على أدوات الورشة",
-        "جرّب اختبارًا مؤقتًا",
-        "راجع أخطاءك",
-        "تدرّب على العلوم العامة",
+        "اختر قسم التدريب",
+        "شاهد نتيجتك",
+        "تدرّب على الموضوعات التقنية",
+        "اكتشف قسم الورشة",
+        "تعلّم من الشرح",
+        "ابدأ بالأسئلة المجانية",
+        "استكشف محطات التدريب",
         "ابدأ رحلة التدريب"
       ]
     ],
@@ -53,15 +53,41 @@
       [
         "Entrena para el ASVAB",
         "Recorre 9 estaciones",
-        "Elige una estación",
-        "Entrena con preguntas",
-        "Entiende la respuesta",
-        "Practica temas de taller",
-        "Simula con cronómetro",
-        "Revisa tus errores",
-        "Practica ciencias generales",
+        "Elige tu área de estudio",
+        "Consulta tu resultado",
+        "Repasa temas técnicos",
+        "Explora la sección de taller",
+        "Aprende con explicaciones",
+        "Empieza con preguntas gratis",
+        "Explora las estaciones",
         "Empieza tu preparación"
       ]
-    ]
+    ],
+    "locale_shots": {
+      "ar": [
+        "01_home",
+        "loc_route_start",
+        "loc_route_verbal",
+        "loc_score",
+        "loc_route_technical",
+        "loc_route_shop",
+        "loc_onboarding2",
+        "loc_onboarding3",
+        "loc_route_science",
+        "10_onboarding"
+      ],
+      "es": [
+        "01_home",
+        "loc_route_start",
+        "loc_route_verbal",
+        "loc_score",
+        "loc_route_technical",
+        "loc_route_shop",
+        "loc_onboarding2",
+        "loc_onboarding3",
+        "loc_route_science",
+        "10_onboarding"
+      ]
+    }
   }
 }

@@ -10,6 +10,7 @@ import 'package:asvabprep/core/questions.dart';
 import 'package:asvabprep/core/state/app_state.dart';
 import 'package:asvabprep/l10n/app_localizations.dart';
 import 'package:asvabprep/features/home/home_page.dart';
+import 'package:asvabprep/features/quiz/quiz_page.dart';
 import 'package:asvabprep/features/section/section_page.dart';
 import 'package:go_router/go_router.dart';
 import 'package:flutter/rendering.dart';
@@ -155,6 +156,59 @@ void main() {
         if (Platform.environment['STORE_ONLY_SCIENCE'] == '1') {
           await launch();
           await science();
+          return;
+        }
+
+        if (lang != 'en') {
+          // Localized store pages show the localized UI, not a wall of
+          // English exam questions. These are real mission map positions,
+          // all three onboarding steps and an actual completed drill result.
+          await launch();
+          await shot('01_home');
+          final scroll = tester.state<ScrollableState>(find.byType(Scrollable));
+          final max = scroll.position.maxScrollExtent;
+          for (final (name, fraction) in [
+            ('loc_route_start', .13),
+            ('loc_route_verbal', .31),
+            ('loc_route_science', .52),
+            ('loc_route_technical', .72),
+            ('loc_route_shop', .99),
+          ]) {
+            scroll.position.jumpTo(max * fraction);
+            await tester.pumpAndSettle();
+            await shot(name);
+          }
+          await launch();
+          final router = GoRouter.of(tester.element(find.byType(HomePage)));
+          final sample = FreeTier.indexesOf('Arithmetic').take(4).toList();
+          unawaited(
+            router.push<void>(
+              '/quiz',
+              extra: QuizArgs(indexes: sample, mock: false),
+            ),
+          );
+          await tester.pumpAndSettle();
+          for (var i = 0; i < sample.length; i++) {
+            final q = bank[sample[i]].laidOut(sample[i]);
+            final pick = i == 1 ? (q.answer + 1) % q.choices.length : q.answer;
+            await tap(find.text(q.choices[pick]).first);
+            final advance = find.text(
+              i == sample.length - 1 ? l.finish : l.next,
+            );
+            await tester.scrollUntilVisible(advance, 200);
+            await tap(advance);
+          }
+          expect(find.text(l.score), findsOneWidget);
+          expect(find.text('3 / 4'), findsOneWidget);
+          await shot('loc_score');
+          await launch(onboarded: false);
+          await shot('10_onboarding');
+          await tap(find.text(l.next));
+          expect(find.text(l.onboarding2Title), findsOneWidget);
+          await shot('loc_onboarding2');
+          await tap(find.text(l.next));
+          expect(find.text(l.onboarding3Title), findsOneWidget);
+          await shot('loc_onboarding3');
           return;
         }
 
