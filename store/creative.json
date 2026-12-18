@@ -1,0 +1,67 @@
+{
+  "asvabprep": {
+    "shots": [
+      "01_home",
+      "05_route",
+      "02_station",
+      "03_drill",
+      "04_explanation",
+      "06_shop",
+      "07_mock",
+      "08_review",
+      "09_science",
+      "10_onboarding"
+    ],
+    "en": [
+      "ASVAB Prep Enlist Path 2027",
+      "1,104 original questions",
+      "Independent prep. | Not affiliated with the U.S. military.",
+      [
+        "Train for the ASVAB",
+        "Follow 9 stations",
+        "Brief before you drill",
+        "Drill real topics",
+        "See why it works",
+        "Practice shop information",
+        "Try a timed mock",
+        "Revisit missed questions",
+        "Practice general science",
+        "Start your enlistment prep"
+      ]
+    ],
+    "ar": [
+      "طريق التجنيد",
+      "1,104 سؤالًا تدريبيًا",
+      "تدريب مستقل | غير تابع للقوات المسلحة الأمريكية.",
+      [
+        "تدرّب لاختبار التجنيد",
+        "تدرّب في 9 أقسام",
+        "اختر محطة التدريب",
+        "حلّ أسئلة تدريبية",
+        "افهم سبب الإجابة",
+        "تدرّب على أدوات الورشة",
+        "جرّب اختبارًا مؤقتًا",
+        "راجع أخطاءك",
+        "تدرّب على العلوم العامة",
+        "ابدأ رحلة التدريب"
+      ]
+    ],
+    "es": [
+      "ASVAB Prep Enlist Path 2027",
+      "1,104 preguntas originales",
+      "Preparación independiente | Sin afiliación militar.",
+      [
+        "Entrena para el ASVAB",
+        "Recorre 9 estaciones",
+        "Elige una estación",
+        "Entrena con preguntas",
+        "Entiende la respuesta",
+        "Practica temas de taller",
+        "Simula con cronómetro",
+        "Revisa tus errores",
+        "Practica ciencias generales",
+        "Empieza tu preparación"
+      ]
+    ]
+  }
+}
