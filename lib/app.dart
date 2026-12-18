@@ -38,6 +38,7 @@ ThemeData _theme(Brightness brightness) {
     colorScheme: scheme,
     scaffoldBackgroundColor: dark ? MissionColors.navy : MissionColors.paper,
     fontFamily: 'Almarai',
+    fontFamilyFallback: const ['BalooBhaijaan2'],
     appBarTheme: const AppBarTheme(
       backgroundColor: MissionColors.navy,
       foregroundColor: MissionColors.paper,

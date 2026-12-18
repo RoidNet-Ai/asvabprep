@@ -36,12 +36,22 @@ flutter:
   assets:
     - assets/fonts/Almarai-OFL.txt
     - assets/fonts/NOTICE.txt
+    - assets/fonts/BalooBhaijaan2-OFL.txt
   fonts:
     - family: Almarai
       fonts:
         - asset: assets/fonts/Almarai-Regular.ttf
           weight: 400
         - asset: assets/fonts/Almarai-Bold.ttf
+          weight: 700
+    # The fallback family. Almarai carries no Turkish dotted or dotless letters
+    # and no U+2260, so those drew an empty box. Baloo Bhaijaan 2 is already a
+    # fleet font and carries them all in one family.
+    - family: BalooBhaijaan2
+      fonts:
+        - asset: assets/fonts/BalooBhaijaan2-400.ttf
+          weight: 400
+        - asset: assets/fonts/BalooBhaijaan2-700.ttf
           weight: 700
 
 flutter_launcher_icons:
