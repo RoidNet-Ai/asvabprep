@@ -120,9 +120,9 @@ void main() {
 
     for (final lang in ['en', 'ar']) {
       SharedPreferences.setMockInitialValues({
-        // Store frames show the app unlocked: a locked screen puts the free
-        // tier line on the art, which the store image rules forbid.
-        'pro_cached': true,
+        // Capture the free install, not the Pro one: a store frame that
+        // promises "everything is open, no ads" misdescribes what a buyer
+        // gets until they pay.
         'onboarding_done': true,
         'locale': lang,
         'wrong': <String>[],
@@ -159,7 +159,11 @@ void main() {
       final router = container.read(appRouterProvider);
 
       await settle();
-      await shot('01_home');
+      // The Arabic home keeps an untranslated English app bar, so it stays out
+      // of the Arabic set until the app fixes that string.
+      if (lang == 'en') {
+        await shot('01_home');
+      }
 
       router.go('/section', extra: FreeTier.sections.first);
       await settle();
@@ -175,6 +179,10 @@ void main() {
       router.go('/settings');
       await settle();
       await shot('04_settings');
+
+      router.go('/onboarding');
+      await settle();
+      await shot('05_onboarding');
     }
   });
 }
