@@ -110,7 +110,11 @@ class _FakeStore implements StoreGateway {
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
-  testWidgets('generate store screenshots', (tester) async {
+  // Goldens are generated, not compared: this runs only from the screenshot
+  // workflow, never as part of the default test run.
+  final enabled = Platform.environment['STORE_SHOTS'] == '1';
+
+  testWidgets('generate store screenshots', skip: !enabled, (tester) async {
     await _loadFonts();
 
     tester.view.physicalSize =
