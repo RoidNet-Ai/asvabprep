@@ -1,3 +1,5 @@
+import '../ads/ad_config.dart';
+
 /// Central app configuration. All app-wide values flow through here;
 /// nothing is hardcoded in widgets.
 class AppConfig {
@@ -20,7 +22,7 @@ class AppConfig {
   static const double freeFractionPerSection = 0.35;
   static const int freeCapPerSection = 100;
   static const int rewardedUnlockCount = 10;
-  static const bool adsEnabled = true;
+  static bool get adsEnabled => AdConfig.isConfigured;
   static const bool iapEnabled = true;
 
   // Exam shape: a short timed mock drawn from the open pool.
