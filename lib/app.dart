@@ -92,6 +92,13 @@ ThemeData _theme(Brightness brightness) {
   );
 }
 
+/// Public handle for the screenshot test: it pumps the real app and drives
+/// this router, so captures show the real shell, theme and routes.
+final appRouterProvider = _routerProvider;
+
+/// Public handle on the app theme, for the same reason as [appRouterProvider].
+ThemeData asvabTheme(Brightness brightness) => _theme(brightness);
+
 final _routerProvider = Provider<GoRouter>((ref) {
   return GoRouter(
     initialLocation: '/',
@@ -129,7 +136,11 @@ final _routerProvider = Provider<GoRouter>((ref) {
 });
 
 class AsvabApp extends ConsumerWidget {
-  const AsvabApp({super.key});
+  const AsvabApp({super.key, this.themeBuilder});
+
+  /// Screenshot tests pass a theme whose text styles all name a real font;
+  /// the app itself leaves this null and uses [_theme].
+  final ThemeData Function(Brightness)? themeBuilder;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -139,8 +150,8 @@ class AsvabApp extends ConsumerWidget {
     return MaterialApp.router(
       title: AppConfig.appNameEn,
       debugShowCheckedModeBanner: false,
-      theme: _theme(Brightness.light),
-      darkTheme: _theme(Brightness.dark),
+      theme: (themeBuilder ?? _theme)(Brightness.light),
+      darkTheme: (themeBuilder ?? _theme)(Brightness.dark),
       locale: Locale(locale),
       supportedLocales: const [Locale('en'), Locale('ar'), Locale('es')],
       localizationsDelegates: const [
