@@ -1,0 +1,31 @@
+name: Store screenshots (identity)
+on:
+  workflow_dispatch:
+  push:
+    branches: [ci/screenshots]
+permissions:
+  contents: read
+jobs:
+  shots:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        surface: [phone, ipad]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+      - run: flutter pub get
+      - name: Generate screenshots
+        env:
+          STORE_SHOTS: '1'
+          SHOT_SIZE: ${{ matrix.surface == 'ipad' && 'ipad' || '' }}
+        run: flutter test test/screenshot_test.dart --update-goldens
+      - uses: actions/upload-artifact@v4
+        with:
+          name: store-screenshots-${{ matrix.surface }}
+          path: test/screenshots/
