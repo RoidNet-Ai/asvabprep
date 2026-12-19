@@ -32,7 +32,7 @@ class BillingConfig {
     return defaultTargetPlatform == TargetPlatform.iOS ? iosKey : androidKey;
   }
 
-  /// Store product ids follow com.roidnet.securityplusprep.`<product>`. Matching is done
+  /// Store product ids follow com.roidnet.asvabprep.`<product>`. Matching is done
   /// with "contains" because Google appends the base plan to subscription ids.
   static const String weekly = 'pro_weekly';
   static const String monthly = 'pro_monthly';
@@ -40,9 +40,9 @@ class BillingConfig {
   static const String lifetime = 'pro_lifetime';
 
   /// Discount plans, shown only on the offer that follows closing the
-  /// first paywall. Real store products created 2026-12-16:
-  /// pro_yearly_discount ($44.99, was $59.99) and pro_lifetime_discount
-  /// ($64.99, was $89.99), in the RevenueCat 'welcome' offering.
+  /// first paywall: pro_yearly_discount ($19.99, was $29.99) and
+  /// pro_lifetime_discount ($29.99, was $39.99), in the RevenueCat
+  /// 'discount' offering (docs/store/products-and-pricing.md).
   static const String discountYearly = 'pro_yearly_discount';
   static const String discountLifetime = 'pro_lifetime_discount';
 
