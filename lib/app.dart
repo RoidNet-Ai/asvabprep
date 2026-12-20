@@ -19,7 +19,9 @@ import 'l10n/app_localizations.dart';
 /// Military identity: deep navy + olive + earth gold on warm paper,
 /// sharp cut-corner plates and stencil tags. Deliberately unlike the
 /// soft rounded template of the sibling exam apps.
-ThemeData _theme(Brightness brightness) {
+/// The app's theme, public so the store-screenshot generator renders with the
+/// real thing instead of a copy that drifts.
+ThemeData appTheme(Brightness brightness) {
   final dark = brightness == Brightness.dark;
   final scheme = ColorScheme.fromSeed(
     seedColor: MissionColors.navy,
@@ -139,8 +141,8 @@ class AsvabApp extends ConsumerWidget {
     return MaterialApp.router(
       title: AppConfig.appNameEn,
       debugShowCheckedModeBanner: false,
-      theme: _theme(Brightness.light),
-      darkTheme: _theme(Brightness.dark),
+      theme: appTheme(Brightness.light),
+      darkTheme: appTheme(Brightness.dark),
       locale: Locale(locale),
       supportedLocales: const [Locale('en'), Locale('ar'), Locale('es')],
       localizationsDelegates: const [
