@@ -328,26 +328,31 @@ class _StationRow extends ConsumerWidget {
                     const SizedBox(height: 10),
                     SegmentedProgress(fraction: total == 0 ? 0 : open / total),
                     const SizedBox(height: 10),
-                    Row(
-                      children: [
-                        Expanded(
-                          child: FilledButton.icon(
-                            icon: const Icon(Icons.play_arrow),
-                            label: Text(l.practice),
-                            onPressed: () =>
-                                context.push('/section', extra: section),
-                          ),
-                        ),
-                        if (locked > 0) ...[
-                          const SizedBox(width: 8),
-                          OutlinedButton.icon(
-                            icon: const Icon(Icons.lock_open_outlined),
-                            label: Text(l.goPro),
-                            onPressed: () => context.push('/paywall'),
-                          ),
-                        ],
-                      ],
+                    // Two buttons in one row leave the primary about forty
+                    // points of text at 390dp, and Arabic does not break at a
+                    // space there: "افتح المحطة" comes out as "افتح / المح /
+                    // طة". They stack instead, each full width, which needs no
+                    // measurement and reads the same in every language.
+                    SizedBox(
+                      width: double.infinity,
+                      child: FilledButton.icon(
+                        icon: const Icon(Icons.play_arrow),
+                        label: Text(l.practice),
+                        onPressed: () =>
+                            context.push('/section', extra: section),
+                      ),
                     ),
+                    if (locked > 0) ...[
+                      const SizedBox(height: 8),
+                      SizedBox(
+                        width: double.infinity,
+                        child: OutlinedButton.icon(
+                          icon: const Icon(Icons.lock_open_outlined),
+                          label: Text(l.goPro),
+                          onPressed: () => context.push('/paywall'),
+                        ),
+                      ),
+                    ],
                     if (locked > 0)
                       TextButton.icon(
                         icon: const Icon(Icons.ondemand_video_outlined),
