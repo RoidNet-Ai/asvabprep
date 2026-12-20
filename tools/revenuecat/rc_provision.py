@@ -10,14 +10,24 @@ import json, os, sys, urllib.error, urllib.request
 
 API = "https://api.revenuecat.com/v2"
 PKG = "com.roidnet.asvabprep"
+# Logical plan keys; the discount suffix differs per platform because
+# the Apple pro_yearly_discount / pro_lifetime_discount records are
+# burned V1-only CREATED records (2026-12-20). Apple uses clean offer
+# ids, Google Play keeps its discount ids.
 SUFFIXES = ["pro_weekly", "pro_monthly", "pro_yearly", "pro_lifetime",
-            "pro_yearly_discount", "pro_lifetime_discount"]
+            "discount_yearly", "discount_lifetime"]
+PLATFORM_SUFFIX = {
+    "app_store": {"discount_yearly": "pro_yearly_offer",
+                  "discount_lifetime": "pro_lifetime_offer"},
+    "play_store": {"discount_yearly": "pro_yearly_discount",
+                   "discount_lifetime": "pro_lifetime_discount"},
+}
 TYPES = {s: ("non_consumable" if "lifetime" in s else "subscription")
          for s in SUFFIXES}
 DEFAULT_PACKAGES = {"pro_weekly": "$rc_weekly", "pro_monthly": "$rc_monthly",
                     "pro_yearly": "$rc_yearly", "pro_lifetime": "$rc_lifetime"}
-DISCOUNT_PACKAGES = {"pro_yearly_discount": "$rc_yearly",
-                     "pro_lifetime_discount": "$rc_lifetime"}
+DISCOUNT_PACKAGES = {"discount_yearly": "$rc_yearly",
+                     "discount_lifetime": "$rc_lifetime"}
 FAIL = []
 
 def call(method, path, body=None):
@@ -106,14 +116,17 @@ for app in (play, ios):
     if not app.get("id"):
         continue
     for suf in SUFFIXES:
+        real = PLATFORM_SUFFIX.get(app.get("type"), {}).get(suf, suf)
         # Play subscriptions need subscriptionId:basePlanId; the
         # qualified discount id is too long for Play, plain id used.
         if app.get("type") == "play_store" and "lifetime" not in suf:
             store_id = ("pro_yearly_discount:yearly-discount"
-                        if suf == "pro_yearly_discount"
-                        else f"{PKG}.{suf}:{suf[4:]}")
+                        if suf == "discount_yearly"
+                        else f"{PKG}.{real}:{real[4:]}")
+        elif app.get("type") == "play_store" and suf == "discount_lifetime":
+            store_id = f"{PKG}.pro_lifetime_discount"
         else:
-            store_id = f"{PKG}.{suf}"
+            store_id = f"{PKG}.{real}"
         existing = by_key.get((app["id"], store_id))
         if existing:
             created[(app["id"], suf)] = existing

@@ -39,12 +39,15 @@ class PaywallPage extends ConsumerWidget {
             BillingConfig.yearly,
             BillingConfig.lifetime,
           ];
-    String label(String kind) => switch (kind) {
-          BillingConfig.weekly => l.weekly,
-          BillingConfig.monthly => l.monthly,
-          BillingConfig.yearly || BillingConfig.discountYearly => l.yearly,
-          _ => l.lifetime,
-        };
+    String label(String kind) {
+      if (kind == BillingConfig.weekly) return l.weekly;
+      if (kind == BillingConfig.monthly) return l.monthly;
+      if (kind == BillingConfig.yearly ||
+          kind == BillingConfig.discountYearly) {
+        return l.yearly;
+      }
+      return l.lifetime;
+    }
 
     return Scaffold(
       appBar: AppBar(
