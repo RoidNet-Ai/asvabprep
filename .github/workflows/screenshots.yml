@@ -1,0 +1,29 @@
+name: Store screenshots (render)
+
+# Renders the store screenshot set from the app's own screens at 1170x2532 and
+# uploads it. The generator is test/screenshot_test.dart and it is excluded
+# from the normal test run by its STORE_SHOTS guard, so this is the only place
+# it runs. No store is touched and nothing is committed.
+on:
+  workflow_dispatch:
+
+jobs:
+  shots:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version: 3.50.3
+          cache: true
+      - run: flutter pub get
+      - name: Render store screenshots
+        env:
+          STORE_SHOTS: '1'
+        run: flutter test test/screenshot_test.dart --update-goldens
+      - uses: actions/upload-artifact@v4
+        with:
+          name: store-screenshots
+          path: test/screenshots/
