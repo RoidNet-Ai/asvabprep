@@ -142,7 +142,7 @@ class AsvabApp extends ConsumerWidget {
       theme: _theme(Brightness.light),
       darkTheme: _theme(Brightness.dark),
       locale: Locale(locale),
-      supportedLocales: const [Locale('en'), Locale('ar'), Locale('es')],
+      supportedLocales: AppLocalizations.supportedLocales,
       localizationsDelegates: const [
         AppLocalizations.delegate,
         ...GlobalMaterialLocalizations.delegates,
