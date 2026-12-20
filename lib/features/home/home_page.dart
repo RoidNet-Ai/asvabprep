@@ -48,11 +48,16 @@ class HomePage extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l = AppLocalizations.of(context)!;
-    final pro = ref.watch(billingProvider).pro;
+    final billing = ref.watch(billingProvider);
+    final pro = billing.pro;
+    // The paid state the screen may announce. [pro] alone can be a cached flag
+    // on a build with no store behind it, and "All questions open" printed on
+    // that basis is a promise the app cannot keep.
+    final paid = billing.paidVerified;
     final rewarded = ref.watch(rewardedUnlocksProvider);
     final wrong = ref.watch(wrongProvider);
     final totalFree = FreeTier.sections
-        .fold(0, (sum, s) => sum + FreeTier.openCount(s, rewarded[s] ?? 0, pro));
+        .fold(0, (sum, s) => sum + FreeTier.openCount(s, rewarded[s] ?? 0, paid));
 
     return Scaffold(
       appBar: AppBar(
@@ -117,7 +122,7 @@ class HomePage extends ConsumerWidget {
                       crossAxisAlignment: WrapCrossAlignment.center,
                       children: [
                         StencilTag(
-                          text: pro
+                          text: paid
                               ? l.allOpen
                               : '${l.freeQuestions(totalFree)} • ${l.totalQuestions(bank.length)}',
                           background: MissionColors.olive,
@@ -230,10 +235,10 @@ class _StationRow extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l = AppLocalizations.of(context)!;
-    final pro = ref.watch(billingProvider).pro;
+    final paid = ref.watch(billingProvider).paidVerified;
     final rewarded = ref.watch(rewardedUnlocksProvider);
     final total = FreeTier.indexesOf(section).length;
-    final open = FreeTier.openCount(section, rewarded[section] ?? 0, pro);
+    final open = FreeTier.openCount(section, rewarded[section] ?? 0, paid);
     final locked = total - open;
     final scheme = Theme.of(context).colorScheme;
 

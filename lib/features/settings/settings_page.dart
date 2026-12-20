@@ -15,7 +15,9 @@ class SettingsPage extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l = AppLocalizations.of(context)!;
     final locale = ref.watch(localeProvider);
-    final pro = ref.watch(billingProvider).pro;
+    final billing = ref.watch(billingProvider);
+    final pro = billing.pro;
+    final paid = billing.paidVerified;
     return Scaffold(
       appBar: AppBar(title: Text(l.settings)),
       body: ListView(
@@ -41,8 +43,8 @@ class SettingsPage extends ConsumerWidget {
           const SizedBox(height: 14),
           ListTile(
             leading: const Icon(Icons.military_tech_outlined),
-            title: Text(pro ? l.proOn : l.goPro),
-            subtitle: pro ? Text(l.proActive) : null,
+            title: Text(paid ? l.proOn : l.goPro),
+            subtitle: paid ? Text(l.proActive) : null,
             trailing: const Icon(Icons.chevron_right),
             onTap: pro ? null : () => context.push('/paywall'),
           ),

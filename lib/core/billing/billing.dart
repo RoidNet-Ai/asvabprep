@@ -89,6 +89,14 @@ class BillingState {
   /// simply "not Pro", whether or not a store is configured.
   bool get gating => !pro;
 
+  /// True only when a paid state is real: the store is configured, the first
+  /// entitlement check has settled, and that check (or a later one) says Pro.
+  /// A cached flag on a build with no store key is not a paid state, and a
+  /// screen that announces one on that basis tells the reader something that
+  /// is not true. Content access still follows [pro]; this only decides
+  /// whether the app may say "Pro is active" or "all questions open".
+  bool get paidVerified => pro && configured && ready;
+
   BillingState copyWith({
     bool? configured,
     bool? pro,

@@ -26,10 +26,12 @@ class SectionPage extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l = AppLocalizations.of(context)!;
-    final pro = ref.watch(billingProvider).pro;
+    final billing = ref.watch(billingProvider);
+    final pro = billing.pro;
+    final paid = billing.paidVerified;
     final rewarded = ref.watch(rewardedUnlocksProvider);
     final indexes = FreeTier.indexesOf(section);
-    final openIndexes = FreeTier.openIndexes(section, rewarded, pro);
+    final openIndexes = FreeTier.openIndexes(section, rewarded, paid);
     final open = openIndexes.length;
     final locked = indexes.length - open;
     final number = FreeTier.sections.indexOf(section) + 1;
