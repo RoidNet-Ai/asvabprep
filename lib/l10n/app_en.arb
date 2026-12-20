@@ -91,6 +91,7 @@
   "plansUnavailable": "Plans are not available right now. Check your connection and try again.",
   "purchaseFailed": "Purchase did not finish. Please try again.",
   "proActive": "Pro is active. Everything is open and ads are off.",
+  "proStateDetail": "Everything is open and ads are off.",
   "terms": "Terms of Use",
   "privacy": "Privacy Policy",
   "settings": "Settings",

@@ -44,7 +44,9 @@ class SettingsPage extends ConsumerWidget {
           ListTile(
             leading: const Icon(Icons.military_tech_outlined),
             title: Text(paid ? l.proOn : l.goPro),
-            subtitle: paid ? Text(l.proActive) : null,
+            // The title already says the state; this line says what the
+            // state means, rather than saying "Pro is active" a second time.
+            subtitle: paid ? Text(l.proStateDetail) : null,
             trailing: const Icon(Icons.chevron_right),
             onTap: pro ? null : () => context.push('/paywall'),
           ),
