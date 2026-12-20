@@ -1,0 +1,48 @@
+{
+  "name": {
+    "en": "ASVAB Prep Enlist Path 2027",
+    "ar": "ASVAB Prep Enlist Path 2027"
+  },
+  "tagline": {
+    "en": "Practice that follows the ASVAB's own sections",
+    "ar": "تدريب يتبع أقسام ASVAB نفسها"
+  },
+  "claims": {
+    "en": [
+      "264 practice questions",
+      "An explanation for every answer",
+      "Sectioned practice"
+    ],
+    "ar": [
+      "264 سؤال تدريب",
+      "شرح لكل إجابة",
+      "تدريب مقسّم حسب الأقسام"
+    ]
+  },
+  "langs": [
+    "en",
+    "ar"
+  ],
+  "bg": [
+    "#16293F",
+    "#0C1B2E"
+  ],
+  "arc": "#C19A3D",
+  "accent": "#E3B94E",
+  "tagline_colour": "#E8EDF3",
+  "icon": "assets/icon/icon.png",
+  "fonts": {
+    "bold": {
+      "en": "assets/fonts/Almarai-Bold.ttf",
+      "ar": "assets/fonts/Almarai-Bold.ttf"
+    },
+    "regular": {
+      "en": "assets/fonts/Almarai-Regular.ttf",
+      "ar": "assets/fonts/Almarai-Regular.ttf"
+    }
+  },
+  "shot": {
+    "en": "fastlane/metadata/android/en-US/images/phoneScreenshots/03.png",
+    "ar": "fastlane/metadata/android/en-US/images/phoneScreenshots/03.png"
+  }
+}
