@@ -40,7 +40,7 @@ class RevenueCatStore implements StoreGateway {
   StorePlan _plan(Package p) {
     final id = p.storeProduct.identifier;
     var kind = '';
-    // Longest match wins: pro_yearly_discount contains pro_monthly.
+    // Longest match wins over the regular plan kinds.
     for (final k in BillingConfig.kinds) {
       if (id.contains(k) && k.length > kind.length) kind = k;
     }

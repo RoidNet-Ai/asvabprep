@@ -40,25 +40,38 @@ class BillingConfig {
   static const String lifetime = 'pro_lifetime';
 
   /// Discount plans, shown only on the offer that follows closing the
-  /// first paywall: pro_yearly_discount ($19.99, was $29.99) and
-  /// pro_lifetime_discount ($29.99, was $39.99), in the RevenueCat
-  /// 'discount' offering (docs/store/products-and-pricing.md).
-  static const String discountYearly = 'pro_yearly_discount';
-  static const String discountLifetime = 'pro_lifetime_discount';
+  /// first paywall ($19.99/year, was $29.99; $29.99 lifetime, was
+  /// $39.99), in the RevenueCat 'discount' offering
+  /// (docs/store/products-and-pricing.md). The Apple discount records
+  /// with the Play identifiers are burned V1-only CREATED records that
+  /// can neither be deleted nor recreated, so Apple uses clean offer
+  /// identifiers; Google Play keeps its discount identifiers.
+  static const String discountYearlyPlay = 'pro_yearly_discount';
+  static const String discountLifetimePlay = 'pro_lifetime_discount';
+  static const String discountYearlyApple = 'pro_yearly_offer';
+  static const String discountLifetimeApple = 'pro_lifetime_offer';
+
+  static bool get _isApple =>
+      !kIsWeb && defaultTargetPlatform == TargetPlatform.iOS;
+
+  static String get discountYearly =>
+      _isApple ? discountYearlyApple : discountYearlyPlay;
+  static String get discountLifetime =>
+      _isApple ? discountLifetimeApple : discountLifetimePlay;
 
   /// The plan kinds the paywall orders and labels. Discount kinds come
-  /// first so id matching prefers them: pro_yearly_discount contains
-  /// pro_monthly as a substring.
-  static const List<String> kinds = [
-    discountYearly,
-    discountLifetime,
-    weekly,
-    monthly,
-    yearly,
-    lifetime,
-  ];
+  /// first so id matching prefers them over the regular kinds.
+  static List<String> get kinds => [
+        discountYearly,
+        discountLifetime,
+        weekly,
+        monthly,
+        yearly,
+        lifetime,
+      ];
 
-  static const List<String> discountKinds = [discountYearly, discountLifetime];
+  static List<String> get discountKinds =>
+      [discountYearly, discountLifetime];
 }
 
 class BillingState {
