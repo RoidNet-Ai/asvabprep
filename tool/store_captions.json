@@ -1,16 +1,74 @@
 {
-  "01": {"capture": "01_mission.png", "caption": ["Your mission: pass the", "ASVAB"], "status": "blocked",
-         "reason": "screen copy carries free wording: '165 free questions / 486 questions in all' and '37 of 108 free / 71 locked'"},
-  "02": {"capture": "02_route.png", "caption": ["8 stations. One clear", "route."], "status": "blocked",
-         "reason": "screen copy carries free wording ('N of N free / N locked'); caption also says 8 stations and the app now has 9"},
-  "03": {"capture": "03_briefing.png", "caption": ["Tap a station, see its", "questions"], "status": "blocked",
-         "reason": "screen copy carries free wording: '37 of 108 free', 'Tap a free question to open it', a FREE badge on every row"},
-  "04": {"capture": "04_question.png", "caption": ["Tap a free question to", "open it"], "status": "blocked",
-         "reason": "the designed caption itself carries free wording: 'Tap a free question to open it'"},
-  "05": {"capture": "05_answered.png", "caption": ["Every answer", "explained, free"], "status": "blocked",
-         "reason": "the designed caption itself carries free wording: 'Every answer explained, free'"},
-  "06": {"capture": "06_onboarding.png", "caption": ["Your route to", "enlistment"], "status": "ok"},
-  "07": {"capture": "07_paywall.png", "caption": ["165 free questions to", "start"], "status": "blocked",
-         "reason": "shows the paywall in its error state ('Plans are not available right now'), and the caption carries free wording"},
-  "08": {"capture": "08_settings.png", "caption": ["Simple settings, your", "language"], "status": "ok"}
+  "01": {
+    "capture": "01_mission.png",
+    "caption": [
+      "Your mission: pass the",
+      "ASVAB"
+    ],
+    "status": "blocked",
+    "reason": "screen copy carries free wording: '165 free questions / 486 questions in all' and '37 of 108 free / 71 locked'"
+  },
+  "02": {
+    "capture": "02_route.png",
+    "caption": [
+      "8 stations. One clear",
+      "route."
+    ],
+    "status": "blocked",
+    "reason": "screen copy carries free wording ('N of N free / N locked'); the caption also says '8 stations' and the app now has 9 - a stale count, not just the word"
+  },
+  "03": {
+    "capture": "03_briefing.png",
+    "caption": [
+      "Tap a station, see its",
+      "questions"
+    ],
+    "status": "blocked",
+    "reason": "screen copy carries free wording: '37 of 108 free', 'Tap a free question to open it', a FREE badge on every row"
+  },
+  "04": {
+    "capture": "04_question.png",
+    "caption": [
+      "Tap a question to",
+      "open it"
+    ],
+    "status": "ok",
+    "caption_changed": true,
+    "reason": "caption rewritten from 'Tap a free question to open it' - the word was the only problem, the screen was clean"
+  },
+  "05": {
+    "capture": "05_answered.png",
+    "caption": [
+      "Every answer",
+      "explained"
+    ],
+    "status": "ok",
+    "caption_changed": true,
+    "reason": "caption rewritten from 'Every answer explained, free' - the word was the only problem, the screen was clean"
+  },
+  "06": {
+    "capture": "06_onboarding.png",
+    "caption": [
+      "Your route to",
+      "enlistment"
+    ],
+    "status": "ok"
+  },
+  "07": {
+    "capture": "07_paywall.png",
+    "caption": [
+      "165 free questions to",
+      "start"
+    ],
+    "status": "blocked",
+    "reason": "shows the paywall in its error state ('Plans are not available right now'), and the caption carries free wording"
+  },
+  "08": {
+    "capture": "08_settings.png",
+    "caption": [
+      "Simple settings, your",
+      "language"
+    ],
+    "status": "ok"
+  }
 }

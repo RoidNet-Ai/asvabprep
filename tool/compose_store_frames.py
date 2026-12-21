@@ -146,6 +146,27 @@ def ink_box(img, band=(150, 180, 930, 340)):
     return (int(xs.min()) + x0, int(ys.min()) + y0, int(xs.max()) + x0, int(ys.max()) + y0)
 
 
+def ink_lines(img, band=(150, 180, 930, 340)):
+    """Top and bottom of each line of near-white ink in band, in order."""
+    import numpy as np
+    a = np.asarray(img.convert("RGB")).astype(int)
+    x0, y0, x1, y1 = band
+    sub = a[y0:y1, x0:x1]
+    white = (sub[..., 0] > 200) & (sub[..., 1] > 200) & (sub[..., 2] > 200)
+    rows = sorted({int(y) + y0 for y in np.where(white)[0]})
+    if not rows:
+        return []
+    lines = []
+    start = prev = rows[0]
+    for y in rows[1:]:
+        if y != prev + 1:
+            lines.append((start, prev))
+            start = y
+        prev = y
+    lines.append((start, prev))
+    return lines
+
+
 def diff(a, b, box=None):
     import numpy as np
     aa = np.asarray(a).astype(int)
@@ -221,10 +242,27 @@ def main():
             delta = None if not (box_a and box_b) else [abs(box_a[i] - box_b[i]) for i in range(4)]
             entry["vs_committed"] = d
             entry["caption_box_px"] = delta
-            bad = d["pct_over_10"] > TOLERANCE["whole_pct_over_10"]
-            if delta is None or max(delta) > TOLERANCE["caption_box_px"]:
-                bad = True
-            entry["verdict"] = "FAILED: outside tolerance" if bad else "within tolerance"
+            if spec.get("caption_changed"):
+                # A rewritten caption cannot match the committed ink, so the
+                # check is the template's own anchors instead: line 1 ink at
+                # y 202, line 2 at y 280, and the screen pasted exact.
+                box = ink_box(out)
+                lines = ink_lines(out)
+                entry["caption_changed"] = True
+                entry["anchor_lines"] = lines
+                ok = (
+                    box is not None
+                    and lines
+                    and abs(lines[0][0] - 202) <= 2
+                    and (len(lines) < 2 or abs(lines[1][0] - 280) <= 2)
+                    and diff(committed, out, SCREEN)["max"] == TOLERANCE["screen_max_diff"]
+                )
+                entry["verdict"] = "anchors ok" if ok else "FAILED: anchors moved"
+            else:
+                bad = d["pct_over_10"] > TOLERANCE["whole_pct_over_10"]
+                if delta is None or max(delta) > TOLERANCE["caption_box_px"]:
+                    bad = True
+                entry["verdict"] = "FAILED: outside tolerance" if bad else "within tolerance"
         if args.apply:
             out.save(target)
             entry["written"] = target
