@@ -4,7 +4,7 @@ PKG=com.roidnet.asvabprep; OUT="raw-captures/$1"; mkdir -p "$OUT"
 APK=build/app/outputs/flutter-apk/app-release.apk
 W=$(adb shell wm size | grep -oE '[0-9]+x[0-9]+' | tail -1 | cut -dx -f1); H=$(adb shell wm size | grep -oE '[0-9]+x[0-9]+' | tail -1 | cut -dx -f2)
 echo "size ${W}x${H}"
-shot(){ adb exec-out screencap -p > "$OUT/$1.png"; echo "shot $1"; }
+shot(){ tap_text "Wait" >/dev/null 2>&1; adb exec-out screencap -p > "$OUT/$1.png"; echo "shot $1"; }
 dump(){ adb shell rm -f /sdcard/ui.xml >/dev/null 2>&1; adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1; adb pull /sdcard/ui.xml "$OUT/ui.xml" >/dev/null 2>&1; }
 tap_text(){ dump; xy=$(python3 - "$1" "$OUT/ui.xml" <<'PY'
 import re,sys
@@ -17,6 +17,7 @@ PY
 ); if [ -n "$xy" ]; then echo "tap $1 $xy"; adb shell input tap $xy; sleep 3; else echo "MISS $1"; fi; }
 rel(){ adb shell input tap $(($1*W/100)) $(($2*H/100)); sleep 3; }
 swipe_up(){ adb shell input swipe $((W/2)) $((H*75/100)) $((W/2)) $((H*35/100)) 400; sleep 2; }
+adb shell settings put global hide_error_dialogs 1 || true
 adb shell settings put secure accessibility_enabled 1 || true
 adb shell cmd connectivity airplane-mode enable || adb shell settings put global airplane_mode_on 1
 adb uninstall "$PKG" >/dev/null 2>&1 || true
