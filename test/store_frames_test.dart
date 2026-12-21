@@ -14,12 +14,17 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 Future<void> _loadFonts() async {
-  final loader = FontLoader('Almarai');
-  for (final path in ['assets/fonts/Almarai-Regular.ttf', 'assets/fonts/Almarai-Bold.ttf']) {
-    final bytes = await File(path).readAsBytes();
-    loader.addFont(Future.value(ByteData.sublistView(bytes)));
+  for (final family in ['Almarai', 'Roboto', 'Ahem']) {
+    final loader = FontLoader(family);
+    for (final path in [
+      'assets/fonts/Almarai-Regular.ttf',
+      'assets/fonts/Almarai-Bold.ttf',
+    ]) {
+      final bytes = await File(path).readAsBytes();
+      loader.addFont(Future.value(ByteData.sublistView(bytes)));
+    }
+    await loader.load();
   }
-  await loader.load();
 }
 
 Future<void> _settle(WidgetTester tester) async {
@@ -32,8 +37,8 @@ Future<void> _pump(WidgetTester tester, String locale) async {
   SharedPreferences.setMockInitialValues(
       {'locale': locale, 'onboarding_done': true});
   final prefs = await SharedPreferences.getInstance();
-  tester.view.physicalSize = const Size(1080, 2400);
-  tester.view.devicePixelRatio = 1.0;
+  tester.view.physicalSize = const Size(1170, 2532);
+  tester.view.devicePixelRatio = 3.0;
   addTearDown(tester.view.reset);
   await tester.pumpWidget(ProviderScope(
     overrides: [prefsProvider.overrideWithValue(prefs)],
@@ -71,6 +76,8 @@ void main() {
     // real file IO must run outside the fake-async zone or it never completes
     await tester.runAsync(_loadFonts);
     for (final locale in ['en', 'ar']) {
+      await tester.pumpWidget(const SizedBox.shrink());
+      await tester.pump();
       await _pump(tester, locale);
       await _clearSheets(tester);
       expect(find.byIcon(Icons.play_arrow), findsWidgets,
