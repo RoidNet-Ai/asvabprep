@@ -15,6 +15,13 @@ The template is measured from the committed art, not invented:
   device      rectangle (192,362)-(888,1886), 8px gold border, no rounding
   screen      (200,370)-(880,1878), 680 x 1508, the capture pasted 1:1
 
+Copy rules, so nobody re-litigates them:
+  - No free or price wording in a frame, and that includes the app screen inside
+    it. A frame whose caption or screen says "free" is blocked, not composed.
+  - A price inside a maths problem is content, not a price claim: "$4.50 each"
+    in a question is allowed, "everything free" is not.
+  - A frame showing a screen in an error state is blocked whatever its copy.
+
 Usage:
   self-test   read a committed frame, take the screen back out of it, compose
               it again and report the difference. Proves the geometry without
@@ -59,6 +66,10 @@ def draw_chevrons(draw):
 
 
 CAPTION_INK_H = 60  # measured: line 1 ink height in the committed art
+CAPTION_SIZE = 64   # one size for the whole set, measured from frame 01:
+                    # every frame has line 1 ink at y 202 and line 2 at y 280,
+                    # so the caption is anchored at the top of the ink, not
+                    # centred, and a per-frame fit would widen the short ones
 
 
 def fit_font(path, text, target_h=CAPTION_INK_H, start=120, min_size=40):
@@ -95,7 +106,7 @@ def compose(screen_img, caption_lines, font_path):
     # one size for the whole caption, fitted on the longest line: the committed
     # art sets both lines at the same size (line 2 has no descender, which is
     # why its ink is 45px against line 1's 60px)
-    size_font = fit_font(font_path, max(caption_lines, key=len))
+    size_font = ImageFont.truetype(font_path, CAPTION_SIZE)
     for line in caption_lines:
         font = size_font
         x0, y0, x1, y1 = font.getbbox(line)
@@ -107,6 +118,32 @@ def compose(screen_img, caption_lines, font_path):
     out.paste(screen, (SCREEN[0], SCREEN[1]))
     draw.rectangle([DEVICE[0], DEVICE[1], DEVICE[2] - 1, DEVICE[3] - 1], outline=GOLD, width=BORDER)
     return out
+
+
+# What "equivalent" means, stated so a change that breaks it fails rather than
+# being argued about. Measured against committed frame 01: the screen area is
+# exact, the caption ink box lands within 2px vertically and 5px horizontally,
+# and the whole frame differs by 2.15% (the grid, the chevron shape and the
+# face, none of which the repo has).
+TOLERANCE = {
+    "screen_max_diff": 0,      # the capture must land pixel-exact
+    "screen_pct_over_10": 0.0,
+    "caption_box_px": 6,       # each edge of the caption ink box
+    "whole_pct_over_10": 3.0,  # decoration and type may differ, no more
+}
+
+
+def ink_box(img, band=(150, 180, 930, 340)):
+    """Bounding box of near-white ink inside band - the caption as drawn."""
+    import numpy as np
+    a = np.asarray(img.convert("RGB")).astype(int)
+    x0, y0, x1, y1 = band
+    sub = a[y0:y1, x0:x1]
+    white = (sub[..., 0] > 200) & (sub[..., 1] > 200) & (sub[..., 2] > 200)
+    ys, xs = np.where(white)
+    if not len(xs):
+        return None
+    return (int(xs.min()) + x0, int(ys.min()) + y0, int(xs.max()) + x0, int(ys.max()) + y0)
 
 
 def diff(a, b, box=None):
@@ -137,16 +174,38 @@ def main():
         caption = ["Your mission: pass the", "ASVAB"]
         out = compose(screen, caption, args.font)
         out.save("/tmp/composer-self-test.png")
+        screen_d = diff(src, out, SCREEN)
+        whole_d = diff(src, out)
+        caption_d = diff(src, out, (150, 180, 930, 340))
+        box_a, box_b = ink_box(src), ink_box(out)
+        box_delta = None if not (box_a and box_b) else [abs(box_a[i] - box_b[i]) for i in range(4)]
+        failures = []
+        if screen_d["max"] > TOLERANCE["screen_max_diff"]:
+            failures.append(f"screen max diff {screen_d['max']} > {TOLERANCE['screen_max_diff']}")
+        if screen_d["pct_over_10"] > TOLERANCE["screen_pct_over_10"]:
+            failures.append(f"screen differs {screen_d['pct_over_10']}%")
+        if box_delta is None:
+            failures.append("caption ink box not found in one of the frames")
+        elif max(box_delta) > TOLERANCE["caption_box_px"]:
+            failures.append(f"caption box off by {max(box_delta)}px > {TOLERANCE['caption_box_px']}")
+        if whole_d["pct_over_10"] > TOLERANCE["whole_pct_over_10"]:
+            failures.append(f"whole frame differs {whole_d['pct_over_10']}% > {TOLERANCE['whole_pct_over_10']}%")
         print(json.dumps({
-            "screen_region": diff(src, out, SCREEN),
-            "whole_frame": diff(src, out),
-            "caption_block": diff(src, out, (150, 180, 930, 340)),
+            "screen_region": screen_d,
+            "whole_frame": whole_d,
+            "caption_block": caption_d,
+            "caption_box_px": box_delta,
+            "tolerance": TOLERANCE,
+            "verdict": "within tolerance" if not failures else "FAILED: " + "; ".join(failures),
         }, indent=2))
-        return 0
+        return 0 if not failures else 1
 
     caps = json.load(open(args.captions))
     results = []
     for name, spec in caps.items():
+        if spec.get("status") != "ok":
+            results.append({"frame": name, "skipped": spec.get("reason", "not cleared")})
+            continue
         cap_path = os.path.join(args.captures, spec["capture"])
         if not os.path.exists(cap_path):
             results.append({"frame": name, "error": f"missing capture {cap_path}"})
@@ -156,7 +215,16 @@ def main():
         target = os.path.join(args.art, f"{name}.png")
         entry = {"frame": name, "capture": spec["capture"]}
         if os.path.exists(target):
-            entry["vs_committed"] = diff(Image.open(target).convert("RGB"), out)
+            committed = Image.open(target).convert("RGB")
+            d = diff(committed, out)
+            box_a, box_b = ink_box(committed), ink_box(out)
+            delta = None if not (box_a and box_b) else [abs(box_a[i] - box_b[i]) for i in range(4)]
+            entry["vs_committed"] = d
+            entry["caption_box_px"] = delta
+            bad = d["pct_over_10"] > TOLERANCE["whole_pct_over_10"]
+            if delta is None or max(delta) > TOLERANCE["caption_box_px"]:
+                bad = True
+            entry["verdict"] = "FAILED: outside tolerance" if bad else "within tolerance"
         if args.apply:
             out.save(target)
             entry["written"] = target
