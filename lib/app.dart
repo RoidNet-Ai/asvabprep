@@ -16,6 +16,14 @@ import 'features/section/section_page.dart';
 import 'features/settings/settings_page.dart';
 import 'l10n/app_localizations.dart';
 
+/// The app's theme, for tests that render one screen outside the app shell.
+///
+/// `test/store_capture_test.dart` builds a bare MaterialApp around a single
+/// page and needs the same theme the app runs with; it cannot reach a private
+/// function from another library, so this exposes the one builder instead of
+/// letting the capture drift into a lookalike theme.
+ThemeData appTheme(Brightness brightness) => _theme(brightness);
+
 /// Military identity: deep navy + olive + earth gold on warm paper,
 /// sharp cut-corner plates and stencil tags. Deliberately unlike the
 /// soft rounded template of the sibling exam apps.
@@ -142,7 +150,7 @@ class AsvabApp extends ConsumerWidget {
       theme: _theme(Brightness.light),
       darkTheme: _theme(Brightness.dark),
       locale: Locale(locale),
-      supportedLocales: const [Locale('en'), Locale('ar'), Locale('es')],
+      supportedLocales: AppLocalizations.supportedLocales,
       localizationsDelegates: const [
         AppLocalizations.delegate,
         ...GlobalMaterialLocalizations.delegates,
