@@ -18,13 +18,32 @@ advance(){ local i a b xy
     adb exec-out screencap -p > /tmp/s.png
     xy=$(findword /tmp/s.png 'start|next|skip|continue|begin|got it')
     if [ -n "$xy" ]; then tapxy $xy 2; else tapxy $((W/2)) $((H*895/1000)) 2; fi
-    sleep 2; adb exec-out screencap -p > /tmp/t.png
+    sleep 4; clear_anr; sleep 10; adb exec-out screencap -p > /tmp/t.png
     a=$(md5sum /tmp/s.png | cut -d' ' -f1); b=$(md5sum /tmp/t.png | cut -d' ' -f1)
     if [ "$a" = "$b" ]; then echo "advance settled after $i"; break; fi
+  done
+  local j
+  for j in 1 2 3 4; do
+    adb exec-out screencap -p > /tmp/u.png
+    if tesseract /tmp/u.png - --psm 6 2>/dev/null | grep -qiE 'route to enlistment|start free|earn your rank'; then
+      echo "still onboarding, retry $j"; tapxy $((W/2)) $((H*895/1000)) 5; clear_anr; sleep 20
+    else break; fi
   done; }
-prep(){ adb shell settings put global hide_error_dialogs 1 || true
+prep(){ adb shell settings put global hide_error_dialogs 0 || true
   adb shell settings put secure accessibility_enabled 1 || true
   adb shell cmd connectivity airplane-mode enable || true; }
+# the app can block for a while on first launch under emulation; the system
+# shows an ANR dialog. Tap Wait so it keeps going instead of being killed.
+clear_anr(){ local i f
+  for i in 1 2 3 4 5 6; do
+    adb exec-out screencap -p > /tmp/a.png
+    f=$(tesseract /tmp/a.png - --psm 6 2>/dev/null)
+    case "$f" in *"isn't responding"*|*"not responding"*|*"Wait"*|*"Close app"*)
+      xy=$(findword /tmp/a.png '^wait$|wait$')
+      if [ -n "$xy" ]; then echo "anr wait $xy"; tapxy $xy 5; else echo "anr present, no wait button"; adb shell input tap $((W/2)) $((H*55/100)); sleep 5; fi ;;
+      *) echo "no anr"; return 0 ;;
+    esac
+  done; }
 launch(){ adb shell am force-stop "$PKG" >/dev/null 2>&1; adb shell am start -W -n "$PKG/.MainActivity" >/dev/null 2>&1; sleep 8; want; }
 shoot_lang(){ local L="$1"
   launch
