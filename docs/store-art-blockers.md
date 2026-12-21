@@ -1,0 +1,63 @@
+# What blocks asvabprep's store art
+
+Three app-level items, written as one list so the batch is one commit. None of
+them is a harness or composer problem: the frames cannot be regenerated
+cleanly until these change, and two of them are visible on the phone today.
+
+## 1. Free wording in the app's strings
+
+The owner's rule for this batch is no free or price wording in any store image,
+and that includes the app screen inside the frame. These strings print it.
+
+| File | Line | String |
+| --- | --- | --- |
+| lib/l10n/app_en.arb | 8 | `"freeOf": "{free} of {total} free"` |
+| lib/l10n/app_en.arb | 112 | `"freeQuestions": "{count} free questions"` |
+| lib/l10n/app_en.arb | 140 | `"tapQuestion": "Tap a free question to open it. A locked question needs Pro or a video."` |
+| lib/l10n/app_en.arb | 142 | `"freeTag": "FREE"` |
+| lib/l10n/app_en.arb | 55 | `"onboarding2Body": "Tap any free question to open it. ..."` |
+| lib/l10n/app_en.arb | 56 | `"onboarding3Title": "Start free, earn your rank"` |
+| lib/l10n/app_en.arb | 57 | `"onboarding3Body": "A big free part in every station. ..."` |
+| lib/l10n/app_en.arb | 81 | `"paywallSub": "All questions in every section, timed mocks, and no ads. Explanations stay free for everyone."` |
+
+Rendered at:
+- lib/features/home/home_page.dart:314 - the station row, `freeOf(open, total)` plus `lockedCount(locked)`.
+- lib/features/section/section_page.dart:74 - the same row on the station screen.
+- lib/features/section/section_page.dart:241 - `freeTag`, the FREE badge on each question row.
+
+Locales: app_en.arb has 11 lines matching "free", app_ar.arb and app_es.arb
+have 6 each. All three files need the same edit, and the generated
+lib/l10n/app_localizations_*.dart files follow from `flutter gen-l10n`.
+
+## 2. The count: the art says eight stations, the app has nine
+
+- The app is current: lib/l10n/app_en.arb:53 says "9 stations: arithmetic, math, words, reading, science, mechanical, electronics, auto and shop."
+- The committed frame 06 was captured when it said "8 stations: ... electronics and auto", so the frame is stale and must be re-captured.
+- The committed frame 02's designed caption says "8 stations. One clear route." That caption is art, not app: it is ours to rewrite, and it should say nine or say nothing countable.
+
+## 3. Button labels are drawn in a different typeface from the rest of the app
+
+lib/app.dart sets the theme's fontFamily to 'Almarai' (line 40) but the button
+themes set their own textStyle with no family, and a ButtonStyle textStyle
+replaces the inherited one:
+
+| File | Line | Entry |
+| --- | --- | --- |
+| lib/app.dart | 63-65 | filledButtonTheme `TextStyle(fontSize: 17, fontWeight: bold)` |
+| lib/app.dart | 77-79 | outlinedButtonTheme `TextStyle(fontSize: 16, fontWeight: bold)` |
+
+On a phone a null family resolves to the platform default, so every filled and
+outlined button label is drawn in Roboto while everything around it is Almarai.
+It is visible in the committed art - the Next button on frame 06 is a
+grotesque, the rest is Almarai - and in a capture it is worse: the test font
+paints each glyph as a box, which is why frame 06 cannot be re-captured yet.
+
+The fix is `fontFamily: 'Almarai'` on both textStyles.
+
+## What is not blocked
+
+- Frames 04 and 05 compose today from the committed screens with rewritten
+  captions ("Tap a question to open it", "Every answer explained"), both inside
+  the composer's tolerance.
+- Frame 07 was removed: it showed the paywall in its error state ("Plans are
+  not available right now") and its caption said "165 free questions to start".
