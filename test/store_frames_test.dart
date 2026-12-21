@@ -25,6 +25,17 @@ Future<void> _loadFonts() async {
     }
     await loader.load();
   }
+  // icon glyphs come from the SDK's MaterialIcons font, which a test does not
+  // load by itself (otherwise every icon draws as a box)
+  final root = Platform.environment['FLUTTER_ROOT'];
+  if (root != null) {
+    final otf = File('$root/bin/cache/artifacts/material_fonts/MaterialIcons-Regular.otf');
+    if (otf.existsSync()) {
+      final loader = FontLoader('MaterialIcons');
+      loader.addFont(Future.value(ByteData.sublistView(await otf.readAsBytes())));
+      await loader.load();
+    }
+  }
 }
 
 Future<void> _settle(WidgetTester tester) async {
