@@ -11,12 +11,12 @@ shot(){ adb exec-out screencap -p > "$OUT/$1.png"; echo "shot $1 $(md5sum "$OUT/
 tapxy(){ adb shell input tap "$1" "$2"; sleep "${3:-3}"; }
 focus(){ adb shell dumpsys window 2>/dev/null | grep -m1 mCurrentFocus; }
 want(){ f=$(focus); case "$f" in *"$PKG"*) return 0;; *) echo "WARN not focused: $f"; return 1;; esac; }
-findword(){ tesseract "$1" - --psm 6 tsv 2>/dev/null | awk -F'\t' -v re="$2" 'NR>1 && $12!="" && tolower($12) ~ re {printf "%d %d\n", ($7+$9)/2, ($8+$10)/2; exit}'; }
+findword(){ tesseract "$1" - --psm 6 tsv 2>/dev/null | awk -F'\t' -v re="$2" 'NR>1 && $12!="" && tolower($12) ~ re {y=($8+$10)/2; if(y>by){by=y;bx=($7+$9)/2}} END{if(by)printf "%d %d\n",bx,by}'; }
 # tap the primary bottom call to action until the screen stops changing
 advance(){ local i a b xy
   for i in 1 2 3 4 5 6 7 8; do
     adb exec-out screencap -p > /tmp/s.png
-    xy=$(findword /tmp/s.png 'start|next|skip|continue|begin|got it')
+    xy=$(findword /tmp/s.png '^(start|next|continue|begin)$')
     if [ -n "$xy" ]; then tapxy $xy 2; else tapxy $((W/2)) $((H*895/1000)) 2; fi
     sleep 4; clear_anr; sleep 10; adb exec-out screencap -p > /tmp/t.png
     a=$(md5sum /tmp/s.png | cut -d' ' -f1); b=$(md5sum /tmp/t.png | cut -d' ' -f1)
