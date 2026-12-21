@@ -35,11 +35,19 @@ lib/l10n/app_localizations_*.dart files follow from `flutter gen-l10n`.
 - The committed frame 06 was captured when it said "8 stations: ... electronics and auto", so the frame is stale and must be re-captured.
 - The committed frame 02's designed caption says "8 stations. One clear route." That caption is art, not app: it is ours to rewrite, and it should say nine or say nothing countable.
 
-## 3. Button labels are drawn in a different typeface from the rest of the app
+## 3. Every text style in lib/app.dart that sets size, weight and colour without a family
 
-lib/app.dart sets the theme's fontFamily to 'Almarai' (line 40) but the button
-themes set their own textStyle with no family, and a ButtonStyle textStyle
-replaces the inherited one:
+ONE CAUSE, THREE KNOWN SITES. lib/app.dart sets the theme's fontFamily to
+'Almarai' (line 40), but three places build their own TextStyle without a
+family, and a style built that way does not inherit the theme's:
+
+- a ButtonStyle textStyle replaces the inherited style outright;
+- an AppBarTheme titleTextStyle does the same for the title.
+
+So the labels and titles are drawn in the platform default - Roboto on a phone
+- while everything around them is Almarai. The fourth site is whatever nobody
+has opened yet: this list is three places someone happened to capture, not a
+proof that there are three. Fixing two and stopping leaves the third.
 
 | File | Line | Entry |
 | --- | --- | --- |
@@ -58,6 +66,23 @@ grotesque, the rest is Almarai - and in a capture it is worse: the test font
 paints each glyph as a box, which is why frame 06 cannot be re-captured yet.
 
 The fix is `fontFamily: 'Almarai'` on both textStyles.
+
+## 4. The status bar, which is a capture gap and not an app change
+
+The committed art was captured from a device, so every frame carries the OS
+status bar - clock at the left, wifi and battery at the right, ink between
+y 29 and y 68 of the 680x1508 screen area. A headless capture has none, and
+that difference alone moves every row in the frame.
+
+DECISION: the composer draws it. One place assembles the frames, so one place
+owns the chrome; the capture harness keeps capturing the app and nothing else.
+A set where half the frames carry a status bar and half do not looks like two
+apps, and frames 01 to 03 cannot be re-captured at all, so removing the bar
+from the whole set is not available.
+
+Not implemented yet. It belongs in compose_store_frames.py as a fixed template
+drawn into the screen area before the capture is pasted, so every frame agrees
+to the pixel.
 
 ## What is not blocked
 
