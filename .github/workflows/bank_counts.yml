@@ -1,0 +1,35 @@
+name: Bank counts (manual)
+
+# Prints what the bank actually holds and what the free tier actually opens,
+# so a number on a store frame is a measurement rather than a citation.
+#
+# Manual only. The bank is generated, so reading the source undercounts it;
+# this runs the real bank. It is not part of ci.yml on purpose: a step that
+# prints a number nobody reads on every push is CI minutes spent on nothing.
+#
+# Run it, then read the `BANK_COUNTS` lines in the log.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: bank-counts-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  counts:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version: 3.50.3
+          cache: true
+      - run: flutter pub get
+      - name: Print the bank and free-tier counts
+        run: flutter test test/bank_counts_test.dart --reporter expanded
