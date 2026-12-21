@@ -49,7 +49,8 @@ Future<void> _shot(WidgetTester tester, String name) async {
 
 void main() {
   testWidgets('store frames: question and answer, en and ar', (tester) async {
-    await _loadFonts();
+    // real file IO must run outside the fake-async zone or it never completes
+    await tester.runAsync(_loadFonts);
     for (final locale in ['en', 'ar']) {
       await _pump(tester, locale);
       expect(find.byIcon(Icons.play_arrow), findsWidgets,
