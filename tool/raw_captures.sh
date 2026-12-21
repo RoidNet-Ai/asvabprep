@@ -27,16 +27,16 @@ adb shell am start -W -n "$PKG/.MainActivity" >/dev/null 2>&1; sleep 10
 shot en_01_onboarding
 tap_text "Next"; shot en_02_onboarding2
 tap_text "Next"; shot en_03_onboarding3
-tap_text "Start"; sleep 4; rel 6 7; rel 6 7; sleep 2
+rel 50 93; sleep 5; rel 6 7; sleep 3; rel 6 7; sleep 3
 shot en_04_home
 swipe_up; shot en_05_route
 tap_text "Open station"; shot en_06_briefing
 swipe_up; tap_text "recruit"; shot en_07_question
 tap_text "13.50"; shot en_08_explanation
 adb shell input keyevent KEYCODE_BACK; sleep 2; adb shell input keyevent KEYCODE_BACK; sleep 2
-tap_text "Settings"; shot en_09_settings
+rel 75 96; shot en_09_settings
 tap_text "العربية"; sleep 3; shot ar_09_settings
-tap_text "المهمة"; sleep 2; shot ar_04_home
+rel 25 96; shot ar_04_home
 swipe_up; shot ar_05_route
 tap_text "افتح المحطة"; shot ar_06_briefing
 swipe_up; tap_text "recruit"; shot ar_07_question
