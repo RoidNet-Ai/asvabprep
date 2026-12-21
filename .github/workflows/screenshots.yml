@@ -1,0 +1,25 @@
+name: Store screenshots (render)
+
+# Renders the app's real screens in every store language at phone size
+# (390x844 dp at 3x) and uploads them as an artifact. The store header and
+# search images are composed from these frames, so the phone art is always
+# the shipped UI, never a mock.
+on:
+  workflow_dispatch:
+
+jobs:
+  shots:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+      - run: flutter pub get
+      - name: Render screenshots
+        run: flutter test test/screenshot_test.dart --update-goldens
+      - uses: actions/upload-artifact@v4
+        with:
+          name: asvabprep-screenshots
+          path: test/screenshots/
