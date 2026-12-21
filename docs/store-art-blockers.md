@@ -43,8 +43,13 @@ replaces the inherited one:
 
 | File | Line | Entry |
 | --- | --- | --- |
+| lib/app.dart | 44-48 | appBarTheme `titleTextStyle` - `TextStyle(color, fontSize: 21, fontWeight: w900, letterSpacing: 0.4)`, no family |
 | lib/app.dart | 63-65 | filledButtonTheme `TextStyle(fontSize: 17, fontWeight: bold)` |
 | lib/app.dart | 77-79 | outlinedButtonTheme `TextStyle(fontSize: 16, fontWeight: bold)` |
+
+The app bar title is the same defect and it is the one that shows in every
+frame with a titled screen: "Settings" draws as a filled rectangle in a
+capture, and on a phone it is Roboto against Almarai everywhere else.
 
 On a phone a null family resolves to the platform default, so every filled and
 outlined button label is drawn in Roboto while everything around it is Almarai.
