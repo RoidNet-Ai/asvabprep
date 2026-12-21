@@ -34,7 +34,7 @@ Future<void> _loadFonts() async {
     // every glyph as a filled box - the onboarding button's label did exactly
     // that. Registering Almarai as Ahem too makes those styles render the
     // app's real type without changing the app.
-    'Ahem': ['Regular', 'Bold'],
+
   }.entries) {
     final loader = FontLoader(spec.key);
     for (final w in spec.value) {
@@ -46,6 +46,26 @@ Future<void> _loadFonts() async {
     }
     await loader.load();
   }
+  // The app's button themes set a TextStyle with no family (lib/app.dart:
+  // filledButtonTheme, outlinedButtonTheme, textButtonTheme all do), so those
+  // labels resolve to the platform default - Roboto on Android, the test font
+  // in a widget test, where every glyph is a box. Loading Roboto here is the
+  // faithful thing to try, because Roboto is what a phone draws; it does not
+  // fix it, because a null family in a widget test resolves to Ahem and
+  // registering another face under that name does not displace it.
+  //
+  // So this is an app defect, not a harness one: on a phone the button labels
+  // are drawn in a different typeface from the rest of the app, and in a
+  // capture they are drawn as boxes. The fix is a family on those styles.
+  final roboto = FontLoader('Roboto');
+  for (final w in ['Regular', 'Medium', 'Bold', 'Black']) {
+    roboto.addFont(
+      File('${Platform.environment['FLUTTER_ROOT']}/bin/cache/artifacts/material_fonts/Roboto-$w.ttf')
+          .readAsBytes()
+          .then(ByteData.sublistView),
+    );
+  }
+  await roboto.load();
   final icons = File(
     '${Platform.environment['FLUTTER_ROOT']}/bin/cache/artifacts/material_fonts/MaterialIcons-Regular.otf',
   );
