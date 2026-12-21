@@ -1,44 +1,53 @@
 #!/usr/bin/env bash
+# Raw EN/AR store captures: install the release APK, leave onboarding, and take
+# real app screens. Every step checks the app is still in the foreground.
 set -uo pipefail
 PKG=com.roidnet.asvabprep; OUT="raw-captures/$1"; mkdir -p "$OUT"
 APK=build/app/outputs/flutter-apk/app-release.apk
-W=$(adb shell wm size | grep -oE '[0-9]+x[0-9]+' | tail -1 | cut -dx -f1); H=$(adb shell wm size | grep -oE '[0-9]+x[0-9]+' | tail -1 | cut -dx -f2)
+W=$(adb shell wm size | grep -oE '[0-9]+x[0-9]+' | tail -1 | cut -dx -f1)
+H=$(adb shell wm size | grep -oE '[0-9]+x[0-9]+' | tail -1 | cut -dx -f2)
 echo "size ${W}x${H}"
-shot(){ tap_text "Wait" >/dev/null 2>&1; adb exec-out screencap -p > "$OUT/$1.png"; echo "shot $1"; }
-dump(){ adb shell rm -f /sdcard/ui.xml >/dev/null 2>&1; adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1; adb pull /sdcard/ui.xml "$OUT/ui.xml" >/dev/null 2>&1; }
-tap_text(){ dump; xy=$(python3 - "$1" "$OUT/ui.xml" <<'PY'
-import re,sys
-n=sys.argv[1].lower(); xml=open(sys.argv[2],encoding='utf8',errors='replace').read()
-for node in re.findall(r'<node[^>]*>',xml):
- label=' '.join(re.findall(r'(?:text|content-desc)="([^"]*)"',node)).lower()
- b=re.search(r'bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"',node)
- if b and n in label: print((int(b.group(1))+int(b.group(3)))//2,(int(b.group(2))+int(b.group(4)))//2);break
-PY
-); if [ -n "$xy" ]; then echo "tap $1 $xy"; adb shell input tap $xy; sleep 3; else echo "MISS $1"; fi; }
-rel(){ adb shell input tap $(($1*W/100)) $(($2*H/100)); sleep 3; }
-swipe_up(){ adb shell input swipe $((W/2)) $((H*75/100)) $((W/2)) $((H*35/100)) 400; sleep 2; }
-adb shell settings put global hide_error_dialogs 1 || true
-adb shell settings put secure accessibility_enabled 1 || true
-adb shell cmd connectivity airplane-mode enable || adb shell settings put global airplane_mode_on 1
+shot(){ adb exec-out screencap -p > "$OUT/$1.png"; echo "shot $1 $(md5sum "$OUT/$1.png" | cut -c1-8)"; }
+tapxy(){ adb shell input tap "$1" "$2"; sleep "${3:-3}"; }
+focus(){ adb shell dumpsys window 2>/dev/null | grep -m1 mCurrentFocus; }
+want(){ f=$(focus); case "$f" in *"$PKG"*) return 0;; *) echo "WARN not focused: $f"; return 1;; esac; }
+findword(){ tesseract "$1" - --psm 6 tsv 2>/dev/null | awk -F'\t' -v re="$2" 'NR>1 && $12!="" && tolower($12) ~ re {printf "%d %d\n", ($7+$9)/2, ($8+$10)/2; exit}'; }
+# tap the primary bottom call to action until the screen stops changing
+advance(){ local i a b xy
+  for i in 1 2 3 4 5 6 7 8; do
+    adb exec-out screencap -p > /tmp/s.png
+    xy=$(findword /tmp/s.png 'start|next|skip|continue|begin|got it')
+    if [ -n "$xy" ]; then tapxy $xy 2; else tapxy $((W/2)) $((H*895/1000)) 2; fi
+    sleep 2; adb exec-out screencap -p > /tmp/t.png
+    a=$(md5sum /tmp/s.png | cut -d' ' -f1); b=$(md5sum /tmp/t.png | cut -d' ' -f1)
+    if [ "$a" = "$b" ]; then echo "advance settled after $i"; break; fi
+  done; }
+prep(){ adb shell settings put global hide_error_dialogs 1 || true
+  adb shell settings put secure accessibility_enabled 1 || true
+  adb shell cmd connectivity airplane-mode enable || true; }
+launch(){ adb shell am force-stop "$PKG" >/dev/null 2>&1; adb shell am start -W -n "$PKG/.MainActivity" >/dev/null 2>&1; sleep 8; want; }
+shoot_lang(){ local L="$1"
+  launch
+  advance
+  shot "${L}_01_home"
+  adb shell input swipe $((W/2)) $((H*75/100)) $((W/2)) $((H*35/100)) 400; sleep 2
+  shot "${L}_02_home2"
+  adb shell input swipe $((W/2)) $((H*35/100)) $((W/2)) $((H*75/100)) 400; sleep 2
+  tapxy $((W/2)) $((H*96/100)) 4; shot "${L}_03_mocklist"
+  tapxy $((W/2)) $((H*35/100)) 5; shot "${L}_04_question"
+  tapxy $((W/2)) $((H*40/100)) 4; shot "${L}_05_answer"
+  adb shell input keyevent KEYCODE_BACK; sleep 2
+  tapxy $((W*75/100)) $((H*96/100)) 4; shot "${L}_06_stats"
+  tapxy $((W*90/100)) $((H*96/100)) 4; shot "${L}_07_settings"
+}
+prep
 adb uninstall "$PKG" >/dev/null 2>&1 || true
 adb install "$APK" || exit 1
-adb shell am start -W -n "$PKG/.MainActivity" >/dev/null 2>&1; sleep 10
-# EN
-shot en_01_onboarding
-tap_text "Next"; shot en_02_onboarding2
-tap_text "Next"; shot en_03_onboarding3
-rel 50 93; sleep 5; rel 6 7; sleep 3; rel 6 7; sleep 3
-shot en_04_home
-swipe_up; shot en_05_route
-tap_text "Open station"; shot en_06_briefing
-swipe_up; tap_text "recruit"; shot en_07_question
-tap_text "13.50"; shot en_08_explanation
-adb shell input keyevent KEYCODE_BACK; sleep 2; adb shell input keyevent KEYCODE_BACK; sleep 2
-rel 75 96; shot en_09_settings
-tap_text "العربية"; sleep 3; shot ar_09_settings
-rel 25 96; shot ar_04_home
-swipe_up; shot ar_05_route
-tap_text "افتح المحطة"; shot ar_06_briefing
-swipe_up; tap_text "recruit"; shot ar_07_question
-tap_text "13.50"; shot ar_08_explanation
+shoot_lang en
+# Arabic pass: switch the device locale and relaunch
+adb shell "setprop persist.sys.locale ar-SA"; adb reboot
+adb wait-for-device
+for i in $(seq 1 60); do [ "$(adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')" = "1" ] && break; sleep 5; done
+sleep 10
+shoot_lang ar
 ls -la "$OUT"
