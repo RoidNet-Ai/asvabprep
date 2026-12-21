@@ -1,0 +1,17 @@
+{
+  "package": "com.roidnet.asvabprep",
+  "langs": ["en", "ar", "es"],
+  "sizes": ["1290x2796:480", "2048x2732:320"],
+  "settings_icon_frac": [0.93, 0.045],
+  "skip_onboarding": {"en": ["Skip"], "ar": ["تخطي"], "es": ["Omitir"]},
+  "close_paywall": {"en": ["Not now", "Close"], "ar": ["ليس الآن", "إغلاق"], "es": ["Ahora no", "Cerrar"]},
+  "lang_choice": {"en": ["English"], "ar": ["العربية"], "es": ["Español"]},
+  "start_practice": {"en": ["Open station"], "ar": ["افتح المحطة"], "es": ["Abrir estación"]},
+  "submit": {"en": ["Check", "Submit", "Show answer"], "ar": ["تحقق", "أظهر الإجابة"], "es": ["Comprobar", "Ver respuesta"]},
+  "tab_exam": {"en": ["Timed field test"], "ar": ["اختبار ميداني موقوت"], "es": ["Prueba cronometrada"]},
+  "start_exam": {"en": ["Start"], "ar": ["ابدأ"], "es": ["Empezar"]},
+  "confirm": {"en": ["Start"], "ar": ["ابدأ"], "es": ["Empezar"]},
+  "tab_review": {"en": ["After-action review"], "ar": ["مراجعة ما بعد المهمة"], "es": ["Revisión posterior"]},
+  "tab_progress": {"en": ["Progress"], "ar": ["التقدم"], "es": ["Progreso"]},
+  "tab_practice": {"en": ["Open station"], "ar": ["افتح المحطة"], "es": ["Abrir estación"]}
+}
