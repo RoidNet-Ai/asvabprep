@@ -30,7 +30,7 @@ adb install "$APK" || exit 1
 adb shell am start -W -n "$PKG/.MainActivity" >/dev/null 2>&1; sleep 12
 tap_text "Wait"
 shot en_01_onboarding
-tap_text "Next"; tap_text "Next"; rel 50 93; sleep 5
+tap_text "Next"; tap_text "Next"; if [ "$W" -gt "$H" ]; then rel 50 87; else rel 50 93; fi; sleep 5
 rel 6 7; sleep 3; rel 6 7; sleep 3
 shot en_02_home
 swipe_up; shot en_03_route
