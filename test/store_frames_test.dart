@@ -42,6 +42,25 @@ Future<void> _pump(WidgetTester tester, String locale) async {
   await _settle(tester);
 }
 
+String _texts(WidgetTester tester) {
+  final out = <String>[];
+  for (final e in find.byType(Text).evaluate()) {
+    final d = (e.widget as Text).data;
+    if (d != null && d.isNotEmpty) out.add(d);
+  }
+  return out.take(40).join(' | ');
+}
+
+/// Close the paywall and the discount sheet that can stand in front of home.
+Future<void> _clearSheets(WidgetTester tester) async {
+  for (var i = 0; i < 3; i++) {
+    final close = find.byIcon(Icons.close);
+    if (close.evaluate().isEmpty) return;
+    await tester.tap(close.first);
+    await _settle(tester);
+  }
+}
+
 Future<void> _shot(WidgetTester tester, String name) async {
   await expectLater(
       find.byType(MaterialApp), matchesGoldenFile('frames/$name.png'));
@@ -53,8 +72,9 @@ void main() {
     await tester.runAsync(_loadFonts);
     for (final locale in ['en', 'ar']) {
       await _pump(tester, locale);
+      await _clearSheets(tester);
       expect(find.byIcon(Icons.play_arrow), findsWidgets,
-          reason: 'home should list stations');
+          reason: 'home should list stations; texts: ${_texts(tester)}');
       await tester.tap(find.byIcon(Icons.play_arrow).first);
       await _settle(tester);
       expect(find.byIcon(Icons.play_arrow), findsWidgets,
