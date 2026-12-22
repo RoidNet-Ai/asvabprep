@@ -93,6 +93,7 @@ void main() {
       await _clearSheets(tester);
       expect(find.byIcon(Icons.play_arrow), findsWidgets,
           reason: 'home should list stations; texts: ${_texts(tester)}');
+      await _shot(tester, '${locale}_home');
       await tester.tap(find.byIcon(Icons.play_arrow).first);
       await _settle(tester);
       expect(find.byIcon(Icons.play_arrow), findsWidgets,
@@ -105,6 +106,50 @@ void main() {
       await tester.tap(find.byType(ElevatedButton).first);
       await _settle(tester);
       await _shot(tester, '${locale}_answer');
+      // A third clean screen: the next question. Home is not captured for
+      // store art - it carries free-tier counts and a Go Pro button.
+      final next = find.text('Next');
+      if (next.evaluate().isNotEmpty) {
+        await tester.tap(next.first);
+        await _settle(tester);
+        await _shot(tester, '${locale}_question2');
+        // A third, different question, so no two phones in a panel repeat.
+        await tester.tap(find.byType(ElevatedButton).first);
+        await _settle(tester);
+        final next2 = find.text('Next');
+        if (next2.evaluate().isNotEmpty) {
+          await tester.tap(next2.first);
+          await _settle(tester);
+          await _shot(tester, '${locale}_question3');
+        }
+      }
+      // Two other stations, so a panel can show breadth instead of one drill.
+      // English only: the store set is English, and the Arabic chrome would not
+      // find English station titles.
+      final others = locale == 'en' ? ['Word Knowledge', 'General Science'] : <String>[];
+      for (var i = 0; i < others.length; i++) {
+        await tester.pumpWidget(const SizedBox.shrink());
+        await tester.pump();
+        await _pump(tester, locale);
+        await _clearSheets(tester);
+        final plate = find.textContaining(others[i]);
+        // Home builds its station plates lazily, so drag until the plate exists.
+        final list = find.byType(Scrollable).first;
+        for (var k = 0; k < 25 && plate.evaluate().isEmpty; k++) {
+          await tester.drag(list, const Offset(0, -380));
+          await tester.pump(const Duration(milliseconds: 200));
+        }
+        expect(plate, findsWidgets, reason: 'home should list ${others[i]}');
+        await _settle(tester);
+        await tester.tap(plate.first, warnIfMissed: false);
+        await _settle(tester);
+        final drill = find.byIcon(Icons.play_arrow);
+        expect(drill, findsWidgets,
+            reason: '${others[i]} briefing should offer the drill');
+        await tester.tap(drill.first);
+        await _settle(tester);
+        await _shot(tester, '${locale}_other$i');
+      }
     }
   }, timeout: const Timeout(Duration(minutes: 5)));
 }
