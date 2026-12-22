@@ -273,17 +273,17 @@ for LANG in $(printf '%s' "$LANGS" | tr ',' ' '); do
         SEC1="الاستدلال الحسابي"; DRILL="ابدأ التدريب"
         ANSWERED="صحيح!|ليس تمامًا"; SCORE="نتيجتك"; HOME_BTN="عودة للرئيسية"
         MOCK="اختبار ميداني"; TIMER="الوقت المتبقي"; FINISH="إنهاء"
-        RESULT="ناجح|ليس بعد"; HOME_MARK="مهمتك"; HOME_NAV="المهمة"; SET_NAV="الإعدادات"; LANG_LBL="اللغة"; LANG_BTN="العربية" ;;
+        RESULT="ناجح|ليس بعد"; HOME_MARK="مهمتك"; HOME_NAV="المهمة"; SET_NAV="الإعدادات"; LANG_LBL="اللغة"; LANG_BTN="العربية"; SKIP="تخطي"; CLOSE="إغلاق" ;;
     es) ONB1="Tu ruta al alistamiento"; NEXT="Siguiente"; START="Empezar"; Q1="Pregunta 1 de"
         SEC1="Razonamiento aritmético"; DRILL="Empezar práctica"
         ANSWERED="¡Correcto!|No exactamente"; SCORE="Tu puntuación"; HOME_BTN="Volver al inicio"
         MOCK="Prueba de campo"; TIMER="Tiempo restante"; FINISH="Terminar"
-        RESULT="Aprobado|Aún no"; HOME_MARK="Tu misión"; HOME_NAV="Misión"; SET_NAV="Ajustes"; LANG_LBL="Idioma"; LANG_BTN="Español" ;;
+        RESULT="Aprobado|Aún no"; HOME_MARK="Tu misión"; HOME_NAV="Misión"; SET_NAV="Ajustes"; LANG_LBL="Idioma"; LANG_BTN="Español"; SKIP="Saltar"; CLOSE="Cerrar" ;;
     *)  ONB1="Your route to enlistment"; NEXT="Next"; START="Start"; Q1="Question 1 of"
         SEC1="Arithmetic Reasoning"; DRILL="Start drill"
         ANSWERED="Correct!|Not quite"; SCORE="Your score"; HOME_BTN="Back to home"
         MOCK="Timed field test"; TIMER="Time left"; FINISH="Finish"
-        RESULT="Passed|Not yet"; HOME_MARK="Your mission"; HOME_NAV="Mission"; SET_NAV="Settings"; LANG_LBL="Language"; LANG_BTN="English" ;;
+        RESULT="Passed|Not yet"; HOME_MARK="Your mission"; HOME_NAV="Mission"; SET_NAV="Settings"; LANG_LBL="Language"; LANG_BTN="English"; SKIP="Skip"; CLOSE="Close" ;;
   esac
   adbq shell pm clear "$PKG" >/dev/null 2>&1
   set_size 1290x2796 480
@@ -291,10 +291,17 @@ for LANG in $(printf '%s' "$LANGS" | tr ',' ' '); do
   # Onboarding page 1 is the only clean onboarding page: pages 2 and 3 print
   # the free-tier wording, so the guard would reject them anyway.
   if need_any "$ONB1"; then shot "${LANG}_10_onboarding" "$ONB1" || true; fi
-  tap_any "$NEXT" || true; sleep 2
-  tap_any "$NEXT" || true; sleep 2
-  tap_any "$START" || true; sleep 9
+  # Skip ends onboarding outright. Walking the three pages with Next and Start
+  # was what failed on the first run: the Start tap was not seen to change the
+  # screen, onboarding was never completed, and every later step ran against
+  # onboarding page 1.
+  tap_any "$SKIP|$NEXT" || true; sleep 10
+  tap_any "$CLOSE" || true; sleep 2
   restart_app
+  for i in 1 2 3; do
+    if need_any "$HOME_MARK"; then break; fi
+    tap_any "$SKIP|$NEXT|$START|$CLOSE" || true; sleep 4
+  done
   check_screen "$HOME_MARK" "${LANG}_home_reached"
   # Language is switched through the app's own settings screen. The screen
   # itself is never shot: it carries the developer section.
