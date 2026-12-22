@@ -305,17 +305,17 @@ for LANG in $(printf '%s' "$LANGS" | tr ',' ' '); do
   check_screen "$HOME_MARK" "${LANG}_home_reached"
   # Language is switched through the app's own settings screen. The screen
   # itself is never shot: it carries the developer section.
-  tap_any "$SET_NAV" || true; sleep 2
+  tap_any "Settings|الإعدادات|Ajustes" || true; sleep 2
   need_any "$LANG_LBL" || true
   tap_any "$LANG_BTN" || true; sleep 3
-  tap_any "$HOME_NAV" || true; sleep 3
+  tap_any "Mission|المهمة|Misión" || true; sleep 3
   ensure_app || true
   if ! check_screen "$HOME_MARK" "${LANG}_language_set"; then
     # The switch did not take: retry once through settings before capturing,
     # because frames in the wrong language must never be labelled as this one.
-    tap_any "$SET_NAV" || true; sleep 2
+    tap_any "Settings|الإعدادات|Ajustes" || true; sleep 2
     tap_any "$LANG_BTN" || true; sleep 3
-    tap_any "$HOME_NAV" || true; sleep 3
+    tap_any "Mission|المهمة|Misión" || true; sleep 3
     ensure_app || true
     check_screen "$HOME_MARK" "${LANG}_language_set_retry" || { echo "::error::language $LANG did not switch"; BAD=$((BAD+1)); }
   fi
