@@ -315,7 +315,7 @@ for LANG in $(printf '%s' "$LANGS" | tr ',' ' '); do
     check_screen "$HOME_MARK" "${TAG}_00_home"
     # Home prints the free-tier counts, so it is navigated through, never shot.
     tap_any "$SEC1" || true; sleep 3
-    tap_until "$DRILL" "$DRILL" || true
+    tap_until "$DRILL" "$Q1" || true
     sleep 3
     shot "${TAG}_20_question" "$Q1"
     # Answer the whole drill. Each answered question keeps its own candidate
