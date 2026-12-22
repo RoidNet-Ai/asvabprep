@@ -1,0 +1,18 @@
+name: Store frames (render)
+on: workflow_dispatch
+jobs:
+  frames:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with: {channel: stable, flutter-version: 3.50.3, cache: true}
+      - run: flutter pub get
+      - name: Render store frames
+        run: flutter test --update-goldens test/store_frames_test.dart
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: store-frames
+          path: test/frames/
