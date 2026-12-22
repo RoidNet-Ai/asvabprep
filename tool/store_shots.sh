@@ -295,12 +295,12 @@ for LANG in $(printf '%s' "$LANGS" | tr ',' ' '); do
   # was what failed on the first run: the Start tap was not seen to change the
   # screen, onboarding was never completed, and every later step ran against
   # onboarding page 1.
-  tap_any "$SKIP|$NEXT" || true; sleep 10
-  tap_any "$CLOSE" || true; sleep 2
+  tap_any "Skip|Next|Start|Finish|تخطي|التالي|ابدأ|إنهاء|Saltar|Siguiente|Empezar|Terminar" || true; sleep 10
+  tap_any "Close|إغلاق|Cerrar" || true; sleep 2
   restart_app
   for i in 1 2 3; do
     if need_any "$HOME_MARK"; then break; fi
-    tap_any "$SKIP|$NEXT|$START|$CLOSE" || true; sleep 4
+    tap_any "Skip|Next|Start|Finish|تخطي|التالي|ابدأ|إنهاء|Saltar|Siguiente|Empezar|Terminar" || true; sleep 4
   done
   check_screen "$HOME_MARK" "${LANG}_home_reached"
   # Language is switched through the app's own settings screen. The screen
