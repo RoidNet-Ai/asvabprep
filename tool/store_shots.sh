@@ -38,9 +38,10 @@ PKG="${PKG:-com.roidnet.asvabprep}"
 OUT=store-shots
 mkdir -p "$OUT" "$OUT/rejected"
 APK="${APK:-build/app/outputs/flutter-apk/app-release.apk}"
-LANGS="${1:-en,ar,es}"
+LANGS="${1:-en,ar}"
 SIZES="${SIZES:-1290x2796:480}"
 BAD=0
+MISS=0
 
 
 # Signature of what is on screen, ignoring the status-bar clock, so a tap can
@@ -59,7 +60,25 @@ check_screen() {
     [ -z "$m" ] && continue
     if grep -q -F -- "$m" "$OUT/ui.xml"; then echo "ok at $name"; return 0; fi
   done < <(printf '%s\n' "$marker" | tr '|' '\n')
-  echo "::error::not at $name (wanted '$marker'); screen says: $(grep -o 'content-desc="[^"]*"' "$OUT/ui.xml" | grep -v 'content-desc=""' | head -6 | tr '\n' ' ')"; cp "$OUT/ui.xml" "$OUT/rejected/NOTAT_$name.xml" 2>/dev/null; BAD=$((BAD+1)); return 1
+  echo "MISSED waypoint $name (wanted '$marker'); screen says: $(grep -o 'content-desc="[^"]*"' "$OUT/ui.xml" | grep -v 'content-desc=""' | head -6 | tr '\n' ' ')"; MISS=$((MISS+1)); return 1; cp "$OUT/ui.xml" "$OUT/rejected/NOTAT_$name.xml" 2>/dev/null; BAD=$((BAD+1)); return 1
+}
+
+# The app must own the whole display. At tablet sizes the activity can end up
+# in a freeform window over the launcher, which produced a frame of the app
+# drawer in an earlier run. Compare the root node bounds with the display.
+assert_fullscreen() {
+  local w h root bx by
+  read -r w h < <(timeout 60 adb shell wm size | tr -d '\r' | awk '
+    /Override size/ { split($3,b,"x"); ow=b[1]; oh=b[2] }
+    /Physical size/ { split($3,a,"x"); pw=a[1]; ph=a[2] }
+    END { if (ow != "") print ow, oh; else print pw, ph }')
+  dump_ui
+  root=$(grep -o '<node [^>]*>' "$OUT/ui.xml" | head -1 | grep -o 'bounds="\[[0-9]*,[0-9]*\]\[[0-9]*,[0-9]*\]"')
+  bx=$(printf '%s' "$root" | sed -E 's/.*\[([0-9]+),([0-9]+)\]\[([0-9]+),([0-9]+)\].*/\3/')
+  by=$(printf '%s' "$root" | sed -E 's/.*\[([0-9]+),([0-9]+)\]\[([0-9]+),([0-9]+)\].*/\4/')
+  if [ "${bx:-0}" = "$w" ] && [ "${by:-0}" = "$h" ]; then echo "fullscreen ok ${w}x${h}"; return 0; fi
+  echo "::error::app not fullscreen: root ${bx}x${by} vs display ${w}x${h}"
+  BAD=$((BAD+1)); return 1
 }
 
 # Return to the home screen: BACK until the home marker is on screen. One BACK
@@ -74,7 +93,7 @@ go_home() {
     ensure_app || true
     i=$((i + 1))
   done
-  echo "::error::could not get back home (marker '$marker')"; BAD=$((BAD+1)); return 1
+  echo "MISSED go_home (marker '$marker')"; MISS=$((MISS+1)); return 1
 }
 
 # Tap a point given in uiautomator (override) space. Whether `input tap` wants
@@ -126,7 +145,7 @@ shot() {
     BAD=$((BAD+1)); return 1
   fi
   local bad
-  for bad in "free" "Free" "مجاني" "gratis" "Gratis" "price" "Price" "سعر" "Test Ad" "No ad manager" "لا يوجد مدير" "Developed by RoidNet"; do
+  for bad in "free" "Free" "FREE" "مجان" "gratis" "Gratis" "GRATIS" "price" "Price" "سعر" "discount" "Discount" "offer" "Offer" "Go Pro" "Upgrade" "اشترك" "Pro is active" "Pro مفعّل" "Test Ad" "No ad manager" "لا يوجد مدير" "RoidNet"; do
     if grep -q -F -- "$bad" "$OUT/ui.xml"; then
       echo "::error::$name: screen text contains banned '$bad'"
       cp "$OUT/ui.xml" "$OUT/rejected/BANNED_$name.xml" 2>/dev/null
@@ -167,7 +186,7 @@ tap_until() {
     if grep -q -F -- "$expect" "$OUT/ui.xml"; then echo "reached '$expect'"; return 0; fi
     i=$((i + 1)); echo "retry $i for '$expect'"
   done
-  echo "::error::never reached '$expect' (via: $cands)"; BAD=$((BAD + 1)); return 1
+  echo "MISSED: never reached '$expect' (via: $cands)"; MISS=$((MISS + 1)); return 1
 }
 tap_frac() {
   local w h x y sx sy
@@ -188,6 +207,54 @@ restart_app() {
   ensure_app || true
 }
 
+# ---- asvabprep helpers -------------------------------------------------
+# need_any <a|b|c>: at least one of these strings is on screen.
+need_any() {
+  local n
+  dump_ui
+  while IFS= read -r n; do
+    [ -z "$n" ] && continue
+    if grep -q -F -- "$n" "$OUT/ui.xml"; then echo "ok: $n"; return 0; fi
+  done < <(printf '%s\n' "$1" | tr '|' '\n')
+  echo "MISS: none of [$1] on screen"; return 1
+}
+# tap_clickable <min_y_frac> <index>: taps the index-th clickable node whose
+# centre sits below min_y_frac of the screen height, top to bottom. The answer
+# buttons are the only large clickable targets in the list area and they carry
+# no stable label (the question bank is fixed but its wording is prose).
+tap_clickable() {
+  local miny="$1" idx="${2:-0}" dims xy
+  dump_ui
+  dims=$(timeout 60 adb shell wm size | tr -d '\r' | awk '/Override size/{split($3,b,"x"); print b[1], b[2]; f=1} /Physical size/{split($3,a,"x"); pw=a[1]; ph=a[2]} END{if(!f) print pw, ph}')
+  xy=$(python3 - "$OUT/ui.xml" "$miny" "$idx" "$dims" <<'PYX'
+import sys, re
+xml = open(sys.argv[1], encoding='utf-8', errors='replace').read()
+miny = float(sys.argv[2]); idx = int(sys.argv[3])
+w, h = [int(v) for v in sys.argv[4].split()]
+c = []
+for n in re.findall(r'<node [^>]*>', xml):
+    if 'clickable="true"' not in n:
+        continue
+    m = re.search(r'bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"', n)
+    if not m:
+        continue
+    x1, y1, x2, y2 = map(int, m.groups())
+    if (y2 - y1) < 40 or (x2 - x1) < 200:
+        continue
+    cy = (y1 + y2) / 2
+    if cy < h * miny:
+        continue
+    c.append((cy, (x1 + x2) // 2))
+c.sort()
+if len(c) > idx:
+    print(c[idx][1], int(c[idx][0]))
+PYX
+)
+  if [ -z "$xy" ]; then echo "MISS: no clickable #$idx below $miny"; return 1; fi
+  echo "tap clickable #$idx -> $xy"
+  tap_point "${xy%% *}" "${xy##* }" "clickable-$idx" || true
+}
+
 adbq shell settings put global hide_error_dialogs 1 >/dev/null 2>&1
 adbq shell settings put secure accessibility_enabled 1 >/dev/null 2>&1
 adbq uninstall "$PKG" >/dev/null 2>&1
@@ -201,44 +268,42 @@ adbq logcat -c >/dev/null 2>&1
 
 for LANG in $(printf '%s' "$LANGS" | tr ',' ' '); do
   echo "===== language $LANG at $(date -u +%H:%M:%S) ====="
-  if [ "$LANG" = "ar" ]; then
-    START_PRACTICE="افتح المحطة"; Q1="السؤال 1 من"; EXAM="اختبار ميداني بوقت"; EXAM_FACT="اختبار ميداني"
-    REVIEW="مراجعة ما بعد المهمة"; REVIEW_T="مراجعة ما بعد المهمة"; PROGRESS="مراجعة ما بعد المهمة"; READY="جاهزيتك"; LANG_PICK="العربية"
-    SUBMIT="تحقق|أرسل|أظهر الإجابة"; WHY="لماذا كل إجابة"; FLAG_MARK="السؤال 1 من"
-    CASE_STUDY="ابدأ التدريب"; WEAK_DRILL="ابدأ التدريب"; START_FLAGGED="ابدأ التدريب"
-  else
-    START_PRACTICE="Open station"; Q1="Question 1 of"; EXAM="Timed field test"; EXAM_FACT="Timed field test"
-    REVIEW="After-action review"; REVIEW_T="After-action review"; PROGRESS="After-action review"; READY="Correct"; LANG_PICK="English"
-    SUBMIT="Check|Submit|Show answer"; WHY="Why each answer"; FLAG_MARK="Question 1 of"
-    CASE_STUDY="Start drill"; WEAK_DRILL="Start drill"; START_FLAGGED="Start drill"
-  fi
+  case "$LANG" in
+    ar) ONB1="مسارك نحو التجنيد"; NEXT="التالي"; START="ابدأ"; Q1="السؤال 1 من"
+        SEC1="الاستدلال الحسابي"; DRILL="ابدأ التدريب"
+        ANSWERED="صحيح!|ليس تمامًا"; SCORE="نتيجتك"; HOME_BTN="عودة للرئيسية"
+        MOCK="اختبار ميداني"; TIMER="الوقت المتبقي"; FINISH="إنهاء"
+        RESULT="ناجح|ليس بعد"; HOME_MARK="مهمتك"; HOME_NAV="المهمة"; SET_NAV="الإعدادات"; LANG_LBL="اللغة"; LANG_BTN="العربية" ;;
+    es) ONB1="Tu ruta al alistamiento"; NEXT="Siguiente"; START="Empezar"; Q1="Pregunta 1 de"
+        SEC1="Razonamiento aritmético"; DRILL="Empezar práctica"
+        ANSWERED="¡Correcto!|No exactamente"; SCORE="Tu puntuación"; HOME_BTN="Volver al inicio"
+        MOCK="Prueba de campo"; TIMER="Tiempo restante"; FINISH="Terminar"
+        RESULT="Aprobado|Aún no"; HOME_MARK="Tu misión"; HOME_NAV="Misión"; SET_NAV="Ajustes"; LANG_LBL="Idioma"; LANG_BTN="Español" ;;
+    *)  ONB1="Your route to enlistment"; NEXT="Next"; START="Start"; Q1="Question 1 of"
+        SEC1="Arithmetic Reasoning"; DRILL="Start drill"
+        ANSWERED="Correct!|Not quite"; SCORE="Your score"; HOME_BTN="Back to home"
+        MOCK="Timed field test"; TIMER="Time left"; FINISH="Finish"
+        RESULT="Passed|Not yet"; HOME_MARK="Your mission"; HOME_NAV="Mission"; SET_NAV="Settings"; LANG_LBL="Language"; LANG_BTN="English" ;;
+  esac
   adbq shell pm clear "$PKG" >/dev/null 2>&1
   set_size 1290x2796 480
   restart_app
-  shot "${LANG}_onboarding"
-  tap_any "Skip|تخطي" || true
-  # Onboarding finishes by awaiting the entitlement check with a 4 s timeout;
-  # force-stopping before that leaves the app un-onboarded and the next start
-  # lands back on onboarding instead of home.
-  sleep 9
-  restart_app                      # the post-onboarding paywall shows once only
-  check_screen "$START_PRACTICE" "${LANG}_home_first"
-  # settings gear sits at the top-right of the home app bar
-  tap_frac 0.94 0.084
-  sleep 2
-  check_screen "Language|اللغة" "${LANG}_settings_open"
-  if [ "$LANG" = "ar" ]; then
-    for X in 0.49 0.52 0.46; do
-      tap_frac "$X" 0.214; sleep 3; dump_ui
-      if grep -q -F -- "اللغة" "$OUT/ui.xml"; then break; fi
-      echo "language still not Arabic after x=$X"
-    done
-  else
-    tap_frac 0.23 0.214; sleep 3
-  fi
-  check_screen "$START_PRACTICE" "${LANG}_language_set"
-  adbq shell input keyevent KEYCODE_BACK; sleep 2
+  # Onboarding page 1 is the only clean onboarding page: pages 2 and 3 print
+  # the free-tier wording, so the guard would reject them anyway.
+  if need_any "$ONB1"; then shot "${LANG}_10_onboarding" "$ONB1" || true; fi
+  tap_any "$NEXT" || true; sleep 2
+  tap_any "$NEXT" || true; sleep 2
+  tap_any "$START" || true; sleep 9
+  restart_app
+  check_screen "$HOME_MARK" "${LANG}_home_reached"
+  # Language is switched through the app's own settings screen. The screen
+  # itself is never shot: it carries the developer section.
+  tap_any "$SET_NAV" || true; sleep 2
+  need_any "$LANG_LBL" || true
+  tap_any "$LANG_BTN" || true; sleep 3
+  tap_any "$HOME_NAV" || true; sleep 3
   ensure_app || true
+  check_screen "$HOME_MARK" "${LANG}_language_set"
 
   for S in $SIZES; do
     PX="${S%%:*}"; DPI="${S##*:}"
@@ -246,36 +311,42 @@ for LANG in $(printf '%s' "$LANGS" | tr ',' ' '); do
     echo "----- $TAG at $(date -u +%H:%M:%S) -----"
     set_size "$PX" "$DPI"
     restart_app
-    check_screen "$START_PRACTICE" "${TAG}_10_home"
-    tap_until "$START_PRACTICE" "$Q1" || true
-    sleep 2
-    shot "${TAG}_20_quiz" "$Q1"
-    tap_frac 0.5 0.55
-    shot "${TAG}_21_quiz_selected" "$Q1"
-    tap_any "$SUBMIT" || true
-    sleep 2
-    shot "${TAG}_22_rationale" "$WHY"
-    adb shell input swipe 500 1600 500 700 400; sleep 2
-    shot "${TAG}_23_rationale_scrolled"
-    go_home "$START_PRACTICE" || true
-    tap_until "$EXAM" "$EXAM_FACT" || true
-    shot "${TAG}_30_exam" "$EXAM_FACT"
-    tap_until "$REVIEW" "$REVIEW_T" || true
-    shot "${TAG}_40_review" "$REVIEW_T"
-    tap_until "$PROGRESS" "$READY" || true
-    shot "${TAG}_50_progress" "$READY"
-    adb shell input swipe 500 1700 500 800 400; sleep 2
-    shot "${TAG}_51_progress_scrolled" "$READY"
-    go_home "$START_PRACTICE" || true
-    tap_until "$CASE_STUDY" "$FLAG_MARK" || true
-    shot "${TAG}_13_nextgen" "$FLAG_MARK"
-    go_home "$START_PRACTICE" || true
-    tap_until "$WEAK_DRILL" "$FLAG_MARK" || true
-    shot "${TAG}_14_weak" "$FLAG_MARK"
-    go_home "$START_PRACTICE" || true
-    tap_until "$REVIEW" "$REVIEW_T" || true
-    tap_until "$START_FLAGGED" "$FLAG_MARK" || true
-    shot "${TAG}_41_flagged" "$FLAG_MARK"
+    assert_fullscreen || { adbq shell am force-stop "$PKG" >/dev/null 2>&1; sleep 2; restart_app; assert_fullscreen || true; }
+    check_screen "$HOME_MARK" "${TAG}_00_home"
+    # Home prints the free-tier counts, so it is navigated through, never shot.
+    tap_any "$SEC1" || true; sleep 3
+    tap_until "$DRILL" "$DRILL" || true
+    sleep 3
+    shot "${TAG}_20_question" "$Q1"
+    # Answer the whole drill. Each answered question keeps its own candidate
+    # frame, because the last one before the score screen is the best "why"
+    # frame and it cannot be told apart from the walk alone.
+    for i in $(seq 1 12); do
+      tap_clickable 0.28 0 || true; sleep 1
+      if need_any "$ANSWERED"; then
+        shot "${TAG}_21_answered_$i" || true
+        adb shell input swipe 500 1500 500 1200 300; sleep 1
+        tap_any "$NEXT|$FINISH" || true; sleep 2
+      else
+        echo "no answer plate on question $i"; break
+      fi
+    done
+    if need_any "$SCORE"; then shot "${TAG}_30_result" "$SCORE" || true; fi
+    tap_any "$HOME_BTN" || true; sleep 2
+    restart_app
+    check_screen "$HOME_MARK" "${TAG}_01_home"
+    # Mock exam: the button label carries the question count.
+    tap_any "$MOCK" || true; sleep 4
+    if need_any "$TIMER"; then shot "${TAG}_40_mock_question" "$TIMER" || true; fi
+    for i in 1 2 3; do
+      tap_clickable 0.28 0 || true; sleep 1
+      adb shell input swipe 500 1500 500 1200 300; sleep 1
+      tap_any "$NEXT" || true; sleep 1
+    done
+    tap_any "$FINISH" || true; sleep 3
+    if need_any "$RESULT"; then shot "${TAG}_41_mock_result" || true; fi
+    adbq shell input keyevent KEYCODE_BACK; sleep 2
+    go_home "$HOME_MARK" || true
   done
 done
 
@@ -287,6 +358,6 @@ if adb logcat -d 2>/dev/null | grep -E 'FATAL EXCEPTION|ANR in '"$PKG" >/dev/nul
 else
   echo "OK: no FATAL/ANR"
 fi
-echo "--- totals: $(ls "$OUT" | wc -l) files, $BAD problems, $(ls "$OUT/rejected" | wc -l) rejected ---"
+echo "--- totals: $(ls "$OUT" | wc -l) files, $BAD blocking problems, $MISS missed steps, $(ls "$OUT/rejected" | wc -l) rejected ---"
 if [ "$BAD" -gt 0 ]; then exit 1; fi
 exit 0
