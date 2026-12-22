@@ -43,6 +43,7 @@ ThemeData _theme(Brightness brightness) {
       foregroundColor: MissionColors.paper,
       elevation: 0,
       titleTextStyle: TextStyle(
+        fontFamily: 'Almarai',
         color: MissionColors.paper,
         fontSize: 21,
         fontWeight: FontWeight.w900,
@@ -61,7 +62,7 @@ ThemeData _theme(Brightness brightness) {
         backgroundColor: const WidgetStatePropertyAll(MissionColors.oliveDark),
         foregroundColor: const WidgetStatePropertyAll(Colors.white),
         textStyle: const WidgetStatePropertyAll(
-          TextStyle(fontSize: 17, fontWeight: FontWeight.bold),
+          TextStyle(fontFamily: 'Almarai', fontSize: 17, fontWeight: FontWeight.bold),
         ),
         padding: const WidgetStatePropertyAll(
           EdgeInsets.symmetric(horizontal: 18, vertical: 14),
@@ -75,7 +76,7 @@ ThemeData _theme(Brightness brightness) {
           BorderSide(color: MissionColors.olive, width: 1.6),
         ),
         textStyle: const WidgetStatePropertyAll(
-          TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+          TextStyle(fontFamily: 'Almarai', fontSize: 16, fontWeight: FontWeight.bold),
         ),
         padding: const WidgetStatePropertyAll(
           EdgeInsets.symmetric(horizontal: 16, vertical: 12),

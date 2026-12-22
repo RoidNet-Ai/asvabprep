@@ -1,0 +1,155 @@
+// Renders the app's own screens to PNGs for store art (no emulator, no tofu):
+// the real Almarai font is loaded before pumping, and the frames are written
+// by `flutter test --update-goldens test/store_frames_test.dart`.
+// Pumps are bounded on purpose: the app has animations that never settle.
+import 'dart:io';
+import 'dart:typed_data';
+
+import 'package:asvabprep/app.dart';
+import 'package:asvabprep/core/state/app_state.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
+Future<void> _loadFonts() async {
+  for (final family in ['Almarai', 'Roboto', 'Ahem']) {
+    final loader = FontLoader(family);
+    for (final path in [
+      'assets/fonts/Almarai-Regular.ttf',
+      'assets/fonts/Almarai-Bold.ttf',
+    ]) {
+      final bytes = await File(path).readAsBytes();
+      loader.addFont(Future.value(ByteData.sublistView(bytes)));
+    }
+    await loader.load();
+  }
+  // icon glyphs come from the SDK's MaterialIcons font, which a test does not
+  // load by itself (otherwise every icon draws as a box)
+  final root = Platform.environment['FLUTTER_ROOT'];
+  if (root != null) {
+    final otf = File('$root/bin/cache/artifacts/material_fonts/MaterialIcons-Regular.otf');
+    if (otf.existsSync()) {
+      final loader = FontLoader('MaterialIcons');
+      loader.addFont(Future.value(ByteData.sublistView(await otf.readAsBytes())));
+      await loader.load();
+    }
+  }
+}
+
+Future<void> _settle(WidgetTester tester) async {
+  for (var i = 0; i < 8; i++) {
+    await tester.pump(const Duration(milliseconds: 300));
+  }
+}
+
+Future<void> _pump(WidgetTester tester, String locale) async {
+  SharedPreferences.setMockInitialValues(
+      {'locale': locale, 'onboarding_done': true});
+  final prefs = await SharedPreferences.getInstance();
+  tester.view.physicalSize = const Size(1170, 2532);
+  tester.view.devicePixelRatio = 3.0;
+  addTearDown(tester.view.reset);
+  await tester.pumpWidget(ProviderScope(
+    overrides: [prefsProvider.overrideWithValue(prefs)],
+    child: const AsvabApp(),
+  ));
+  await _settle(tester);
+}
+
+String _texts(WidgetTester tester) {
+  final out = <String>[];
+  for (final e in find.byType(Text).evaluate()) {
+    final d = (e.widget as Text).data;
+    if (d != null && d.isNotEmpty) out.add(d);
+  }
+  return out.take(40).join(' | ');
+}
+
+/// Close the paywall and the discount sheet that can stand in front of home.
+Future<void> _clearSheets(WidgetTester tester) async {
+  for (var i = 0; i < 3; i++) {
+    final close = find.byIcon(Icons.close);
+    if (close.evaluate().isEmpty) return;
+    await tester.tap(close.first);
+    await _settle(tester);
+  }
+}
+
+Future<void> _shot(WidgetTester tester, String name) async {
+  await expectLater(
+      find.byType(MaterialApp), matchesGoldenFile('frames/$name.png'));
+}
+
+void main() {
+  testWidgets('store frames: question and answer, en and ar', (tester) async {
+    // real file IO must run outside the fake-async zone or it never completes
+    await tester.runAsync(_loadFonts);
+    for (final locale in ['en', 'ar']) {
+      await tester.pumpWidget(const SizedBox.shrink());
+      await tester.pump();
+      await _pump(tester, locale);
+      await _clearSheets(tester);
+      expect(find.byIcon(Icons.play_arrow), findsWidgets,
+          reason: 'home should list stations; texts: ${_texts(tester)}');
+      await _shot(tester, '${locale}_home');
+      await tester.tap(find.byIcon(Icons.play_arrow).first);
+      await _settle(tester);
+      expect(find.byIcon(Icons.play_arrow), findsWidgets,
+          reason: 'section page should offer the drill');
+      await tester.tap(find.byIcon(Icons.play_arrow).first);
+      await _settle(tester);
+      await _shot(tester, '${locale}_question');
+      expect(find.byType(ElevatedButton), findsWidgets,
+          reason: 'quiz should show choices');
+      await tester.tap(find.byType(ElevatedButton).first);
+      await _settle(tester);
+      await _shot(tester, '${locale}_answer');
+      // A third clean screen: the next question. Home is not captured for
+      // store art - it carries free-tier counts and a Go Pro button.
+      final next = find.text('Next');
+      if (next.evaluate().isNotEmpty) {
+        await tester.tap(next.first);
+        await _settle(tester);
+        await _shot(tester, '${locale}_question2');
+        // A third, different question, so no two phones in a panel repeat.
+        await tester.tap(find.byType(ElevatedButton).first);
+        await _settle(tester);
+        final next2 = find.text('Next');
+        if (next2.evaluate().isNotEmpty) {
+          await tester.tap(next2.first);
+          await _settle(tester);
+          await _shot(tester, '${locale}_question3');
+        }
+      }
+      // Two other stations, so a panel can show breadth instead of one drill.
+      // English only: the store set is English, and the Arabic chrome would not
+      // find English station titles.
+      final others = locale == 'en' ? ['Word Knowledge', 'General Science'] : <String>[];
+      for (var i = 0; i < others.length; i++) {
+        await tester.pumpWidget(const SizedBox.shrink());
+        await tester.pump();
+        await _pump(tester, locale);
+        await _clearSheets(tester);
+        final plate = find.textContaining(others[i]);
+        // Home builds its station plates lazily, so drag until the plate exists.
+        final list = find.byType(Scrollable).first;
+        for (var k = 0; k < 25 && plate.evaluate().isEmpty; k++) {
+          await tester.drag(list, const Offset(0, -380));
+          await tester.pump(const Duration(milliseconds: 200));
+        }
+        expect(plate, findsWidgets, reason: 'home should list ${others[i]}');
+        await _settle(tester);
+        await tester.tap(plate.first, warnIfMissed: false);
+        await _settle(tester);
+        final drill = find.byIcon(Icons.play_arrow);
+        expect(drill, findsWidgets,
+            reason: '${others[i]} briefing should offer the drill');
+        await tester.tap(drill.first);
+        await _settle(tester);
+        await _shot(tester, '${locale}_other$i');
+      }
+    }
+  }, timeout: const Timeout(Duration(minutes: 5)));
+}
