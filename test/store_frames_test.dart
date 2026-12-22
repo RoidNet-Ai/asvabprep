@@ -93,6 +93,7 @@ void main() {
       await _clearSheets(tester);
       expect(find.byIcon(Icons.play_arrow), findsWidgets,
           reason: 'home should list stations; texts: ${_texts(tester)}');
+      await _shot(tester, '${locale}_home');
       await tester.tap(find.byIcon(Icons.play_arrow).first);
       await _settle(tester);
       expect(find.byIcon(Icons.play_arrow), findsWidgets,
@@ -105,6 +106,14 @@ void main() {
       await tester.tap(find.byType(ElevatedButton).first);
       await _settle(tester);
       await _shot(tester, '${locale}_answer');
+      // A third clean screen: the next question. Home is not captured for
+      // store art - it carries free-tier counts and a Go Pro button.
+      final next = find.text('Next');
+      if (next.evaluate().isNotEmpty) {
+        await tester.tap(next.first);
+        await _settle(tester);
+        await _shot(tester, '${locale}_question2');
+      }
     }
   }, timeout: const Timeout(Duration(minutes: 5)));
 }
