@@ -310,7 +310,15 @@ for LANG in $(printf '%s' "$LANGS" | tr ',' ' '); do
   tap_any "$LANG_BTN" || true; sleep 3
   tap_any "$HOME_NAV" || true; sleep 3
   ensure_app || true
-  check_screen "$HOME_MARK" "${LANG}_language_set"
+  if ! check_screen "$HOME_MARK" "${LANG}_language_set"; then
+    # The switch did not take: retry once through settings before capturing,
+    # because frames in the wrong language must never be labelled as this one.
+    tap_any "$SET_NAV" || true; sleep 2
+    tap_any "$LANG_BTN" || true; sleep 3
+    tap_any "$HOME_NAV" || true; sleep 3
+    ensure_app || true
+    check_screen "$HOME_MARK" "${LANG}_language_set_retry" || { echo "::error::language $LANG did not switch"; BAD=$((BAD+1)); }
+  fi
 
   for S in $SIZES; do
     PX="${S%%:*}"; DPI="${S##*:}"
@@ -328,7 +336,7 @@ for LANG in $(printf '%s' "$LANGS" | tr ',' ' '); do
     # Answer the whole drill. Each answered question keeps its own candidate
     # frame, because the last one before the score screen is the best "why"
     # frame and it cannot be told apart from the walk alone.
-    for i in $(seq 1 12); do
+    for i in $(seq 1 5); do
       tap_clickable 0.28 0 || true; sleep 1
       if need_any "$ANSWERED"; then
         shot "${TAG}_21_answered_$i" || true
