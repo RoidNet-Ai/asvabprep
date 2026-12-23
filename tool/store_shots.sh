@@ -91,9 +91,18 @@ assert_fullscreen() {
 # is ever wanted is 9:41 with a full battery, but absent is the default and
 # nobody should have to remember that. Fleet-wide, not this app's choice.
 hide_bars() {
-  adbq shell settings put global policy_control immersive.full=* >/dev/null 2>&1
+  # Quoted, because the value crosses into the device shell: sent bare, the
+  # remote shell expands the * into its working directory's file names and the
+  # setting stores garbage while the harness still says it set it.
+  adbq shell "settings put global policy_control 'immersive.full=*'" >/dev/null 2>&1
   sleep 2
-  echo "  bars: immersive.full=* set"
+  got=$(adbq shell settings get global policy_control | tr -d '\r')
+  if [ "$got" != "immersive.full=*" ]; then
+    echo "::error::bars: policy_control reads '$got', not 'immersive.full=*'"
+    BAD=$((BAD+1))
+    return 1
+  fi
+  echo "  bars: policy_control reads immersive.full=*"
 }
 
 taskbar_visible() {
