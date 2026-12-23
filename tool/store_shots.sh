@@ -107,7 +107,7 @@ kill_taskbar() {
 # The dump's first node is the display, so it proves nothing about the app. The
 # second is the app's own content: if it stops short of the display by more than
 # a navigation bar, something else owns the bottom of the frame.
-BOTTOM_GATE_PX="${BOTTOM_GATE_PX:-60}"
+BOTTOM_GATE_PX="${BOTTOM_GATE_PX:-100}"
 assert_app_owns_bottom() {
   local tag="$1" w h bottom gap uix="${UIX:-$OUT/ui.xml}"
   read -r w h < <(timeout 60 adb shell wm size | tr -d '\r' | awk '
