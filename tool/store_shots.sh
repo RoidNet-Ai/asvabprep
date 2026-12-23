@@ -444,8 +444,12 @@ for LANG in $(printf '%s' "$LANGS" | tr ',' ' '); do
     # Answer until the score screen appears, not a fixed five: the drill is
     # longer than five questions, so the old loop always stopped mid-drill and
     # the result slot was never reached in any language. The bound is there so a
-    # walk that stops advancing still ends.
-    for i in $(seq 1 15); do
+    # walk that stops advancing still ends - and it has to exceed the drill, not
+    # sit at 15: the header on this app's drill reads "Question 1 of 69", so 15
+    # answers stopped a quarter of the way in and the score screen was never
+    # reached in English, Arabic or Spanish. 80 leaves room for a longer drill
+    # while still ending a walk that is stuck.
+    for i in $(seq 1 80); do
       if need_any "$SCORE"; then break; fi
       tap_clickable 0.28 0 || true; sleep 1
       if need_any "$ANSWERED"; then
@@ -453,7 +457,17 @@ for LANG in $(printf '%s' "$LANGS" | tr ',' ' '); do
         adb shell input swipe 500 1500 500 1200 300; sleep 1
         tap_any "$NEXT|$FINISH" || true; sleep 2
       else
-        echo "no answer plate on question $i"; break
+        # One missed tap is not the end of the drill: try once more before
+        # giving up, because an early break here is what leaves the result slot
+        # empty in a log that otherwise looks clean.
+        tap_clickable 0.28 0 || true; sleep 2
+        if need_any "$ANSWERED"; then
+          shot "${TAG}_21_answered_$i" || true
+          adb shell input swipe 500 1500 500 1200 300; sleep 1
+          tap_any "$NEXT|$FINISH" || true; sleep 2
+        else
+          echo "no answer plate on question $i after a retry"; break
+        fi
       fi
     done
     # The slot is promised, so it is shot with its marker required. A score
