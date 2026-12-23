@@ -46,11 +46,22 @@ jobs:
           flutter-version: 3.50.3
           cache: true
       - run: flutter pub get
-      - name: Build release APK for the emulator (x86_64)
+      # Profile, not release: the bar hook is guarded by !kReleaseMode so a
+      # shipped build can never hide its own bars, which means the build that
+      # shoots the frames cannot be a release one. Profile is AOT-compiled with
+      # no debug banner and draws the same screens.
+      - name: Build profile APK for the emulator (capture bars on)
         run: |
-          flutter build apk --release --target-platform android-x64 --no-pub
-          ls -la build/app/outputs/flutter-apk/
+          flutter build apk --profile --target-platform android-x64 --no-pub --dart-define=CAPTURE_BARS=true
+          cp build/app/outputs/flutter-apk/app-profile.apk /tmp/capture.apk
+          ls -la /tmp/capture.apk
           grep '^version:' pubspec.yaml
+      # The other half of the proof, on the same emulator: a release build
+      # carrying the same define must still show its bars.
+      - name: Build release APK with the same define (bar proof)
+        run: |
+          flutter build apk --release --target-platform android-x64 --no-pub --dart-define=CAPTURE_BARS=true
+          cp build/app/outputs/flutter-apk/app-release.apk /tmp/release-proof.apk
       - name: Enable KVM
         run: |
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
@@ -66,7 +77,14 @@ jobs:
           disable-animations: true
           emulator-options: -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect
           script: |
-            SIZES="1290x2796:480" bash tool/store_shots.sh "${{ inputs.langs }}"
+            SIZES="1290x2796:480" APK=/tmp/capture.apk bash tool/store_shots.sh "${{ inputs.langs }}"
+            # Release build, same define: its bars must still be there.
+            adb uninstall com.roidnet.asvabprep || true
+            adb install -r /tmp/release-proof.apk
+            adb shell monkey -p com.roidnet.asvabprep -c android.intent.category.LAUNCHER 1
+            sleep 12
+            adb exec-out screencap -p > store-shots/release_bars_proof.png
+            echo "release proof: $(stat -c%s store-shots/release_bars_proof.png) bytes"
       - uses: actions/upload-artifact@v4
         if: always()
         with:

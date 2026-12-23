@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Capture builds only.
+
+     This source set exists for the profile build alone, so nothing here can reach
+     a release build - inert by construction, the same shape as the CAPTURE_BARS
+     dart-define in main.dart.
+
+     On a device with a display cutout the Flutter view is laid out below it, so
+     hiding the system bars leaves that inset black at the top of every frame.
+     shortEdges lets the window use the cutout area and the frames come back edge
+     to edge.
+
+     A resource overlay replaces a style by name, so these two styles carry the
+     body of android/app/src/main/res/values/styles.xml as well as the added item
+     and must be kept in step with it. -->
+<resources>
+    <style name="LaunchTheme" parent="@android:style/Theme.Light.NoTitleBar">
+        <item name="android:windowBackground">@drawable/launch_background</item>
+        <item name="android:windowLayoutInDisplayCutoutMode">shortEdges</item>
+    </style>
+    <style name="NormalTheme" parent="@android:style/Theme.Light.NoTitleBar">
+        <item name="android:windowBackground">?android:colorBackground</item>
+        <item name="android:windowLayoutInDisplayCutoutMode">shortEdges</item>
+    </style>
+</resources>
