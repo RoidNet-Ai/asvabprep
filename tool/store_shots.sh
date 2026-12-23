@@ -114,11 +114,13 @@ kill_taskbar() {
 # a navigation bar, something else owns the bottom of the frame.
 BOTTOM_GATE_PX="${BOTTOM_GATE_PX:-100}"
 assert_app_owns_bottom() {
-  local tag="$1" w h bottom gap uix="${UIX:-$OUT/ui.xml}"
-  read -r w h < <(timeout 60 adb shell wm size | tr -d '\r' | awk '
-    /Override size/ { split($3,b,"x"); ow=b[1]; oh=b[2] }
-    /Physical size/ { split($3,a,"x"); pw=a[1]; ph=a[2] }
-    END { if (ow != "") print ow, oh; else print pw, ph }')
+  local tag="$1" w="${2:-}" h="${3:-}" bottom gap uix="${UIX:-$OUT/ui.xml}"
+  if [ -z "$w" ] || [ -z "$h" ]; then
+    read -r w h < <(timeout 60 adb shell wm size | tr -d '\r' | awk '
+      /Override size/ { split($3,b,"x"); ow=b[1]; oh=b[2] }
+      /Physical size/ { split($3,a,"x"); pw=a[1]; ph=a[2] }
+      END { if (ow != "") print ow, oh; else print pw, ph }')
+  fi
   bottom=$(grep -o '<node [^>]*>' "$uix" | sed -n '2p' \
     | grep -o 'bounds="\[[0-9]*,[0-9]*\]\[[0-9]*,[0-9]*\]"' \
     | sed -E 's/.*\[([0-9]+),([0-9]+)\]\[([0-9]+),([0-9]+)\].*/\4/')
@@ -142,12 +144,12 @@ gate_selftest() {
   printf '%s' '<hierarchy rotation="0"><node bounds="[0,0][1000,2000]" class="android.widget.FrameLayout" package="x"/><node bounds="[0,0][1000,2000]" class="android.widget.LinearLayout" package="x"/></hierarchy>' > "$dir/full.xml"
   printf '%s' '<hierarchy rotation="0"><node bounds="[0,0][1000,2000]" class="android.widget.FrameLayout" package="x"/><node bounds="[0,0][1000,1880]" class="android.widget.LinearLayout" package="x"/></hierarchy>' > "$dir/taskbar.xml"
   GATE_SELFTEST=1
-  if UIX="$dir/full.xml" assert_app_owns_bottom selftest_full; then
+  if UIX="$dir/full.xml" assert_app_owns_bottom selftest_full 1000 2000; then
     echo "  gate control: a full-height frame is accepted"
   else
     echo "::error::gate control: the bottom gate refused a full-height frame"; rc=1
   fi
-  if UIX="$dir/taskbar.xml" assert_app_owns_bottom selftest_taskbar; then
+  if UIX="$dir/taskbar.xml" assert_app_owns_bottom selftest_taskbar 1000 2000; then
     echo "::error::gate control: the bottom gate ACCEPTED a 120px taskbar gap, so it is not measuring the frame"; rc=1
   else
     echo "  gate control: a 120px gap is refused, as it must be"
