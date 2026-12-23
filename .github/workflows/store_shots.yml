@@ -16,15 +16,14 @@ on:
     branches:
       - 'store/**'
     # A capture run is expensive and the emulator only draws what the app
-    # code draws, so a push that cannot change a screen must not start one.
+    # code draws, so only these can start one. GitHub rejects a workflow that
+    # defines both paths and paths-ignore for one event, so the harness is
+    # named directly instead of excluding art and copy from a blanket tool/**.
     paths:
       - 'lib/**'
       - 'android/app/src/main/**'
-      - 'tool/**'
+      - 'tool/store_shots.sh'
       - '.github/workflows/store_shots.yml'
-    paths-ignore:
-      - 'tool/creative-*.json'
-      - 'store/art/**'
 concurrency:
   group: store-shots
   cancel-in-progress: false
