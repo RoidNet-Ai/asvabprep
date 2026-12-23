@@ -362,7 +362,12 @@ for LANG in $(printf '%s' "$LANGS" | tr ',' ' '); do
     # Answer the whole drill. Each answered question keeps its own candidate
     # frame, because the last one before the score screen is the best "why"
     # frame and it cannot be told apart from the walk alone.
-    for i in $(seq 1 5); do
+    # Answer until the score screen appears, not a fixed five: the drill is
+    # longer than five questions, so the old loop always stopped mid-drill and
+    # the result slot was never reached in any language. The bound is there so a
+    # walk that stops advancing still ends.
+    for i in $(seq 1 15); do
+      if need_any "$SCORE"; then break; fi
       tap_clickable 0.28 0 || true; sleep 1
       if need_any "$ANSWERED"; then
         shot "${TAG}_21_answered_$i" || true
@@ -372,7 +377,10 @@ for LANG in $(printf '%s' "$LANGS" | tr ',' ' '); do
         echo "no answer plate on question $i"; break
       fi
     done
-    if need_any "$SCORE"; then shot "${TAG}_30_result" "$SCORE" || true; fi
+    # The slot is promised, so it is shot with its marker required. A score
+    # screen that never came up is named by the coverage block at the end
+    # instead of being skipped in silence here.
+    shot "${TAG}_30_result" "$SCORE"
     tap_any "$HOME_BTN" || true; sleep 2
     restart_app
     check_screen "$HOME_MARK" "${TAG}_01_home"
