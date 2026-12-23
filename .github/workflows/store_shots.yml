@@ -1,9 +1,12 @@
 name: Store screenshots from a real build (emulator)
 # Captures store screenshots from the exact release APK running on a real
 # Android emulator: no widget tests, no mocked screens, no hand-built frames.
-# Two jobs: a phone pass at 1290x2796 and a tablet pass at 2048x2732 on a
-# tablet profile, so iPad frames are a real tablet layout and not a stretched
-# phone capture. Uploads nothing to any store.
+# One job: a phone pass at 1290x2796. There is no tablet pass, and that is a
+# decision rather than an omission: on the 2048x2732 AVD the launcher's taskbar
+# survives both the settings that disable it and killing the launcher that owns
+# it, and immersive mode does not cover a launcher window, so every tablet frame
+# carried 120px of another app's UI across its bottom. See
+# store/NOTES-asvabprep-set.md. Uploads nothing to any store.
 on:
   workflow_dispatch:
     inputs:
@@ -68,45 +71,5 @@ jobs:
         if: always()
         with:
           name: store-shots-phone
-          path: store-shots/
-          if-no-files-found: warn
-  tablet:
-    runs-on: ubuntu-latest
-    timeout-minutes: 120
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-java@v4
-        with:
-          distribution: temurin
-          java-version: '17'
-      - uses: subosito/flutter-action@v2
-        with:
-          channel: stable
-          flutter-version: 3.50.3
-          cache: true
-      - run: flutter pub get
-      - name: Build release APK for the emulator (x86_64)
-        run: |
-          flutter build apk --release --target-platform android-x64 --no-pub
-      - name: Enable KVM
-        run: |
-          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
-          sudo udevadm control --reload-rules
-          sudo udevadm trigger --name-match=kvm
-      - name: Capture on emulator (tablet)
-        uses: reactivecircus/android-emulator-runner@v2
-        with:
-          api-level: 34
-          target: google_apis
-          arch: x86_64
-          profile: pixel_tablet
-          disable-animations: true
-          emulator-options: -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect
-          script: |
-            SIZES="2048x2732:320" bash tool/store_shots.sh "${{ inputs.langs }}"
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: store-shots-tablet
           path: store-shots/
           if-no-files-found: warn
