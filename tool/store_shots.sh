@@ -265,7 +265,16 @@ shot() {
     BAD=$((BAD+1)); return 1
   fi
   local bad
-  for bad in "free" "Free" "FREE" "مجان" "gratis" "Gratis" "GRATIS" "price" "Price" "سعر" "discount" "Discount" "offer" "Offer" "Go Pro" "Upgrade" "اشترك" "Pro is active" "Pro مفعّل" "Test Ad" "No ad manager" "لا يوجد مدير" "RoidNet"; do
+  # Two lists, because the rule is about claims and not vocabulary: a currency
+  # amount inside a question stem is the subject matter of an exam, while the
+  # app's own pricing copy must never be in a frame. Bare "price", "discount" and
+  # "free" were refusing real questions (eight answered frames in the 23:52 run),
+  # so they are gone; the shapes the app's own money copy takes remain.
+  for bad in \
+    "Test Ad" "Ad Choices" "Sponsored" "No ad manager" "لا يوجد مدير" \
+    "Free trial" "free trial" "Go Pro" "Upgrade to" "Subscribe" "subscription" \
+    "per week" "per month" "per year" "% off" "Save 50" "Save 40" "limited offer" \
+    "Pro is active" "Pro مفعّل" "مجان" "gratis" "Gratis" "GRATIS" "سعر" "اشترك" "RoidNet"; do
     if grep -q -F -- "$bad" "$OUT/ui.xml"; then
       echo "::error::$name: screen text contains banned '$bad'"
       cp "$OUT/ui.xml" "$OUT/rejected/BANNED_$name.xml" 2>/dev/null
