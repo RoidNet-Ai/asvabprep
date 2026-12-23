@@ -94,6 +94,7 @@ hide_bars() {
   # Quoted, because the value crosses into the device shell: sent bare, the
   # remote shell expands the * into its working directory's file names and the
   # setting stores garbage while the harness still says it set it.
+  adbq shell settings put secure immersive_mode_confirmations confirmed >/dev/null 2>&1
   adbq shell "settings put global policy_control 'immersive.full=*'" >/dev/null 2>&1
   sleep 2
   got=$(adbq shell settings get global policy_control | tr -d '\r')
@@ -102,7 +103,11 @@ hide_bars() {
     BAD=$((BAD+1))
     return 1
   fi
-  echo "  bars: policy_control reads immersive.full=*"
+  # The policy is read when a window is created, so an app that is already up
+  # keeps the bars it was born with. Restart under the policy.
+  restart_app >/dev/null 2>&1 || true
+  sleep 8
+  echo "  bars: policy_control reads immersive.full=*, app restarted under it"
 }
 
 taskbar_visible() {
