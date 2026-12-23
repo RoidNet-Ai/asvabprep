@@ -84,6 +84,24 @@ assert_fullscreen() {
 # Return to the home screen: BACK until the home marker is on screen. One BACK
 # is not enough when the quiz is two routes deep, and a missed return makes
 # every later tab tap miss silently.
+# Leave the settings screen with BACK until the home marker is on screen, then
+# leave the dump in place for the caller. A nav tap cannot be trusted here: the
+# bottom-nav labels collide with settings headers ("Mission" against "MISSION:
+# ENLISTMENT"), and a tap that lands on a header changes nothing while looking
+# like it worked.
+leave_settings_home() {
+  local marker="$1" name="$2" i=0
+  while [ "$i" -lt 4 ]; do
+    dump_ui
+    if grep -q -F -- "$marker" "$OUT/ui.xml"; then echo "home reached after $i back(s)"; return 0; fi
+    timeout 60 adb shell input keyevent KEYCODE_BACK; sleep 2
+    ensure_app >/dev/null 2>&1 || restart_app
+    i=$((i + 1))
+  done
+  echo "MISSED waypoint $name (wanted '$marker' after BACK); screen says: $(grep -o 'content-desc="[^"]*"' "$OUT/ui.xml" | grep -v 'content-desc=""' | head -6 | tr '\n' ' ')"
+  cp "$OUT/ui.xml" "$OUT/rejected/NOTAT_$name.xml" 2>/dev/null; MISS=$((MISS+1)); BAD=$((BAD+1))
+  return 1
+}
 go_home() {
   local marker="$1" i=0
   while [ "$i" -lt 4 ]; do
@@ -302,22 +320,30 @@ for LANG in $(printf '%s' "$LANGS" | tr ',' ' '); do
     if need_any "$HOME_MARK"; then break; fi
     tap_any "Skip|Next|Start|Finish|تخطي|التالي|ابدأ|إنهاء|Saltar|Siguiente|Empezar|Terminar" || true; sleep 4
   done
-  check_screen "$HOME_MARK" "${LANG}_home_reached"
-  # Language is switched through the app's own settings screen. The screen
-  # itself is never shot: it carries the developer section.
+  # Language is switched through the app's own settings screen, and the home
+  # waypoint is checked AFTER the switch, not before: a cleared app starts in
+  # English, so asking for the Arabic home screen first fails by construction.
+  # That is what every ar and es pass did.
+  # The screen itself is never shot: it carries the developer section.
   tap_any "Settings|الإعدادات|Ajustes" || true; sleep 2
   need_any "$LANG_LBL" || true
   tap_any "$LANG_BTN" || true; sleep 3
-  tap_any "Mission|المهمة|Misión" || true; sleep 3
-  ensure_app || true
-  if ! check_screen "$HOME_MARK" "${LANG}_language_set"; then
+  dump_ui; cp "$OUT/ui.xml" "$OUT/${LANG}_settings_after_lang.xml" 2>/dev/null
+  # Leave settings with BACK, not by tapping the nav item. The nav label
+  # "Mission"/"المهمة" also appears in the settings header "MISSION: ENLISTMENT",
+  # and tap_any takes the first node that matches, which was the header: the log
+  # shows tap 'Mission' -> 645 487 while the nav sits at y 2634. Every language
+  # pass then sat in settings, never switched, and photographed English screens
+  # under Arabic and Spanish captions.
+  leave_settings_home "$HOME_MARK" "${LANG}_language_set"
+  if ! grep -q -F -- "$HOME_MARK" "$OUT/ui.xml"; then
     # The switch did not take: retry once through settings before capturing,
     # because frames in the wrong language must never be labelled as this one.
     tap_any "Settings|الإعدادات|Ajustes" || true; sleep 2
     tap_any "$LANG_BTN" || true; sleep 3
-    tap_any "Mission|المهمة|Misión" || true; sleep 3
-    ensure_app || true
-    check_screen "$HOME_MARK" "${LANG}_language_set_retry" || { echo "::error::language $LANG did not switch"; BAD=$((BAD+1)); }
+    leave_settings_home "$HOME_MARK" "${LANG}_language_set_retry"
+    grep -q -F -- "$HOME_MARK" "$OUT/ui.xml" \
+      || { echo "::error::language $LANG did not switch"; BAD=$((BAD+1)); }
   fi
 
   for S in $SIZES; do
