@@ -81,6 +81,76 @@ assert_fullscreen() {
   BAD=$((BAD+1)); return 1
 }
 
+# Android 12L+ draws the launcher's taskbar along the bottom of a large display.
+# It is the launcher's window, not a system bar, so immersive mode leaves it up
+# and the app's window simply ends above it. A store frame carrying the app
+# drawer, Gmail, Chrome and YouTube reads as a phone someone was using.
+taskbar_visible() {
+  adbq shell dumpsys window windows 2>/dev/null | grep -qiE 'Window\{[^}]*(Taskbar|taskbar)' && return 0
+  return 1
+}
+kill_taskbar() {
+  adbq shell settings put global enable_taskbar 0 >/dev/null 2>&1
+  adbq shell settings put secure taskbar_enabled 0 >/dev/null 2>&1
+  for o in com.android.internal.systemui.navbar.taskbar \
+           com.google.android.apps.nexuslauncher.taskbar; do
+    adbq shell cmd overlay disable "$o" >/dev/null 2>&1
+  done
+  sleep 2
+  if taskbar_visible; then
+    echo "  taskbar still up after settings and overlays: disabling its window owner"
+    adbq shell pm disable-user --user 0 com.google.android.apps.nexuslauncher >/dev/null 2>&1
+    sleep 3
+  fi
+  if taskbar_visible; then echo "::warning::launcher taskbar is still on screen"; else echo "  taskbar: off"; fi
+}
+# The dump's first node is the display, so it proves nothing about the app. The
+# second is the app's own content: if it stops short of the display by more than
+# a navigation bar, something else owns the bottom of the frame.
+BOTTOM_GATE_PX="${BOTTOM_GATE_PX:-60}"
+assert_app_owns_bottom() {
+  local tag="$1" w h bottom gap uix="${UIX:-$OUT/ui.xml}"
+  read -r w h < <(timeout 60 adb shell wm size | tr -d '\r' | awk '
+    /Override size/ { split($3,b,"x"); ow=b[1]; oh=b[2] }
+    /Physical size/ { split($3,a,"x"); pw=a[1]; ph=a[2] }
+    END { if (ow != "") print ow, oh; else print pw, ph }')
+  bottom=$(grep -o '<node [^>]*>' "$uix" | sed -n '2p' \
+    | grep -o 'bounds="\[[0-9]*,[0-9]*\]\[[0-9]*,[0-9]*\]"' \
+    | sed -E 's/.*\[([0-9]+),([0-9]+)\]\[([0-9]+),([0-9]+)\].*/\4/')
+  if [ -z "$w" ] || [ -z "$h" ]; then
+    echo "::error::$tag: could not read the display size, so the frame cannot be measured"
+    [ -n "${GATE_SELFTEST:-}" ] || BAD=$((BAD+1)); return 1
+  fi
+  [ -n "$bottom" ] || { echo "::error::$tag: could not measure the app content"; [ -n "${GATE_SELFTEST:-}" ] || BAD=$((BAD+1)); return 1; }
+  gap=$((h - bottom))
+  if [ "$gap" -gt "$BOTTOM_GATE_PX" ]; then
+    echo "::error::$tag: app content ends ${gap}px above the display (${bottom} of ${h}) - a taskbar or bar is over the bottom of the frame"
+    [ -n "${GATE_SELFTEST:-}" ] || cp "$uix" "$OUT/rejected/BOTTOM_$tag.xml" 2>/dev/null
+    [ -n "${GATE_SELFTEST:-}" ] || BAD=$((BAD+1)); return 1
+  fi
+  return 0
+}
+# A gate that has never been seen refusing is a line in a log, not a gate.
+gate_selftest() {
+  local dir="$OUT/selftest" rc=0
+  mkdir -p "$dir"
+  printf '%s' '<hierarchy rotation="0"><node bounds="[0,0][1000,2000]" class="android.widget.FrameLayout" package="x"/><node bounds="[0,0][1000,2000]" class="android.widget.LinearLayout" package="x"/></hierarchy>' > "$dir/full.xml"
+  printf '%s' '<hierarchy rotation="0"><node bounds="[0,0][1000,2000]" class="android.widget.FrameLayout" package="x"/><node bounds="[0,0][1000,1880]" class="android.widget.LinearLayout" package="x"/></hierarchy>' > "$dir/taskbar.xml"
+  GATE_SELFTEST=1
+  if UIX="$dir/full.xml" assert_app_owns_bottom selftest_full; then
+    echo "  gate control: a full-height frame is accepted"
+  else
+    echo "::error::gate control: the bottom gate refused a full-height frame"; rc=1
+  fi
+  if UIX="$dir/taskbar.xml" assert_app_owns_bottom selftest_taskbar; then
+    echo "::error::gate control: the bottom gate ACCEPTED a 120px taskbar gap, so it is not measuring the frame"; rc=1
+  else
+    echo "  gate control: a 120px gap is refused, as it must be"
+  fi
+  unset GATE_SELFTEST
+  return "$rc"
+}
+
 # Return to the home screen: BACK until the home marker is on screen. One BACK
 # is not enough when the quiz is two routes deep, and a missed return makes
 # every later tab tap miss silently.
@@ -170,6 +240,7 @@ shot() {
       BAD=$((BAD+1)); return 1
     fi
   done
+  assert_app_owns_bottom "$name" || return 1
   timeout 90 adb exec-out screencap -p > "$OUT/$name.png" 2>/dev/null
   cp "$OUT/ui.xml" "$OUT/$name.xml" 2>/dev/null
   sd=$(identify -format '%[fx:standard_deviation]' "$OUT/$name.png" 2>/dev/null || true)
@@ -218,7 +289,7 @@ tap_frac() {
   echo "tap frac $1,$2 -> $x $y"
   tap_point "$x" "$y" "frac-$1-$2" || true
 }
-set_size() { adbq shell wm size "$1" >/dev/null 2>&1; adbq shell wm density "$2" >/dev/null 2>&1; sleep 3; }
+set_size() { adbq shell wm size "$1" >/dev/null 2>&1; adbq shell wm density "$2" >/dev/null 2>&1; sleep 3; kill_taskbar; }
 restart_app() {
   adbq shell am force-stop "$PKG" >/dev/null 2>&1; sleep 1
   timeout 90 adb shell am start -W -n "$PKG/.MainActivity" >/dev/null 2>&1; sleep 7
@@ -277,6 +348,7 @@ adbq shell settings put global hide_error_dialogs 1 >/dev/null 2>&1
 adbq shell settings put secure accessibility_enabled 1 >/dev/null 2>&1
 adbq uninstall "$PKG" >/dev/null 2>&1
 adbq install "$APK" || { echo "::error::install failed"; exit 1; }
+gate_selftest || BAD=$((BAD+1))
 # No network: the ad SDK cannot fetch a creative, so no test-ad banner and no
 # interstitial can appear inside a store frame.
 adbq shell cmd connectivity airplane-mode enable >/dev/null 2>&1 || adbq shell settings put global airplane_mode_on 1 >/dev/null 2>&1
