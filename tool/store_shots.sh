@@ -373,6 +373,39 @@ if adb logcat -d 2>/dev/null | grep -E 'FATAL EXCEPTION|ANR in '"$PKG" >/dev/nul
 else
   echo "OK: no FATAL/ANR"
 fi
+# --- frame coverage -------------------------------------------------------
+# Every shot above is taken only if its marker is on screen, and a failed
+# marker is swallowed with `|| true` so the walk keeps going. That makes a
+# screen that never came up look exactly like a screen that was not needed:
+# the run exits green with fewer frames and nobody notices. So the run states
+# what it set out to produce and fails if any of it is absent.
+echo "--- frame coverage ---"
+EXPECTED=""
+for LANG in $(printf '%s' "$LANGS" | tr ',' ' '); do
+  EXPECTED="$EXPECTED ${LANG}_10_onboarding"
+  for S in $SIZES; do
+    PX="${S%%:*}"
+    EXPECTED="$EXPECTED ${LANG}_${PX}_20_question ${LANG}_${PX}_30_result ${LANG}_${PX}_40_mock_question ${LANG}_${PX}_41_mock_result"
+  done
+done
+MISSING=""
+for f in $EXPECTED; do
+  [ -f "$OUT/$f.png" ] || MISSING="$MISSING $f"
+done
+for LANG in $(printf '%s' "$LANGS" | tr ',' ' '); do
+  for S in $SIZES; do
+    PX="${S%%:*}"
+    ls "$OUT/${LANG}_${PX}_21_answered_"*.png >/dev/null 2>&1 || MISSING="$MISSING ${LANG}_${PX}_21_answered_*"
+  done
+done
+if [ -n "$MISSING" ]; then
+  echo "::error::no capture for:$MISSING"
+  echo "A screen that never came up must not look like a screen that was not needed."
+  BAD=$((BAD+1))
+else
+  echo "OK: every expected frame exists ($(echo $EXPECTED | wc -w) named plus answered frames)"
+fi
+
 echo "--- totals: $(ls "$OUT" | wc -l) files, $BAD blocking problems, $MISS missed steps, $(ls "$OUT/rejected" | wc -l) rejected ---"
 if [ "$BAD" -gt 0 ]; then exit 1; fi
 exit 0
