@@ -91,3 +91,54 @@ jobs:
           name: store-shots-phone
           path: store-shots/
           if-no-files-found: warn
+
+  tablet:
+    # A green run with no tablet job is a lie about what was produced: the spec
+    # asks for a full set per surface the stores carry. The blocker was the
+    # launcher's taskbar - Android 12L and later draw it along the bottom of a
+    # large display as the launcher's own window, which immersive mode does not
+    # cover and no setting removes - so this job runs on API 30, before that
+    # taskbar existed, and captures from the same profile build with the same
+    # capture-only define as the phone lane, because the bar hook is compiled out
+    # of release. If it still cannot produce a clean frame the run goes red with
+    # the gate's message rather than green with no tablet art.
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version: 3.50.3
+          cache: true
+      - run: flutter pub get
+      - name: Build profile APK for the emulator (capture bars on)
+        run: |
+          flutter build apk --profile --target-platform android-x64 --no-pub --dart-define=CAPTURE_BARS=true
+          cp build/app/outputs/flutter-apk/app-profile.apk /tmp/capture.apk
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: Capture on emulator (tablet)
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 30
+          target: google_apis
+          arch: x86_64
+          profile: pixel_tablet
+          disable-animations: true
+          emulator-options: -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect
+          script: |
+            SIZES="2048x2732:320" APK=/tmp/capture.apk bash tool/store_shots.sh "${{ inputs.langs }}"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: store-shots-tablet
+          path: store-shots/
+          if-no-files-found: warn
