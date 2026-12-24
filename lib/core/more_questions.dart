@@ -550,14 +550,23 @@ List<Q> _arith2() {
     final r2 = r1 + 3;
     final part = 15 + i * 5;
     final sum = (r1 + r2) * part;
-    out.add(numQ(
+    out.add(labelledQ(
       'Arithmetic',
       'Two units split \$$sum in the ratio $r1:$r2. How much does the larger unit get?',
-      r2 * part, part, '',
-      'Total parts = $r1 + $r2 = ${r1 + r2}. Each part = \$$sum / '
-        '${r1 + r2} = \$$part. Larger share = $r2 x \$$part = '
-        '\$${r2 * part}.',
-      wrap: (s) => '\$$s',
+      r2 * part,
+      [
+        (r1 * part, '\$${r1 * part} is the smaller share: $r1 parts, not $r2.'),
+        (part, '\$$part is one part, not the larger share.'),
+        (sum, '\$$sum is the whole amount, before the split.'),
+        (r2 * part + part, '\$${r2 * part + part} is one part too many.'),
+        (r2 * part - part, '\$${r2 * part - part} is one part too few.'),
+        (r2 * part ~/ 2, '\$${r2 * part ~/ 2} is half the larger share.'),
+      ],
+      '',
+      money: true,
+      lead: 'Total parts = $r1 + $r2 = ${r1 + r2}. Each part = \$$sum / '
+          '${r1 + r2} = \$$part, so the larger share is $r2 x \$$part = '
+          '\$${r2 * part}.',
     ));
     // 7. Missing score for a target average.
     final a = 70 + i * 2;
@@ -587,12 +596,20 @@ List<Q> _arith2() {
     final mpg = 20 + (i % 5) * 5;
     final gallons = 6 + i;
     final trip = mpg * gallons;
-    out.add(numQ(
+    out.add(labelledQ(
       'Arithmetic',
       'A truck uses 1 gallon every $mpg miles. How many gallons does a $trip-mile trip need?',
-      gallons, 2, ' gallons',
-      'Gallons = miles / miles per gallon = $trip / $mpg = $gallons '
-        'gallons. Multiplying would give miles, not gallons.',
+      gallons,
+      [
+        (trip, '$trip is the trip in miles, not gallons.'),
+        (mpg, '$mpg is miles per gallon, not gallons.'),
+        (gallons * 2, '${gallons * 2} gallons doubles the answer.'),
+        (gallons - 2, '${gallons - 2} gallons is two short.'),
+        (gallons ~/ 2, '${gallons ~/ 2} gallons is half the answer.'),
+        (gallons - 3, '${gallons - 3} gallons is three short.'),
+      ],
+      ' gallons',
+      lead: 'Gallons = miles / miles per gallon = $trip / $mpg = $gallons gallons.',
     ));
   }
   return out;
