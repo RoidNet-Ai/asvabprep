@@ -1363,8 +1363,46 @@ List<Q> _circleArea() {
   return out;
 }
 
+/// Hypotenuses of right triangles, drawn from a pool instead of typed out.
+///
+/// The five hand-written items offered the hypotenuse beside a leg and two values
+/// just above it, so it was second smallest every time. The pool carries the two
+/// mistakes this formula invites - adding the legs instead of squaring them, and
+/// stopping at the square of the hypotenuse - on both sides of the answer.
+List<Q> _hypotenuse() {
+  final out = <Q>[];
+  const triples = [(3, 4, 5), (6, 8, 10), (5, 12, 13), (9, 12, 15), (8, 15, 17)];
+  const asks = [
+    'A right triangle has legs of #A# and #B#. What is the length of the hypotenuse?',
+    'A right triangle has legs #A# and #B# long. How long is the hypotenuse?',
+    'What is the hypotenuse of a right triangle with legs #A# and #B#?',
+    'The legs of a right triangle are #A# and #B#. The hypotenuse is:',
+    'A right triangle measures #A# by #B# along its legs. What is the hypotenuse?',
+  ];
+  for (var i = 0; i < 5; i++) {
+    final (a, b, c) = triples[i];
+    out.add(labelledQ(
+      'Math',
+      asks[i % asks.length].replaceAll('#A#', '$a').replaceAll('#B#', '$b'),
+      c,
+      [
+        (a + b, '${a + b} adds the legs instead of squaring them.'),
+        (b, '$b is the longer leg, not the hypotenuse.'),
+        (a * b, '${a * b} multiplies the legs, which is twice the area.'),
+        (c + 1, '${c + 1} is one over.'),
+        (c - 1, '${c - 1} is one short.'),
+        (c + 2, '${c + 2} is two over.'),
+      ],
+      '',
+      lead: 'c = sqrt($a^2 + $b^2) = sqrt(${a * a} + ${b * b}) = sqrt(${a * a + b * b}) = $c.',
+    ));
+  }
+  return out;
+}
+
 final List<Q> moreBank = [
   ..._arith2(),
+  ..._hypotenuse(),
   ..._rectangleArea(),
   ..._circleArea(),
   ..._powers(),
