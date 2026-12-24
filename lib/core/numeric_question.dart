@@ -126,7 +126,11 @@ Q numQ(
     }
   }
 
-  takeFrom(below, seededOrder(stem, 4).first);
+  // The high bits of the hash, not the first element of seededOrder: that is an
+  // xorshift output whose low bits barely move between stems that differ by one
+  // digit, so a whole family drew the same rank and the ladder came back.
+  final wantBelow = (stemHash('$stem#rank') >> 8) & 3;
+  takeFrom(below, wantBelow);
   takeFrom(above, 3 - picked.length);
   takeFrom(below, 3 - picked.length);
   takeFrom(above, 3 - picked.length);
