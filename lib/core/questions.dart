@@ -632,29 +632,39 @@ const _coreBank = <Q>[
       2, '4 x \$15 = \$60. \$15 is one pair, \$45 is three pairs, and \$75 is '
           'five.'),
   Q('Arithmetic', '6 mechanics finish an overhaul in 12 days. At the same rate, how many days would 9 mechanics need?',
-      ['10', '12', '7', '8'],
-      3, 'Total work = 6 x 12 = 72 mechanic-days; 72 / 9 = 8 days. The answer is 8.'),
+      ['8', '12', '9', '18'],
+      0, 'Total work = 6 x 12 = 72 mechanic-days; 72 / 9 = 8 days. 12 is how long '
+          'the six workers took, 9 is the crew size, and 18 is the work divided by '
+          'four workers instead of nine.'),
   Q('Arithmetic', '8 mechanics finish an overhaul in 20 days. At the same rate, how many days would 4 mechanics need?',
-      ['44', '40', '39', '42'],
-      1, 'Total work = 8 x 20 = 160 mechanic-days; 160 / 4 = 40 days. The answer is 40.'),
+      ['20', '32', '4', '40'],
+      3, 'Total work = 8 x 20 = 160 mechanic-days; 160 / 4 = 40 days. 20 is how long '
+          'the eight took, 4 is the crew size, and 32 divides by five workers instead '
+          'of four.'),
   Q('Arithmetic', '4 mechanics finish an overhaul in 6 days. At the same rate, how many days would 6 mechanics need?',
-      ['8', '6', '4', '3'],
-      2, 'Total work = 4 x 6 = 24 mechanic-days; 24 / 6 = 4 days. The answer is 4.'),
+      ['3', '4', '6', '8'],
+      1, 'Total work = 4 x 6 = 24 mechanic-days; 24 / 6 = 4 days. 3 divides by eight '
+          'workers, 6 is how long the four took, and 8 divides by three workers.'),
   Q('Arithmetic', '8 mechanics finish an overhaul in 15 days. At the same rate, how many days would 6 mechanics need?',
-      ['22', '24', '19', '20'],
-      3, 'Total work = 8 x 15 = 120 mechanic-days; 120 / 6 = 20 days. The answer is 20.'),
+      ['12', '15', '20', '24'],
+      2, 'Total work = 8 x 15 = 120 mechanic-days; 120 / 6 = 20 days. 12 divides by '
+          'ten workers, 15 is how long the eight took, and 24 divides by five.'),
   Q('Arithmetic', '3 mechanics finish an overhaul in 10 days. At the same rate, how many days would 2 mechanics need?',
-      ['15', '14', '17', '19'],
-      0, 'Total work = 3 x 10 = 30 mechanic-days; 30 / 2 = 15 days. The answer is 15.'),
+      ['5', '6', '10', '15'],
+      3, 'Total work = 3 x 10 = 30 mechanic-days; 30 / 2 = 15 days. 5 divides by six '
+          'workers, 6 multiplies the two crew sizes, and 10 is how long the three took.'),
   Q('Arithmetic', '8 mechanics finish an overhaul in 8 days. At the same rate, how many days would 4 mechanics need?',
-      ['16', '18', '20', '15'],
-      0, 'Total work = 8 x 8 = 64 mechanic-days; 64 / 4 = 16 days. The answer is 16.'),
+      ['4', '8', '16', '32'],
+      2, 'Total work = 8 x 8 = 64 mechanic-days; 64 / 4 = 16 days. 4 is the crew '
+          'size, 8 is how long the eight took, and 32 divides by two workers.'),
   Q('Arithmetic', '3 mechanics finish an overhaul in 12 days. At the same rate, how many days would 6 mechanics need?',
-      ['8', '5', '6', '10'],
-      2, 'Total work = 3 x 12 = 36 mechanic-days; 36 / 6 = 6 days. The answer is 6.'),
+      ['4', '6', '9', '12'],
+      1, 'Total work = 3 x 12 = 36 mechanic-days; 36 / 6 = 6 days. 4 divides by nine '
+          'workers, 9 divides by four workers, and 12 is how long the three took.'),
   Q('Arithmetic', '4 mechanics finish an overhaul in 12 days. At the same rate, how many days would 3 mechanics need?',
-      ['20', '15', '18', '16'],
-      3, 'Total work = 4 x 12 = 48 mechanic-days; 48 / 3 = 16 days. The answer is 16.'),
+      ['8', '12', '16', '24'],
+      2, 'Total work = 4 x 12 = 48 mechanic-days; 48 / 3 = 16 days. 8 divides by six '
+          'workers, 12 is how long the four took, and 24 divides by two workers.'),
   Q('Arithmetic', 'A recruit scores 85, 90, 83, 98, 79 on five tests. What is the mean score?',
       ['87', '90', '88', '85'],
       0, 'Sum = 435; 435 / 5 = 87. The answer is 87.'),
