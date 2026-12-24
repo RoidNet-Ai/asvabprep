@@ -512,14 +512,25 @@ List<Q> _arith2() {
     ));
     // 4. Time from distance and speed.
     final speed = 30 + i * 5;
-    final hours = 2 + (i % 5);
+    // The answer starts at 3 hours, not 2: with a step of one hour, an answer of
+    // 2 leaves no room for three wrong values below it, so the rank could not
+    // spread however the pool was drawn.
+    final hours = 3 + (i % 5);
     final miles = speed * hours;
-    out.add(numQ(
+    out.add(labelledQ(
       'Arithmetic',
       'A convoy drives $miles miles at $speed mph. How many hours does the trip take?',
-      hours, 1, ' hours',
-      'Time = distance / speed = $miles / $speed = $hours hours. '
-        'Multiplying distance by speed would give a far larger number.',
+      hours,
+      [
+        (miles, '$miles is the distance, not the hours.'),
+        (speed, '$speed is the speed, not the hours.'),
+        (hours * 2, '${hours * 2} hours doubles the answer.'),
+        (hours - 1, '${hours - 1} hours is one hour short.'),
+        (hours - 2, '${hours - 2} hours is two hours short.'),
+        (hours + 1, '${hours + 1} hours is one hour over.'),
+      ],
+      ' hours',
+      lead: 'Time = distance / speed = $miles / $speed = $hours hours.',
     ));
     // 5. Inverse work rate.
     final workers = 4 + i;
