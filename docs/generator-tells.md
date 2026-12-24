@@ -16,6 +16,13 @@ question.
 So a family is not fixed when its answer moves around. It is fixed when the rank of
 the answer among the four values moves around.
 
+One place reads `bank` rather than `bankView`, and it is harmless today:
+`features/section/section_page.dart` uses `bank[bankIndex]` for the mission plate's
+label, which shows the stem and no choice. The quiz reads `bankView`, so the choices
+on screen are always the permuted ones. If that plate ever renders a choice, it has
+to switch to `bankView` in the same commit, or that screen shows authored order,
+where the answer sits first in two thirds of the bank.
+
 ## Draw the wrong values by rank, from a labelled pool
 
 `labelledQ` in `numeric_question.dart` takes a pool of `(value, why it is wrong)` and
