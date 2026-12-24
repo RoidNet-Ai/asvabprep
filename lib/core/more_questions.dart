@@ -1251,8 +1251,58 @@ List<Q> _convoyTime() {
   return out;
 }
 
+/// Small powers, drawn from a pool instead of typed out one by one.
+///
+/// The six hand-written items offered the answer beside two values above it, so it
+/// came out second smallest every time. The pool below carries the two mistakes
+/// people actually make with a power - multiplying the base by the exponent, and
+/// taking the exponent one too high or too low - and the draw decides the rank.
+List<Q> _powers() {
+  final out = <Q>[];
+  const asks = [
+    'What is #BASE#^#EXP#?',
+    'What does #BASE#^#EXP# equal?',
+    'Evaluate #BASE#^#EXP#:',
+    '#BASE# raised to the power #EXP# is:',
+    'What is the value of #BASE#^#EXP#?',
+  ];
+  for (var i = 0; i < 6; i++) {
+    final base = 3 + (i % 4);
+    final exp = 2 + (i % 2);
+    var answer = 1;
+    for (var k = 0; k < exp; k++) {
+      answer *= base;
+    }
+    var below = 1;
+    for (var k = 0; k < exp - 1; k++) {
+      below *= base;
+    }
+    final above = answer * base;
+    out.add(labelledQ(
+      'Math',
+      asks[i % asks.length]
+          .replaceAll('#BASE#', '$base')
+          .replaceAll('#EXP#', '$exp'),
+      answer,
+      [
+        (base * exp, '${base * exp} multiplies $base by $exp instead of raising it.'),
+        (below, '$below is $base to the power of ${exp - 1}.'),
+        (above, '$above is $base to the power of ${exp + 1}.'),
+        (answer + base, '${answer + base} is one more $base.'),
+        (answer - base, '${answer - base} is one $base short.'),
+        (base + exp, '${base + exp} adds the base and the exponent.'),
+      ],
+      '',
+      lead: '$base^$exp = '
+          '${[for (var k = 0; k < exp; k++) '$base'].join(' x ')} = $answer.',
+    ));
+  }
+  return out;
+}
+
 final List<Q> moreBank = [
   ..._arith2(),
+  ..._powers(),
   ..._convoyTime(),
   ..._solveForX(),
   ..._ratioShare(),
