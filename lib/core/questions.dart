@@ -666,23 +666,29 @@ const _coreBank = <Q>[
       2, 'Total work = 4 x 12 = 48 mechanic-days; 48 / 3 = 16 days. 8 divides by six '
           'workers, 12 is how long the four took, and 24 divides by two workers.'),
   Q('Arithmetic', 'A recruit scores 85, 90, 83, 98, 79 on five tests. What is the mean score?',
-      ['87', '90', '88', '85'],
-      0, 'Sum = 435; 435 / 5 = 87. The answer is 87.'),
+      ['87', '90', '88', '435'],
+      0, 'Sum = 435; 435 / 5 = 87. 90 is one of the scores, 88 is one over the '
+          'mean, and 435 is the sum left undivided.'),
   Q('Arithmetic', 'A recruit scores 70, 70, 86, 88, 71 on five tests. What is the mean score?',
-      ['75', '77', '78', '80'],
-      1, 'Sum = 385; 385 / 5 = 77. The answer is 77.'),
+      ['55', '70', '77', '78'],
+      2, 'Sum = 385; 385 / 5 = 77. 55 divides the sum by seven scores, 70 is one '
+          'of the scores, and 78 is one over the mean.'),
   Q('Arithmetic', 'A recruit scores 61, 80, 85, 87, 87 on five tests. What is the mean score?',
-      ['78', '80', '81', '83'],
-      1, 'Sum = 400; 400 / 5 = 80. The answer is 80.'),
+      ['80', '85', '82', '400'],
+      0, 'Sum = 400; 400 / 5 = 80. 85 is one of the scores, 82 is two over the '
+          'mean, and 400 is the sum left undivided.'),
   Q('Arithmetic', 'A recruit scores 97, 77, 83, 69, 89 on five tests. What is the mean score?',
-      ['84', '83', '86', '81'],
-      1, 'Sum = 415; 415 / 5 = 83. The answer is 83.'),
+      ['69', '83', '97', '415'],
+      1, 'Sum = 415; 415 / 5 = 83. 69 is one of the scores, 97 is another, and 415 '
+          'is the sum left undivided.'),
   Q('Arithmetic', 'A recruit scores 76, 94, 95, 80, 60 on five tests. What is the mean score?',
-      ['84', '79', '82', '81'],
-      3, 'Sum = 405; 405 / 5 = 81. The answer is 81.'),
+      ['60', '81', '82', '405'],
+      1, 'Sum = 405; 405 / 5 = 81. 60 is one of the scores, 82 is one over the '
+          'mean, and 405 is the sum left undivided.'),
   Q('Arithmetic', 'A recruit scores 74, 78, 96, 86, 66 on five tests. What is the mean score?',
-      ['81', '83', '78', '80'],
-      3, 'Sum = 400; 400 / 5 = 80. The answer is 80.'),
+      ['66', '80', '81', '400'],
+      1, 'Sum = 400; 400 / 5 = 80. 66 is one of the scores, 81 is one over the '
+          'mean, and 400 is the sum left undivided.'),
   Q('Arithmetic', 'Two squads share 30 supply kits in the ratio 6:9. How many kits does the first squad get?',
       ['12', '18', '6', '15'],
       0, 'Total parts = 15; one part = 30 / 15 = 2; first squad = 6 x 2 = 12. The answer is 12.'),
