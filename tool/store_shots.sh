@@ -38,7 +38,10 @@ PKG="${PKG:-com.roidnet.asvabprep}"
 OUT=store-shots
 mkdir -p "$OUT" "$OUT/rejected"
 APK="${APK:-build/app/outputs/flutter-apk/app-release.apk}"
-LANGS="${1:-en,ar}"
+# English only: the exam and its question bank are English, so a translated
+# frame would show English questions under a translated interface. See
+# store/NOTES-asvabprep-set.md.
+LANGS="${1:-en}"
 SIZES="${SIZES:-1290x2796:480}"
 BAD=0
 MISS=0
@@ -156,9 +159,18 @@ assert_app_owns_bottom() {
   [ -n "$bottom" ] || { echo "::error::$tag: could not measure the app content"; [ -n "${GATE_SELFTEST:-}" ] || BAD=$((BAD+1)); return 1; }
   gap=$((h - bottom))
   if [ "$gap" -gt "$BOTTOM_GATE_PX" ]; then
-    echo "::error::$tag: app content ends ${gap}px above the display (${bottom} of ${h}) - a taskbar or bar is over the bottom of the frame"
-    [ -n "${GATE_SELFTEST:-}" ] || cp "$uix" "$OUT/rejected/BOTTOM_$tag.xml" 2>/dev/null
-    [ -n "${GATE_SELFTEST:-}" ] || BAD=$((BAD+1)); return 1
+    # In the selftest the refusal IS the pass, so it must not annotate the run
+    # with an error: run 51456411797 printed "gate control: a full-height frame is
+    # accepted" and then a red ::error:: from this line, which reads as a broken
+    # gate when it is the gate working.
+    if [ -n "${GATE_SELFTEST:-}" ]; then
+      echo "  $tag: refused, as the control requires (${gap}px above the display)"
+    else
+      echo "::error::$tag: app content ends ${gap}px above the display (${bottom} of ${h}) - a taskbar or bar is over the bottom of the frame"
+      cp "$uix" "$OUT/rejected/BOTTOM_$tag.xml" 2>/dev/null
+      BAD=$((BAD+1))
+    fi
+    return 1
   fi
   return 0
 }
@@ -238,9 +250,36 @@ tap_point() {
 }
 
 dump_ui() {
-  adbq shell rm -f /sdcard/ui.xml >/dev/null 2>&1
-  adbq shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1
-  adbq pull /sdcard/ui.xml "$OUT/ui.xml" >/dev/null 2>&1
+  local i=0
+  while [ "$i" -lt 3 ]; do
+    adbq shell rm -f /sdcard/ui.xml >/dev/null 2>&1
+    adbq shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1
+    adbq pull /sdcard/ui.xml "$OUT/ui.xml" >/dev/null 2>&1
+    # A dump that never landed leaves the previous screen's file in place, and
+    # every check after it then reads the wrong screen - or an empty one - and
+    # reports a MISS that is really a failed dump. Run 51456411797 reported
+    # "none of [Your route to enlistment] on screen" against a blank pull while
+    # the app was still painting its first frame.
+    if grep -q '<hierarchy' "$OUT/ui.xml" 2>/dev/null; then return 0; fi
+    i=$((i + 1)); sleep 2
+  done
+  echo "::warning::uiautomator dump produced no hierarchy"
+  return 1
+}
+# wait_screen <marker|a|b> [seconds]: poll until one of the markers is up.
+# A cold start on this emulator takes tens of seconds to paint, and an assertion
+# that runs into a black screen is a MISS about the harness, not about the app.
+wait_screen() {
+  local marker="$1" limit="${2:-60}" i=0
+  while [ "$i" -lt "$limit" ]; do
+    if need_any "$marker" >/dev/null 2>&1; then
+      echo "  ready after ${i}s: $(printf '%s' "$marker" | tr '|' '\n' | head -1)"
+      return 0
+    fi
+    sleep 2; i=$((i + 2))
+  done
+  echo "::warning::nothing on screen after ${limit}s (wanted $marker)"
+  return 1
 }
 ensure_app() {
   local tries=0 focus
@@ -419,6 +458,9 @@ for LANG in $(printf '%s' "$LANGS" | tr ',' ' '); do
   adbq shell pm clear "$PKG" >/dev/null 2>&1
   set_size 1290x2796 480
   restart_app
+  # The app is cleared above, so it starts on onboarding, and its first frame
+  # can take a while to paint. Wait for a screen before asserting anything on it.
+  wait_screen "$ONB1|$HOME_MARK" 90 || true
   # Onboarding page 1 is the only clean onboarding page: pages 2 and 3 print
   # the free-tier wording, so the guard would reject them anyway.
   if need_any "$ONB1"; then shot "${LANG}_10_onboarding" "$ONB1" || true; fi
@@ -476,15 +518,13 @@ for LANG in $(printf '%s' "$LANGS" | tr ',' ' '); do
     # Answer the whole drill. Each answered question keeps its own candidate
     # frame, because the last one before the score screen is the best "why"
     # frame and it cannot be told apart from the walk alone.
-    # Answer until the score screen appears, not a fixed five: the drill is
-    # longer than five questions, so the old loop always stopped mid-drill and
-    # the result slot was never reached in any language. The bound is there so a
-    # walk that stops advancing still ends - and it has to exceed the drill, not
-    # sit at 15: the header on this app's drill reads "Question 1 of 69", so 15
-    # answers stopped a quarter of the way in and the score screen was never
-    # reached in English, Arabic or Spanish. 80 leaves room for a longer drill
-    # while still ending a walk that is stuck.
-    for i in $(seq 1 80); do
+    # Answer until the score screen appears, or ten answers, whichever comes
+    # first. The drill is long - the header reads "Question 1 of 69" - and it has
+    # no score screen on this build (run 51456411797 answered into one and the
+    # dump that followed carried no text and no "Your score"), so walking all 69
+    # costs about twenty minutes and buys nothing the answered frames do not
+    # already carry. The mock exam below is where the result frame comes from.
+    for i in $(seq 1 10); do
       if need_any "$SCORE"; then break; fi
       tap_clickable 0.28 0 || true; sleep 1
       if need_any "$ANSWERED"; then
