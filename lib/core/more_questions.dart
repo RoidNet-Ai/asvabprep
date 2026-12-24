@@ -540,13 +540,35 @@ List<Q> _arith2() {
     final fewer = workers - 2;
     final needDays = work ~/ fewer;
     if (work % fewer == 0) {
-      out.add(numQ(
+      // Drawn by rank from a pool rather than laid out as a step ladder: the crew
+      // size, the original time and the total worker-days are the three numbers a
+      // learner confuses here, and they sit on both sides of the answer.
+      const rateAsks = [
+        '#W# workers finish a job in #D# days. At the same rate, how long do #F# workers need?',
+        'A crew of #W# takes #D# days to finish a job. With #F# workers at the same rate, how many days?',
+        '#W# people do a job in #D# days. How many days would #F# people take at that rate?',
+        'A job takes #W# workers #D# days. At the same rate, how long would #F# workers need?',
+        'If #W# workers need #D# days, how many days do #F# workers need at the same rate?',
+      ];
+      out.add(labelledQ(
         'Arithmetic',
-        '$workers workers finish a job in $days days. At the same rate, how long do $fewer workers need?',
-        needDays, 2, ' days',
-        'Total work = $workers x $days = $work worker-days. '
-          '$work / $fewer = $needDays days. Fewer workers need more days, '
-          'not fewer.',
+        rateAsks[i % rateAsks.length]
+            .replaceAll('#W#', '$workers')
+            .replaceAll('#D#', '$days')
+            .replaceAll('#F#', '$fewer'),
+        needDays,
+        [
+          (days, '$days days is what $workers workers need, not $fewer.'),
+          (workers, '$workers is the crew size, not a time.'),
+          (work, '$work is the total worker-days, not a number of days.'),
+          (needDays + 1, '${needDays + 1} days is one over.'),
+          (needDays - 1, '${needDays - 1} days is one short.'),
+          (needDays * 2, '${needDays * 2} days doubles the answer.'),
+        ],
+        ' days',
+        lead: 'Total work = $workers x $days = $work worker-days. '
+            '$work / $fewer = $needDays days. Fewer workers need more days, '
+            'not fewer.',
       ));
     } else {
       out.add(numQ(

@@ -25,7 +25,6 @@ import '../lib/core/questions.dart';
 /// the pool treatment described in docs/generator-tells.md. Remove a line when its
 /// family is fixed; never add one without a reason that belongs in the same commit.
 const knownLadders = <String>{
-  'Arithmetic | # workers finish a job in # days. At the same rate, how long do # workers need?',
   'Math | What are the solutions of x^# - #x + # = #?',
 };
 
