@@ -624,10 +624,22 @@ List<Q> _math2() {
     final x = 4 + i;
     final b = 5 + i * 2;
     final c = a * x - b;
-    out.add(Q('Math', 'Solve for x: ${a}x - $b = $c. What is x?',
-        ['x = $x', 'x = ${x + 1}', 'x = ${x - 1}', 'x = ${x + 2}'], 0,
-        'Add $b to both sides: ${a}x = ${c + b}. Divide by $a: x = $x. '
-        'Check: $a x $x - $b = $c.'));
+    out.add(labelledQ(
+      'Math',
+      'Solve for x: ${a}x - $b = $c. What is x?',
+      x,
+      [
+        (x + 1, 'x = ${x + 1} gives ${a * (x + 1) - b}, not $c.'),
+        (x - 1, 'x = ${x - 1} gives ${a * (x - 1) - b}, not $c.'),
+        (x + 2, 'x = ${x + 2} gives ${a * (x + 2) - b}, not $c.'),
+        (x - 2, 'x = ${x - 2} gives ${a * (x - 2) - b}, not $c.'),
+        (c + b, 'x = ${c + b} stops before dividing by $a.'),
+        (x ~/ 2, 'x = ${x ~/ 2} gives ${a * (x ~/ 2) - b}, not $c.'),
+      ],
+      '',
+      lead: 'Add $b to both sides: ${a}x = ${c + b}. Divide by $a: x = $x.',
+      format: (v) => 'x = ${v == v.roundToDouble() ? v.toInt() : v}',
+    ));
     // 2. System x + y and x - y.
     final sx = 9 + i * 2;
     final sy = 3 + i;
@@ -644,11 +656,21 @@ List<Q> _math2() {
     for (var k = 0; k < e1 + e2; k++) {
       val *= base;
     }
-    out.add(Q('Math',
-        'What is $base^$e1 x $base^$e2 as a single number?',
-        ['$val', '${val * base}', '${val ~/ base}', '${val + base}'], 0,
-        'Same base: add exponents, $base^${e1 + e2} = $val. '
-        'Multiplying the exponents instead is the common error.'));
+    out.add(labelledQ(
+      'Math',
+      'What is $base^$e1 x $base^$e2 as a single number?',
+      val,
+      [
+        (val * base, '${val * base} multiplies by the base one more time.'),
+        (val ~/ base, '${val ~/ base} divides by the base.'),
+        (val + base, '${val + base} adds the base instead of multiplying.'),
+        (base * (e1 + e2), '${base * (e1 + e2)} multiplies the exponents instead of adding them.'),
+        (val ~/ 2, '${val ~/ 2} is half of $val.'),
+        (val * 2, '${val * 2} doubles $val.'),
+      ],
+      '',
+      lead: 'Same base: add the exponents, $base^${e1 + e2} = $val.',
+    ));
     // 4. Rectangle area and perimeter mix.
     final len = 9 + i * 2;
     final wid = 4 + (i % 6);
@@ -664,11 +686,22 @@ List<Q> _math2() {
     final legA = 3 * scale;
     final legB = 4 * scale;
     final hyp = 5 * scale;
-    out.add(Q('Math',
-        'A right triangle has legs $legA and $legB. What is the hypotenuse?',
-        ['$hyp', '${legA + legB}', '${hyp + scale}', '${hyp - scale}'], 0,
-        'By Pythagoras: $legA^2 + $legB^2 = ${legA * legA + legB * legB} '
-        '= $hyp^2, so the hypotenuse is $hyp. Adding the legs is wrong.'));
+    out.add(labelledQ(
+      'Math',
+      'A right triangle has legs $legA and $legB. What is the hypotenuse?',
+      hyp,
+      [
+        (legA + legB, '${legA + legB} adds the legs, which is longer than the hypotenuse.'),
+        (hyp + scale, '${hyp + scale} is one step over.'),
+        (hyp - scale, '${hyp - scale} is one step short.'),
+        (legA * legB, '${legA * legB} multiplies the legs instead of squaring them.'),
+        (hyp * 2, '${hyp * 2} doubles the hypotenuse.'),
+        (hyp ~/ 2, '${hyp ~/ 2} is half the hypotenuse.'),
+      ],
+      '',
+      lead: 'By Pythagoras: $legA^2 + $legB^2 = ${legA * legA + legB * legB} '
+          '= $hyp^2, so the hypotenuse is $hyp.',
+    ));
     // 6. Slope from two points.
     final rise = 2 + (i % 5);
     final run = 1 + (i % 3);
