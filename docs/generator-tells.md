@@ -86,3 +86,29 @@ the pool treatment above:
 - `A right triangle has legs of # and #. What is the length of the hypotenuse?` (5)
 - `# workers finish a job in # days. At the same rate, how long do # workers need?` (5)
 - `A circle has a radius of #. What is its area divided by pi?` (4)
+
+## A check that cannot fail is not a check
+
+A test whose assertion can never be true is not a weak test. It is a test that has
+been reporting on nothing, and it looks exactly like a passing one.
+
+Three instances in this repo, found on 24 December while trying to make a new check
+run:
+
+- `test/answer_layout_test.dart` asserted that its own synthetic question contained a
+  locked choice. The guard matches "both of the above" and "none of the above"; the
+  fixture offered "both" and "neither". It had never been true, and the test had been
+  green since it was written.
+- `flutter analyze` was failing on two warnings, which meant every step after it in
+  the workflow was skipped. The branch had not run its tests for however long, and
+  nothing said so.
+- The store-frames test renders a frame from a fixed index of the bank. Reordering
+  the bank moved a different question under that index, and the golden failed, which
+  is the check working. The failure to notice is the point: the frames are what a
+  buyer sees, and they changed without anything saying so.
+
+The rule that follows: every check needs a positive control, meaning a case where it
+refuses, seen once. `tool/rank_check.dart` was made to refuse on purpose twice before
+it was committed, once by leaving a real ladder off its list and once by listing a
+family that does not exist. A check that has never been seen refusing is a guess about
+what it does.
