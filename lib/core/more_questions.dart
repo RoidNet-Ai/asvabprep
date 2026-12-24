@@ -683,16 +683,33 @@ List<Q> _math2() {
       '',
       lead: 'Same base: add the exponents, $base^${e1 + e2} = $val.',
     ));
-    // 4. Rectangle area and perimeter mix.
+    // 4. Rectangle area and perimeter mix. The four values used to be the
+    //    perimeter, the area, the sum of the sides and twice one side plus the
+    //    other, which put the perimeter second smallest in all ten items; the
+    //    wrong values are drawn by rank from a pool on both sides now.
     final len = 9 + i * 2;
     final wid = 4 + (i % 6);
-    out.add(Q('Math',
-        'A rectangle is $len units long and $wid units wide. What is its perimeter?',
-        ['${2 * (len + wid)}', '${len * wid}', '${len + wid}',
-         '${2 * len + wid}'], 0,
-        'Perimeter = 2 x (length + width) = 2 x ${len + wid} = '
-        '${2 * (len + wid)}. Length x width would be the area, '
-        '${len * wid}.'));
+    final per = 2 * (len + wid);
+    const rectThings = ['A rectangular panel', 'A rectangular sign',
+                        'A rectangular board', 'A rectangular table top',
+                        'A rectangular plot'];
+    out.add(labelledQ(
+      'Math',
+      '${rectThings[i % rectThings.length]} is $len units long and $wid units '
+          'wide. What is its perimeter?',
+      per,
+      [
+        (len * wid, '${len * wid} is the area, not the perimeter.'),
+        (len + wid, '${len + wid} is half the perimeter.'),
+        (2 * len + wid, '${2 * len + wid} doubles only one of the sides.'),
+        (per + 2, '${per + 2} is two units over.'),
+        (per - 2, '${per - 2} is two units short.'),
+        (2 * (len - wid).abs(),
+            '${2 * (len - wid).abs()} doubles the difference between the sides.'),
+      ],
+      '',
+      lead: 'Perimeter = 2 x ($len + $wid) = 2 x ${len + wid} = $per.',
+    ));
     // 5. Pythagorean triple scaled.
     final scale = 1 + i;
     final legA = 3 * scale;
