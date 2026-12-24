@@ -146,6 +146,25 @@ sum and the product, one root nudged, zero beside the sum - and which three appe
 where the right pair sits, are drawn from the stem. A text family is done when its
 answer's position moves, not when a rank spreads.
 
+## A clean check does not mean a clean bank
+
+Three things stay true after every family has been fixed, and a reader who takes the empty
+worklist as "done" will get them wrong.
+
+**Pools can still be top-heavy.** No family puts every item at one rank, and the bank is
+still 17 / 27 / 35 / 21 against uniform 25 each. Ten points on one bucket spread across
+pools is not a family defect and cannot be fixed by editing questions; it is rebalancing
+measured across the bank, and it starts with finding which pools produce rank 2.
+
+**The rank test is a floor.** It catches a family that is one sentence with ten numbers,
+because that is how every ladder in this bank was built. A family that rotates its wording
+looks like several small families to it and can hide a ladder inside. A green ratchet means
+no obvious ladder, not no tell.
+
+**A generated choice must be evaluated before it is trusted.** `tool/choice_check.dart`
+does that for the families it recognises and counts the rest. Add the evaluator with the
+family, in the same commit.
+
 ## A generated choice must be evaluated before it is trusted
 
 The worst defect of this pass was not a ladder. A quadratic item offered the pair
