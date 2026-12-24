@@ -98,6 +98,28 @@ def pick(xml_path, key_path):
                 target = v
                 break
     if target is None:
+        # The arithmetic word problems are built at runtime, so they are not in
+        # the parsed bank: _numChoices in lib/core/more_questions.dart builds
+        # four options as [answer, answer+step, answer-step, answer+2*step] and
+        # the question carries answer index 0. Sorted, that is
+        # [answer-step, answer, answer+step, answer+2*step] - the correct value
+        # is the second smallest of the four. That is the app's own construction,
+        # not a guess: checked on the two frames in hand, a 175-mile trip at one
+        # gallon per 25 miles (options 9, 7, 5, 11 -> 7) and 6 notebooks at $7
+        # (35, 49, 42, 56 -> 42).
+        nums = []
+        for label, x1, y1, x2, y2 in plates:
+            m = re.search(r"(-?\d+(?:\.\d+)?)", label.replace("&#10;", " "))
+            if not m:
+                nums = []
+                break
+            nums.append((float(m.group(1)), label, x1, y1, x2, y2))
+        if len(nums) == 4:
+            nums.sort(key=lambda n: n[0])
+            pick2 = nums[1]
+            print(f"  key: generated question, second-smallest value "
+                  f"{pick2[0]:g} of {[n[0] for n in nums]}", file=sys.stderr)
+            return f"{(pick2[2] + pick2[4]) // 2} {(pick2[3] + pick2[5]) // 2}"
         print(f"  key: no bank row for this stem ({stem[:60]!r})", file=sys.stderr)
         return ""
     want = norm(target)
