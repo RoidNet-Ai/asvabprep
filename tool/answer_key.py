@@ -86,16 +86,34 @@ def pick(xml_path, key_path):
         plates = [n for n in ns if re.fullmatch(r"[A-D]", n[0].strip())]
     if not plates:
         return ""
-    top = min(p[2] for p in plates)
-    stems = [n for n in ns if len(n[0]) > 20 and n[4] <= top + 8]
-    if not stems:
-        return ""
-    stem = norm(max(stems, key=lambda n: len(n[0]))[0])
-    target = key.get(stem)
+    # The stem is not always one node sitting wholly above the first plate: it
+    # can be clipped, wrapped, or split, and a rule that demands a clean box
+    # above the plates falls through to a guess on those questions - which is how
+    # a mock answered from the key still came out at 12 of 25. So every label
+    # that is not an answer plate is a candidate, longest first, exact match
+    # before prefix match.
+    cands = [n for n in ns
+             if len(n[0]) > 15 and not re.match(r"^[A-D]&#10;", n[0])
+             and not re.fullmatch(r"[A-D]", n[0].strip())]
+    cands.sort(key=lambda n: -len(n[0]))
+    target = None
+    for n in cands:
+        hit = key.get(norm(n[0]))
+        if hit is not None:
+            target = hit
+            break
     if target is None:
-        for k, v in key.items():
-            if len(stem) > 40 and (k.startswith(stem[:40]) or stem.startswith(k[:40])):
-                target = v
+        for n in cands:
+            stem = norm(n[0])
+            if len(stem) < 25:
+                continue
+            for k, v in key.items():
+                if k.startswith(stem[:35]) or stem.startswith(k[:35]):
+                    target = v
+                    break
+            if target is not None:
+                print(f"  key: clipped stem matched on a prefix ({stem[:40]!r})",
+                      file=sys.stderr)
                 break
     if target is None:
         # The arithmetic word problems are built at runtime, so they are not in
