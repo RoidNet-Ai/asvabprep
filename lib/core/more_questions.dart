@@ -714,23 +714,33 @@ List<Q> _math2() {
       lead: 'By Pythagoras: $legA^2 + $legB^2 = ${legA * legA + legB * legB} '
           '= $hyp^2, so the hypotenuse is $hyp.',
     ));
-    // 6. Slope from two points.
-    final rise = 2 + (i % 5);
-    final run = 1 + (i % 3);
+    // 6. Slope from two points. The four values used to be the slope, run/rise,
+    //    rise+run and rise+run+2, which put the answer second smallest every time,
+    //    so the wrong values now come from a pool on both sides of it.
+    final run = 1 + (i % 4);
+    final k = 4 + (i % 5);
+    final rise = run * k;
     final x1 = i;
     final y1 = 3 + i;
     final x2 = x1 + run;
     final y2 = y1 + rise;
-    final slope = rise / run;
-    final slopeText = slope == slope.roundToDouble()
-        ? '${slope.toInt()}'
-        : '$rise/$run';
-    out.add(Q('Math',
-        'What is the slope of the line through ($x1, $y1) and ($x2, $y2)?',
-        [slopeText, '$run/$rise', '${rise + run}', '${rise + run + 2}'], 0,
-        'Slope = rise / run = ($y2 - $y1) / ($x2 - $x1) = $rise/$run'
-        '${slopeText == '$rise/$run' ? '' : ' = $slopeText'}. '
-        'Run over rise would flip the fraction.'));
+    out.add(labelledQ(
+      'Math',
+      'What is the slope of the line through ($x1, $y1) and ($x2, $y2)?',
+      k,
+      [
+        (k + 1, '${k + 1} is one over.'),
+        (k - 1, '${k - 1} is one short.'),
+        (k - 2, '${k - 2} is two short.'),
+        (run, '$run is the run, not the rise over it.'),
+        (rise, '$rise is the rise, not the rise over the run.'),
+        (k * 2, '${k * 2} doubles the slope.'),
+        (rise + run, '${rise + run} adds the rise and the run instead of dividing.'),
+        (k ~/ 2, '${k ~/ 2} is half the slope.'),
+      ],
+      '',
+      lead: 'Slope = rise / run = ($y2 - $y1) / ($x2 - $x1) = $rise / $run = $k.',
+    ));
     // 7. Roots of a quadratic.
     final r1 = 2 + (i % 6);
     final r2 = 3 + (i % 5);
@@ -1045,9 +1055,46 @@ List<Q> _ratioShare() {
   return out;
 }
 
+/// Linear equations, drawn from a pool instead of typed out one by one.
+///
+/// The eight hand-written items always offered the answer with its neighbours:
+/// x-1, x, x+1, x+2, so the solution was the second smallest number every time and
+/// a reader could find it without solving anything. The pool below carries wrong
+/// values on both sides and names the mistake each one makes, and the draw decides
+/// the rank.
+List<Q> _solveForX() {
+  final out = <Q>[];
+  for (var i = 0; i < 8; i++) {
+    final a = 2 + (i % 4);
+    final x = 6 + (i % 8);
+    final b = 3 + (i % 5) * 2;
+    final c = a * x + b;
+    out.add(labelledQ(
+      'Math',
+      'What is x if ${a}x + $b = $c?',
+      x,
+      [
+        (x + 1, '${x + 1} is one more than the solution.'),
+        (x - 1, '${x - 1} is one less than the solution.'),
+        (x - a, '${x - a} subtracts the coefficient instead of the constant.'),
+        (x - 2, '${x - 2} is two less than the solution.'),
+        (x ~/ 2, '${x ~/ 2} halves the solution instead of checking it.'),
+        (c - b, '${c - b} subtracts $b and never divides by $a.'),
+        (c + b, '${c + b} adds $b instead of subtracting it.'),
+        (x + a, '${x + a} adds the coefficient to the solution.'),
+        (c, '$c is the right-hand side, not the solution.'),
+      ],
+      '',
+      lead: 'Subtract $b: ${a}x = ${c - b}; divide by $a: x = $x.',
+    ));
+  }
+  return out;
+}
+
 /// Every question in this expansion, grouped by section.
 final List<Q> moreBank = [
   ..._arith2(),
+  ..._solveForX(),
   ..._ratioShare(),
   ..._math2(),
   ..._wordContext(),
