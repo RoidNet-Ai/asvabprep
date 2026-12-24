@@ -11,6 +11,7 @@
 // - Shop Information is a new ninth section; Assembling Objects needs
 //   figure items and stays excluded, stated honestly in the listing.
 import 'questions.dart';
+import 'stem_hash.dart';
 
 /// Builds fact questions; the explanation covers every choice.
 List<Q> _facts(String domain, List<(String, String)> facts, String stem) {
@@ -454,11 +455,87 @@ const _shopFacts = <(String, String)>[
   ('A stud', 'a vertical framing board inside a wall'),
 ];
 
-/// Numeric choice set with distinct distractors around [answer].
-List<String> _numChoices(num answer, num step, String unit) {
+/// A numeric question whose four choices are generated from [answer] and
+/// [step], in an order seeded by the stem.
+///
+/// The values are the answer and three distinct distractors, but they are laid
+/// out by [seededOrder], so the order carries no information about which value
+/// is right and the same stem always produces the same order. Emitting them in
+/// a fixed order and shuffling afterwards is what let the correct value be
+/// found as "the second smallest" for a month.
+Q _numQ(
+  String domain,
+  String stem,
+  num answer,
+  num step,
+  String unit,
+  String why, {
+  String Function(String)? wrap,
+}) {
   String f(num v) =>
       v == v.roundToDouble() ? '${v.toInt()}$unit' : '$v$unit';
-  return [f(answer), f(answer + step), f(answer - step), f(answer + 2 * step)];
+  // The wrong values are not a ladder around the answer. A ladder
+  // (answer, answer+step, answer-step, answer+2*step) always leaves the answer
+  // as the second smallest number on screen, which is as good as printing it,
+  // and shuffling that set only hides which slot it sits in.
+  //
+  // Instead the number of distractors below the answer is drawn first, 0 to 3,
+  // so the answer lands in each of the four value ranks equally often. The
+  // distractors are wrong-operation results and offsets on both sides, deep
+  // enough on the low side that a small answer still has three values under it.
+  final below = <num>[
+    answer - step,
+    answer - 2 * step,
+    answer - step * 3,
+    answer ~/ 2,
+    answer * 0.5,
+    answer * 0.75,
+    answer * 0.25,
+    answer - 10,
+    answer - 1,
+  ];
+  final above = <num>[
+    answer + step,
+    answer + 2 * step,
+    answer + step * 3,
+    answer * 2,
+    answer + 10,
+    answer + 1,
+  ];
+  final picked = <num>[];
+  final seen = <String>{f(answer)};
+  void takeFrom(List<num> from, int howMany) {
+    for (final i in seededOrder('$stem#${from.length}', from.length)) {
+      if (picked.length >= 3 || howMany <= 0) return;
+      final v = from[i];
+      if (v <= 0 && answer > 0) continue;
+      final key = f(v);
+      if (seen.contains(key)) continue;
+      seen.add(key);
+      picked.add(v);
+      howMany--;
+    }
+  }
+
+  takeFrom(below, seededOrder(stem, 4).first);
+  takeFrom(above, 3 - picked.length);
+  takeFrom(below, 3 - picked.length);
+  takeFrom(above, 3 - picked.length);
+  var bump = 3;
+  while (picked.length < 3) {
+    final v = answer + step * bump;
+    if (!seen.contains(f(v)) && (v > 0 || answer <= 0)) {
+      seen.add(f(v));
+      picked.add(v);
+    }
+    bump++;
+  }
+  final values = <num>[answer, ...picked];
+  final order = seededOrder('$stem#values', values.length);
+  final choices = [
+    for (final i in order) wrap == null ? f(values[i]) : wrap(f(values[i])),
+  ];
+  return Q(domain, stem, choices, order.indexOf(0), why);
 }
 
 /// Computed Arithmetic Reasoning word problems (9 families x 10).
@@ -474,40 +551,50 @@ List<Q> _arith2() {
     final count = 6 + i * 2;
     final price = 7 + i * 3;
     final total = count * price;
-    out.add(Q('Arithmetic',
-        'A team buys $count ${items[i]} at \$$price each. What is the total cost?',
-        _numChoices(total, price, '').map((s) => '\$$s').toList(), 0,
-        'Multiply count by unit price: $count x \$$price = \$$total. '
-        'Adding the price once more or once less gives the wrong choices.'));
+    out.add(_numQ(
+      'Arithmetic',
+      'A team buys $count ${items[i]} at \$$price each. What is the total cost?',
+      total, price, '',
+      'Multiply count by unit price: $count x \$$price = \$$total. '
+        'Adding the price once more or once less gives the wrong choices.',
+      wrap: (s) => '\$$s',
+    ));
     // 2. Discount sale price.
     final base = 80 + i * 40;
     final pct = 10 + (i % 4) * 5;
     final sale = base - base * pct ~/ 100;
-    out.add(Q('Arithmetic',
-        'A jacket priced at \$$base is $pct% off. What is the sale price?',
-        _numChoices(sale, base * pct ~/ 100, '').map((s) => '\$$s').toList(),
-        0,
-        'Discount = $pct% of \$$base = \$${base * pct ~/ 100}. '
+    out.add(_numQ(
+      'Arithmetic',
+      'A jacket priced at \$$base is $pct% off. What is the sale price?',
+      sale, base * pct ~/ 100, '',
+      'Discount = $pct% of \$$base = \$${base * pct ~/ 100}. '
         'Sale price = \$$base - \$${base * pct ~/ 100} = \$$sale. '
-        'The discount alone is not the sale price.'));
+        'The discount alone is not the sale price.',
+      wrap: (s) => '\$$s',
+    ));
     // 3. Tax added to a bill.
     final bill = 50 + i * 25;
     final taxPct = 4 + (i % 3) * 2;
     final tax = bill * taxPct ~/ 100;
-    out.add(Q('Arithmetic',
-        'A repair bill is \$$bill before $taxPct% tax. What is the total with tax?',
-        _numChoices(bill + tax, tax, '').map((s) => '\$$s').toList(), 0,
-        'Tax = $taxPct% of \$$bill = \$$tax. Total = \$$bill + \$$tax '
-        '= \$${bill + tax}. Paying only the tax or skipping it is wrong.'));
+    out.add(_numQ(
+      'Arithmetic',
+      'A repair bill is \$$bill before $taxPct% tax. What is the total with tax?',
+      bill + tax, tax, '',
+      'Tax = $taxPct% of \$$bill = \$$tax. Total = \$$bill + \$$tax '
+        '= \$${bill + tax}. Paying only the tax or skipping it is wrong.',
+      wrap: (s) => '\$$s',
+    ));
     // 4. Time from distance and speed.
     final speed = 30 + i * 5;
     final hours = 2 + (i % 5);
     final miles = speed * hours;
-    out.add(Q('Arithmetic',
-        'A convoy drives $miles miles at $speed mph. How many hours does the trip take?',
-        _numChoices(hours, 1, ' hours'), 0,
-        'Time = distance / speed = $miles / $speed = $hours hours. '
-        'Multiplying distance by speed would give a far larger number.'));
+    out.add(_numQ(
+      'Arithmetic',
+      'A convoy drives $miles miles at $speed mph. How many hours does the trip take?',
+      hours, 1, ' hours',
+      'Time = distance / speed = $miles / $speed = $hours hours. '
+        'Multiplying distance by speed would give a far larger number.',
+    ));
     // 5. Inverse work rate.
     final workers = 4 + i;
     final days = 12;
@@ -515,59 +602,72 @@ List<Q> _arith2() {
     final fewer = workers - 2;
     final needDays = work ~/ fewer;
     if (work % fewer == 0) {
-      out.add(Q('Arithmetic',
-          '$workers workers finish a job in $days days. At the same rate, how long do $fewer workers need?',
-          _numChoices(needDays, 2, ' days'), 0,
-          'Total work = $workers x $days = $work worker-days. '
+      out.add(_numQ(
+        'Arithmetic',
+        '$workers workers finish a job in $days days. At the same rate, how long do $fewer workers need?',
+        needDays, 2, ' days',
+        'Total work = $workers x $days = $work worker-days. '
           '$work / $fewer = $needDays days. Fewer workers need more days, '
-          'not fewer.'));
+          'not fewer.',
+      ));
     } else {
-      out.add(Q('Arithmetic',
-          'A crew of $workers paints $work rooms in $days days, each worker painting at the same rate. How many rooms does one worker paint per day?',
-          _numChoices(work ~/ (workers * days), 1, ' rooms'), 0,
-          'Rooms per worker-day = $work / ($workers x $days) = '
-          '${work ~/ (workers * days)} room. Divide by both workers and days.'));
+      out.add(_numQ(
+        'Arithmetic',
+        'A crew of $workers paints $work rooms in $days days, each worker painting at the same rate. How many rooms does one worker paint per day?',
+        work ~/ (workers * days), 1, ' rooms',
+        'Rooms per worker-day = $work / ($workers x $days) = '
+          '${work ~/ (workers * days)} room. Divide by both workers and days.',
+      ));
     }
     // 6. Ratio split.
     final r1 = 2 + (i % 4);
     final r2 = r1 + 3;
     final part = 15 + i * 5;
     final sum = (r1 + r2) * part;
-    out.add(Q('Arithmetic',
-        'Two units split \$$sum in the ratio $r1:$r2. How much does the larger unit get?',
-        _numChoices(r2 * part, part, '').map((s) => '\$$s').toList(), 0,
-        'Total parts = $r1 + $r2 = ${r1 + r2}. Each part = \$$sum / '
+    out.add(_numQ(
+      'Arithmetic',
+      'Two units split \$$sum in the ratio $r1:$r2. How much does the larger unit get?',
+      r2 * part, part, '',
+      'Total parts = $r1 + $r2 = ${r1 + r2}. Each part = \$$sum / '
         '${r1 + r2} = \$$part. Larger share = $r2 x \$$part = '
-        '\$${r2 * part}.'));
+        '\$${r2 * part}.',
+      wrap: (s) => '\$$s',
+    ));
     // 7. Missing score for a target average.
     final a = 70 + i * 2;
     final b = 76 + i;
     final target = 80;
     final need = target * 3 - a - b;
-    out.add(Q('Arithmetic',
-        'Scores of $a and $b are recorded. What third score gives an average of $target?',
-        _numChoices(need, 4, ''), 0,
-        'Three scores must total $target x 3 = ${target * 3}. '
+    out.add(_numQ(
+      'Arithmetic',
+      'Scores of $a and $b are recorded. What third score gives an average of $target?',
+      need, 4, '',
+      'Three scores must total $target x 3 = ${target * 3}. '
         '${target * 3} - $a - $b = $need. Averaging only two scores is '
-        'the common trap.'));
+        'the common trap.',
+    ));
     // 8. Percent growth.
     final start = 400 + i * 200;
     final grow = 5 + (i % 4) * 5;
     final grown = start + start * grow ~/ 100;
-    out.add(Q('Arithmetic',
-        'A town of $start people grows by $grow%. What is the new population?',
-        _numChoices(grown, start * grow ~/ 100, ''), 0,
-        'Growth = $grow% of $start = ${start * grow ~/ 100}. '
-        'New population = $start + ${start * grow ~/ 100} = $grown.'));
+    out.add(_numQ(
+      'Arithmetic',
+      'A town of $start people grows by $grow%. What is the new population?',
+      grown, start * grow ~/ 100, '',
+      'Growth = $grow% of $start = ${start * grow ~/ 100}. '
+        'New population = $start + ${start * grow ~/ 100} = $grown.',
+    ));
     // 9. Fuel use and cost.
     final mpg = 20 + (i % 5) * 5;
     final gallons = 6 + i;
     final trip = mpg * gallons;
-    out.add(Q('Arithmetic',
-        'A truck uses 1 gallon every $mpg miles. How many gallons does a $trip-mile trip need?',
-        _numChoices(gallons, 2, ' gallons'), 0,
-        'Gallons = miles / miles per gallon = $trip / $mpg = $gallons '
-        'gallons. Multiplying would give miles, not gallons.'));
+    out.add(_numQ(
+      'Arithmetic',
+      'A truck uses 1 gallon every $mpg miles. How many gallons does a $trip-mile trip need?',
+      gallons, 2, ' gallons',
+      'Gallons = miles / miles per gallon = $trip / $mpg = $gallons '
+        'gallons. Multiplying would give miles, not gallons.',
+    ));
   }
   return out;
 }
@@ -682,19 +782,23 @@ List<Q> _electronicsComputed() {
     final amps = 2 + i;
     final ohms = 3 + (i % 5) * 2;
     final volts = amps * ohms;
-    out.add(Q('Electronics',
-        'A $volts V source drives a $ohms ohm resistor. What current flows?',
-        _numChoices(amps, 1, ' A'), 0,
-        'Ohm law: I = V / R = $volts / $ohms = $amps A. Multiplying '
-        'voltage by resistance would give a huge, wrong current.'));
+    out.add(_numQ(
+      'Electronics',
+      'A $volts V source drives a $ohms ohm resistor. What current flows?',
+      amps, 1, ' A',
+      'Ohm law: I = V / R = $volts / $ohms = $amps A. Multiplying '
+        'voltage by resistance would give a huge, wrong current.',
+    ));
     final v2 = 6 + i * 3;
     final a2 = 2 + (i % 4);
     final watts = v2 * a2;
-    out.add(Q('Electronics',
-        'A device runs at $v2 V and draws $a2 A. How much power does it use?',
-        _numChoices(watts, v2, ' W'), 0,
-        'Power P = V x I = $v2 x $a2 = $watts W. Dividing voltage by '
-        'current would give resistance, not power.'));
+    out.add(_numQ(
+      'Electronics',
+      'A device runs at $v2 V and draws $a2 A. How much power does it use?',
+      watts, v2, ' W',
+      'Power P = V x I = $v2 x $a2 = $watts W. Dividing voltage by '
+        'current would give resistance, not power.',
+    ));
   }
   return out;
 }
@@ -705,33 +809,41 @@ List<Q> _mechanicalComputed() {
   for (var i = 0; i < 4; i++) {
     final force = 20 + i * 10;
     final arm = 2 + i;
-    out.add(Q('Mechanical',
-        'A force of $force N is applied $arm m from a pivot. What torque results?',
-        _numChoices(force * arm, force, ' N-m'), 0,
-        'Torque = force x lever arm = $force x $arm = ${force * arm} '
-        'N-m. A longer arm gives more torque for the same force.'));
+    out.add(_numQ(
+      'Mechanical',
+      'A force of $force N is applied $arm m from a pivot. What torque results?',
+      force * arm, force, ' N-m',
+      'Torque = force x lever arm = $force x $arm = ${force * arm} '
+        'N-m. A longer arm gives more torque for the same force.',
+    ));
     final teethA = 12 + i * 4;
     final teethB = teethA * 2;
     final rpmA = 200 + i * 50;
-    out.add(Q('Mechanical',
-        'A $teethA-tooth gear turning at $rpmA rpm drives a $teethB-tooth gear. How fast does the large gear turn?',
-        _numChoices(rpmA ~/ 2, 25, ' rpm'), 0,
-        'The large gear has twice the teeth, so it turns half as fast: '
-        '$rpmA / 2 = ${rpmA ~/ 2} rpm, in the opposite direction.'));
+    out.add(_numQ(
+      'Mechanical',
+      'A $teethA-tooth gear turning at $rpmA rpm drives a $teethB-tooth gear. How fast does the large gear turn?',
+      rpmA ~/ 2, 25, ' rpm',
+      'The large gear has twice the teeth, so it turns half as fast: '
+        '$rpmA / 2 = ${rpmA ~/ 2} rpm, in the opposite direction.',
+    ));
     final load = 400 + i * 200;
     final area = 4 + i * 2;
-    out.add(Q('Mechanical',
-        'A load of $load N rests on an area of $area square meters. What pressure does it apply?',
-        _numChoices(load ~/ area, 10, ' Pa'), 0,
-        'Pressure = force / area = $load / $area = ${load ~/ area} Pa. '
-        'Spreading the same force over more area lowers pressure.'));
+    out.add(_numQ(
+      'Mechanical',
+      'A load of $load N rests on an area of $area square meters. What pressure does it apply?',
+      load ~/ area, 10, ' Pa',
+      'Pressure = force / area = $load / $area = ${load ~/ area} Pa. '
+        'Spreading the same force over more area lowers pressure.',
+    ));
     final push = 30 + i * 15;
     final dist = 4 + i * 2;
-    out.add(Q('Mechanical',
-        'You push with $push N of force over $dist m. How much work do you do?',
-        _numChoices(push * dist, push, ' J'), 0,
-        'Work = force x distance = $push x $dist = ${push * dist} J. '
-        'Force alone, without distance, is not work.'));
+    out.add(_numQ(
+      'Mechanical',
+      'You push with $push N of force over $dist m. How much work do you do?',
+      push * dist, push, ' J',
+      'Work = force x distance = $push x $dist = ${push * dist} J. '
+        'Force alone, without distance, is not work.',
+    ));
   }
   return out;
 }

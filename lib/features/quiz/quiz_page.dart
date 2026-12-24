@@ -71,7 +71,7 @@ class _QuizPageState extends ConsumerState<QuizPage> {
     final l = AppLocalizations.of(context)!;
     if (_i >= widget.args.indexes.length) return _result(l);
     final bankIndex = widget.args.indexes[_i];
-    final q = bank[bankIndex].laidOut(bankIndex);
+    final q = bank[bankIndex].laidOut();
     final scheme = Theme.of(context).colorScheme;
     return Scaffold(
       appBar: AppBar(
