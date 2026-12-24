@@ -71,21 +71,23 @@ A family of ten with five items at one rank is worth fixing even when the bank-w
 count does not move, and `72b8718` took the count from 104 to 105 for exactly that
 reason.
 
-## Still at one rank, as of 24 December
+## Where the bank stands, 24 December
 
-Ten families had every item at the same rank when this page was written. Each needs
-the pool treatment above:
+Every family of four or more either draws its wrong values by rank or answers in text
+whose position is drawn. `knownLadders` in `tool/rank_check.dart` is empty.
 
-- `A rectangle is # units long and # units wide. What is its perimeter?` (10)
-- `If x + y = # and x - y = #, what is x?` (10)
-- `What are the solutions of x^# - #x + # = #?` (10)
-- `A convoy drives # miles at a steady # mph. How many hours does the drive take?` (8)
-- `What is #^#?` (6)
-- `What is the area, in square feet, of a rectangle # ft long and # ft wide?` (6)
-- `What is the value of #(# + #) - #?` (6)
-- `A right triangle has legs of # and #. What is the length of the hypotenuse?` (5)
-- `# workers finish a job in # days. At the same rate, how long do # workers need?` (5)
-- `A circle has a radius of #. What is its area divided by pi?` (4)
+- 1104 questions, 1104 distinct stems.
+- 367 numeric questions with four distinct values (a choice counts only when it starts
+  with a number, so text answers are not measured as values).
+- Rank distribution 17 / 27 / 35 / 21 against uniform 25 each, from 15 / 25 / 42 / 18
+  when the pass began, and 132 questions with the answer at second smallest down to
+  roughly a quarter of them, which is what uniform looks like.
+- Families above 60% at one rank: none.
+
+What is left is not a ladder but a shape: rank 2 at 35% is the highest of the four and
+would need the whole bank's pools to be rebalanced, not one family fixed. That is a
+different job from the one this page describes, and it starts with measuring which
+pools produce it rather than with editing questions.
 
 ## A check that cannot fail is not a check
 
