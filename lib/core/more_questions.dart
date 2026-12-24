@@ -724,9 +724,15 @@ List<Q> _math2() {
     final y1 = 3 + i;
     final x2 = x1 + run;
     final y2 = y1 + rise;
+    final stem = switch (i % 4) {
+      0 => 'What is the slope of the line through ($x1, $y1) and ($x2, $y2)?',
+      1 => 'A line passes through ($x1, $y1) and ($x2, $y2). What is its slope?',
+      2 => 'Find the slope of the line that runs through ($x1, $y1) and ($x2, $y2).',
+      _ => 'A line goes through ($x1, $y1) and ($x2, $y2). What is its slope?',
+    };
     out.add(labelledQ(
       'Math',
-      'What is the slope of the line through ($x1, $y1) and ($x2, $y2)?',
+      stem,
       k,
       [
         (k + 1, '${k + 1} is one over.'),
