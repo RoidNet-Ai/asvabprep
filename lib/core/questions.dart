@@ -17,22 +17,22 @@ class Q {
 
 const _coreBank = <Q>[
   Q('Arithmetic', 'A recruit buys 3 packs of socks at \$4.50 each. Total cost?',
-      ['\$13.50', '\$4.50', '\$9.00', '\$40.50'],
+      ['\$13.50', '\$40.50', '\$4.50', '\$9.00'],
       0, '3 packs x \$4.50 each = \$13.50 total. \$4.50 is one pack, '
           '\$9.00 is two, and \$40.50 is the total multiplied by the count a '
           'second time.'),
   Q('Arithmetic', 'A 240-mile trip takes 4 hours. Average speed?',
-      ['60 mph', '240 mph', '480 mph', '960 mph'],
+      ['60 mph', '480 mph', '240 mph', '960 mph'],
       0, 'Speed = distance / time: 240 miles / 4 hours = 60 mph. 240 is the '
           'distance read as a speed, 480 doubles it, and 960 multiplies the '
           'distance by the hours instead of dividing.'),
   Q('Arithmetic', 'If 5 workers finish a job in 12 days, how long for 6 workers (same rate)?',
-      ['10 days', '5 days', '6 days', '72 days'],
+      ['10 days', '72 days', '5 days', '6 days'],
       0, 'Work = 5 x 12 = 60 worker-days; 60 / 6 = 10 days. 5 is the number of '
           'workers, 6 is half the time as if the crew had doubled rather than grown by one, and 72 adds '
           'the crew sizes together instead of dividing the work.'),
   Q('Arithmetic', 'A tank holds 80 liters. It is 3/8 full. How many liters?',
-      ['30', '24', '20', '15'],
+      ['30', '20', '24', '15'],
       0, '80 liters x 3/8 = 30 liters in the tank. 24 is 80 x 3/10, 20 is a '
           'quarter of the tank, and 15 is 80 x 3/16: each one divides by the '
           'wrong denominator.'),
