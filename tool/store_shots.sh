@@ -304,8 +304,15 @@ ensure_app() {
   done
   return 1
 }
+# shot <name> [needed text] [soft]
+# soft marks a candidate frame: one of several answers that could stand for the
+# same screen. A candidate the money gate refuses is dropped, not fatal, because
+# the set needs one answered frame and not this particular one - run 51481074929
+# was green everywhere except a single candidate whose explanation contained
+# "% off", which is a percentage in a question, not a claim the app makes. The
+# coverage check below still fails the run if no answered frame survives.
 shot() {
-  local name="$1" need="${2:-}" sd
+  local name="$1" need="${2:-}" soft="${3:-}" sd
   ensure_app || { echo "::error::$name: app not foreground"; BAD=$((BAD+1)); }
   dump_ui
   if [ -n "$need" ] && ! grep -q -F -- "$need" "$OUT/ui.xml"; then
@@ -326,8 +333,12 @@ shot() {
     "per week" "per month" "per year" "% off" "Save 50" "Save 40" "limited offer" \
     "Pro is active" "Pro مفعّل" "مجان" "gratis" "Gratis" "GRATIS" "سعر" "اشترك" "RoidNet"; do
     if grep -q -F -- "$bad" "$OUT/ui.xml"; then
-      echo "::error::$name: screen text contains banned '$bad'"
       cp "$OUT/ui.xml" "$OUT/rejected/BANNED_$name.xml" 2>/dev/null
+      if [ -n "$soft" ]; then
+        echo "  $name: dropped, the screen carries '$bad'"
+        return 1
+      fi
+      echo "::error::$name: screen text contains banned '$bad'"
       BAD=$((BAD+1)); return 1
     fi
   done
@@ -542,7 +553,7 @@ for LANG in $(printf '%s' "$LANGS" | tr ',' ' '); do
       if need_any "$SCORE"; then break; fi
       tap_clickable 0.28 0 || true; sleep 1
       if need_any "$ANSWERED"; then
-        shot "${TAG}_21_answered_$i" || true
+        shot "${TAG}_21_answered_$i" "" soft || true
         adb shell input swipe 500 1500 500 1200 300; sleep 1
         tap_any "$NEXT|$FINISH" || true; sleep 2
       else
@@ -551,7 +562,7 @@ for LANG in $(printf '%s' "$LANGS" | tr ',' ' '); do
         # empty in a log that otherwise looks clean.
         tap_clickable 0.28 0 || true; sleep 2
         if need_any "$ANSWERED"; then
-          shot "${TAG}_21_answered_$i" || true
+          shot "${TAG}_21_answered_$i" "" soft || true
           adb shell input swipe 500 1500 500 1200 300; sleep 1
           tap_any "$NEXT|$FINISH" || true; sleep 2
         else
