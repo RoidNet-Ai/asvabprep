@@ -28,15 +28,28 @@ GOLD = (193, 154, 61)
 CREAM = (244, 241, 230)
 BEZEL = (8, 18, 32)
 
-# (capture, headline, locale). The copy is what the app does, in the app's words.
+# (capture, headline, locale, lang). The copy is what the app does, in the app's
+# words. No frame states that anything is free: the copy gate refuses that word in
+# art, and its own docstring records why - Apple rejected pinkwallpaper under 2.3.7
+# for screenshots that said "Free". The free tier is described in the listing, where
+# a number can be checked against the app.
+#
+# The Arabic follows the register the fleet's other Arabic sets use
+# (budgetplanner): short, two lines, second person, no exclamation marks - not a
+# word-for-word translation of the English.
 FRAMES = [
-    ("en_home", "Your mission: pass\nthe ASVAB", "en-US"),
-    ("en_other0", "9 stations. One\nclear route.", "en-US"),
-    ("en_question", "Tap a station,\nsee its questions", "en-US"),
-    ("en_question2", "Tap a free question\nto open it", "en-US"),
-    ("en_answer", "Every answer\nexplained, free", "en-US"),
-    ("en_other1", "Your route to\nenlistment", "en-US"),
-    ("en_question3", "1104 questions\nacross 9 sections", "en-US"),
+    ("en_home", "Your mission: pass\nthe ASVAB", "en-US", "en"),
+    ("en_other0", "9 stations. One\nclear route.", "en-US", "en"),
+    ("en_question", "Tap a station,\nsee its questions", "en-US", "en"),
+    ("en_question2", "Tap a question\nto open it", "en-US", "en"),
+    ("en_answer", "Every answer\nexplained", "en-US", "en"),
+    ("en_other1", "Your route to\nenlistment", "en-US", "en"),
+    ("en_question3", "1104 questions\nacross 9 sections", "en-US", "en"),
+    ("ar_home", "مهمتك: اجتياز\nاختبار ASVAB", "ar", "ar"),
+    ("ar_home", "9 محطات. طريق\nواحد واضح.", "ar", "ar"),
+    ("ar_question", "اختر محطة\nواعرض أسئلتها", "ar", "ar"),
+    ("ar_question", "افتح سؤالًا\nبلمسة", "ar", "ar"),
+    ("ar_answer", "كل إجابة\nمشروحة", "ar", "ar"),
 ]
 
 
@@ -59,13 +72,20 @@ def mark(d):
         d.line([(cx - 70, top), (cx, top + 40), (cx + 70, top)], fill=GOLD, width=16, joint="curve")
 
 
-def wrap(draw, text, font, max_w):
+RTL = dict(direction="rtl", language="ar")
+
+
+def draw_line(d, x, y, text, font, fill, rtl):
+    d.text((x, y), text, font=font, fill=fill, **(RTL if rtl else {}))
+
+
+def wrap(draw, text, font, max_w, rtl=False):
     lines = []
     for para in text.split("\n"):
         words, cur = para.split(), ""
         for w in words:
             t = (cur + " " + w).strip()
-            if draw.textlength(t, font=font) <= max_w or not cur:
+            if draw.textlength(t, font=font, **(RTL if rtl else {})) <= max_w or not cur:
                 cur = t
             else:
                 lines.append(cur)
@@ -75,16 +95,17 @@ def wrap(draw, text, font, max_w):
     return lines
 
 
-def frame(capture, headline, out_path):
+def frame(capture, headline, out_path, lang="en"):
     im = background()
     d = ImageDraw.Draw(im)
     mark(d)
+    rtl = lang == "ar"
     f = ImageFont.truetype(FONT_BOLD, 88)
-    lines = wrap(d, headline, f, W - 140)
+    lines = wrap(d, headline, f, W - 140, rtl=rtl)
     y = 200
     for ln in lines:
-        w = d.textlength(ln, font=f)
-        d.text(((W - w) / 2, y), ln, font=f, fill=CREAM)
+        w = d.textlength(ln, font=f, **(RTL if rtl else {}))
+        draw_line(d, (W - w) / 2, y, ln, f, CREAM, rtl)
         y += 104
 
     shot = Image.open(os.path.join(CAPTURES, capture + ".png")).convert("RGB")
@@ -105,12 +126,14 @@ def frame(capture, headline, out_path):
 
 def main():
     made = {}
-    for i, (capture, headline, locale) in enumerate(FRAMES, 1):
+    seen = {}
+    for capture, headline, locale, lang in FRAMES:
+        seen[locale] = seen.get(locale, 0) + 1
         out_dir = os.path.join(ROOT, "fastlane", "metadata", "android", locale, "images", "phoneScreenshots")
         os.makedirs(out_dir, exist_ok=True)
-        out = os.path.join(out_dir, "%02d.png" % i)
-        frame(capture, headline, out)
-        made[locale] = made.get(locale, 0) + 1
+        out = os.path.join(out_dir, "%02d.png" % seen[locale])
+        frame(capture, headline, out, lang)
+        made[locale] = seen[locale]
     for locale, n in made.items():
         print("store frames: %s %d" % (locale, n))
 
