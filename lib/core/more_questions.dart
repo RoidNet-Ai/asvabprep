@@ -10,6 +10,7 @@
 // - Paragraph items mix main idea, detail, inference and purpose.
 // - Shop Information is a new ninth section; Assembling Objects needs
 //   figure items and stays excluded, stated honestly in the listing.
+import 'numeric_question.dart';
 import 'questions.dart';
 import 'stem_hash.dart';
 
@@ -463,81 +464,6 @@ const _shopFacts = <(String, String)>[
 /// is right and the same stem always produces the same order. Emitting them in
 /// a fixed order and shuffling afterwards is what let the correct value be
 /// found as "the second smallest" for a month.
-Q _numQ(
-  String domain,
-  String stem,
-  num answer,
-  num step,
-  String unit,
-  String why, {
-  String Function(String)? wrap,
-}) {
-  String f(num v) =>
-      v == v.roundToDouble() ? '${v.toInt()}$unit' : '$v$unit';
-  // The wrong values are not a ladder around the answer. A ladder
-  // (answer, answer+step, answer-step, answer+2*step) always leaves the answer
-  // as the second smallest number on screen, which is as good as printing it,
-  // and shuffling that set only hides which slot it sits in.
-  //
-  // Instead the number of distractors below the answer is drawn first, 0 to 3,
-  // so the answer lands in each of the four value ranks equally often. The
-  // distractors are wrong-operation results and offsets on both sides, deep
-  // enough on the low side that a small answer still has three values under it.
-  final below = <num>[
-    answer - step,
-    answer - 2 * step,
-    answer - step * 3,
-    answer ~/ 2,
-    answer * 0.5,
-    answer * 0.75,
-    answer * 0.25,
-    answer - 10,
-    answer - 1,
-  ];
-  final above = <num>[
-    answer + step,
-    answer + 2 * step,
-    answer + step * 3,
-    answer * 2,
-    answer + 10,
-    answer + 1,
-  ];
-  final picked = <num>[];
-  final seen = <String>{f(answer)};
-  void takeFrom(List<num> from, int howMany) {
-    for (final i in seededOrder('$stem#${from.length}', from.length)) {
-      if (picked.length >= 3 || howMany <= 0) return;
-      final v = from[i];
-      if (v <= 0 && answer > 0) continue;
-      final key = f(v);
-      if (seen.contains(key)) continue;
-      seen.add(key);
-      picked.add(v);
-      howMany--;
-    }
-  }
-
-  takeFrom(below, seededOrder(stem, 4).first);
-  takeFrom(above, 3 - picked.length);
-  takeFrom(below, 3 - picked.length);
-  takeFrom(above, 3 - picked.length);
-  var bump = 3;
-  while (picked.length < 3) {
-    final v = answer + step * bump;
-    if (!seen.contains(f(v)) && (v > 0 || answer <= 0)) {
-      seen.add(f(v));
-      picked.add(v);
-    }
-    bump++;
-  }
-  final values = <num>[answer, ...picked];
-  final order = seededOrder('$stem#values', values.length);
-  final choices = [
-    for (final i in order) wrap == null ? f(values[i]) : wrap(f(values[i])),
-  ];
-  return Q(domain, stem, choices, order.indexOf(0), why);
-}
-
 /// Computed Arithmetic Reasoning word problems (9 families x 10).
 List<Q> _arith2() {
   final out = <Q>[];
@@ -551,7 +477,7 @@ List<Q> _arith2() {
     final count = 6 + i * 2;
     final price = 7 + i * 3;
     final total = count * price;
-    out.add(_numQ(
+    out.add(numQ(
       'Arithmetic',
       'A team buys $count ${items[i]} at \$$price each. What is the total cost?',
       total, price, '',
@@ -563,7 +489,7 @@ List<Q> _arith2() {
     final base = 80 + i * 40;
     final pct = 10 + (i % 4) * 5;
     final sale = base - base * pct ~/ 100;
-    out.add(_numQ(
+    out.add(numQ(
       'Arithmetic',
       'A jacket priced at \$$base is $pct% off. What is the sale price?',
       sale, base * pct ~/ 100, '',
@@ -576,7 +502,7 @@ List<Q> _arith2() {
     final bill = 50 + i * 25;
     final taxPct = 4 + (i % 3) * 2;
     final tax = bill * taxPct ~/ 100;
-    out.add(_numQ(
+    out.add(numQ(
       'Arithmetic',
       'A repair bill is \$$bill before $taxPct% tax. What is the total with tax?',
       bill + tax, tax, '',
@@ -588,7 +514,7 @@ List<Q> _arith2() {
     final speed = 30 + i * 5;
     final hours = 2 + (i % 5);
     final miles = speed * hours;
-    out.add(_numQ(
+    out.add(numQ(
       'Arithmetic',
       'A convoy drives $miles miles at $speed mph. How many hours does the trip take?',
       hours, 1, ' hours',
@@ -602,7 +528,7 @@ List<Q> _arith2() {
     final fewer = workers - 2;
     final needDays = work ~/ fewer;
     if (work % fewer == 0) {
-      out.add(_numQ(
+      out.add(numQ(
         'Arithmetic',
         '$workers workers finish a job in $days days. At the same rate, how long do $fewer workers need?',
         needDays, 2, ' days',
@@ -611,7 +537,7 @@ List<Q> _arith2() {
           'not fewer.',
       ));
     } else {
-      out.add(_numQ(
+      out.add(numQ(
         'Arithmetic',
         'A crew of $workers paints $work rooms in $days days, each worker painting at the same rate. How many rooms does one worker paint per day?',
         work ~/ (workers * days), 1, ' rooms',
@@ -624,7 +550,7 @@ List<Q> _arith2() {
     final r2 = r1 + 3;
     final part = 15 + i * 5;
     final sum = (r1 + r2) * part;
-    out.add(_numQ(
+    out.add(numQ(
       'Arithmetic',
       'Two units split \$$sum in the ratio $r1:$r2. How much does the larger unit get?',
       r2 * part, part, '',
@@ -638,7 +564,7 @@ List<Q> _arith2() {
     final b = 76 + i;
     final target = 80;
     final need = target * 3 - a - b;
-    out.add(_numQ(
+    out.add(numQ(
       'Arithmetic',
       'Scores of $a and $b are recorded. What third score gives an average of $target?',
       need, 4, '',
@@ -650,7 +576,7 @@ List<Q> _arith2() {
     final start = 400 + i * 200;
     final grow = 5 + (i % 4) * 5;
     final grown = start + start * grow ~/ 100;
-    out.add(_numQ(
+    out.add(numQ(
       'Arithmetic',
       'A town of $start people grows by $grow%. What is the new population?',
       grown, start * grow ~/ 100, '',
@@ -661,7 +587,7 @@ List<Q> _arith2() {
     final mpg = 20 + (i % 5) * 5;
     final gallons = 6 + i;
     final trip = mpg * gallons;
-    out.add(_numQ(
+    out.add(numQ(
       'Arithmetic',
       'A truck uses 1 gallon every $mpg miles. How many gallons does a $trip-mile trip need?',
       gallons, 2, ' gallons',
@@ -782,7 +708,7 @@ List<Q> _electronicsComputed() {
     final amps = 2 + i;
     final ohms = 3 + (i % 5) * 2;
     final volts = amps * ohms;
-    out.add(_numQ(
+    out.add(numQ(
       'Electronics',
       'A $volts V source drives a $ohms ohm resistor. What current flows?',
       amps, 1, ' A',
@@ -792,7 +718,7 @@ List<Q> _electronicsComputed() {
     final v2 = 6 + i * 3;
     final a2 = 2 + (i % 4);
     final watts = v2 * a2;
-    out.add(_numQ(
+    out.add(numQ(
       'Electronics',
       'A device runs at $v2 V and draws $a2 A. How much power does it use?',
       watts, v2, ' W',
@@ -809,7 +735,7 @@ List<Q> _mechanicalComputed() {
   for (var i = 0; i < 4; i++) {
     final force = 20 + i * 10;
     final arm = 2 + i;
-    out.add(_numQ(
+    out.add(numQ(
       'Mechanical',
       'A force of $force N is applied $arm m from a pivot. What torque results?',
       force * arm, force, ' N-m',
@@ -819,7 +745,7 @@ List<Q> _mechanicalComputed() {
     final teethA = 12 + i * 4;
     final teethB = teethA * 2;
     final rpmA = 200 + i * 50;
-    out.add(_numQ(
+    out.add(numQ(
       'Mechanical',
       'A $teethA-tooth gear turning at $rpmA rpm drives a $teethB-tooth gear. How fast does the large gear turn?',
       rpmA ~/ 2, 25, ' rpm',
@@ -828,7 +754,7 @@ List<Q> _mechanicalComputed() {
     ));
     final load = 400 + i * 200;
     final area = 4 + i * 2;
-    out.add(_numQ(
+    out.add(numQ(
       'Mechanical',
       'A load of $load N rests on an area of $area square meters. What pressure does it apply?',
       load ~/ area, 10, ' Pa',
@@ -837,7 +763,7 @@ List<Q> _mechanicalComputed() {
     ));
     final push = 30 + i * 15;
     final dist = 4 + i * 2;
-    out.add(_numQ(
+    out.add(numQ(
       'Mechanical',
       'You push with $push N of force over $dist m. How much work do you do?',
       push * dist, push, ' J',

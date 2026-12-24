@@ -4,6 +4,7 @@
 // wrong choice is a real term with a different meaning, and the
 // explanation restates the fact in plain words. Arithmetic and Math
 // items are computed, so the key and the explanation always agree.
+import 'numeric_question.dart';
 import 'questions.dart';
 
 /// Builds "what does X mean / what is X" questions from a fact table.
@@ -268,38 +269,84 @@ List<Q> _paragraphQuestions() => [
     ];
 
 /// Computed arithmetic word problems with exact keys.
+/// Formats a value the way numQ does, so an explanation names what is on screen.
+String _fmt(num v, String unit, bool money) {
+  final s = v == v.roundToDouble() ? '${v.toInt()}' : '$v';
+  return money ? '\$$s' : '$s$unit';
+}
+
+/// Why one drawn wrong value is wrong, in terms of the answer and the step.
+String _wrongLabel(num v, num answer, num step, String unit,
+    {bool money = false}) {
+  final f = _fmt(v, unit, money);
+  if (v == answer + step) return '$f is one step over the answer';
+  if (v == answer - step) return '$f is one step short of the answer';
+  if (v == answer + 2 * step) return '$f is two steps over the answer';
+  if (v == answer - 2 * step) return '$f is two steps short of the answer';
+  if (v == answer + 3 * step) return '$f is three steps over the answer';
+  if (v == answer - 3 * step) return '$f is three steps short of the answer';
+  if (v == answer * 2) return '$f doubles the answer';
+  if (v == answer / 2) return '$f halves the answer';
+  if (v == answer / 4) return '$f is a quarter of the answer';
+  if (v == answer * 0.75) return '$f is three quarters of the answer';
+  if (v == answer + 10) return '$f is ten over';
+  if (v == answer - 10) return '$f is ten short';
+  if (v == answer + 1) return '$f is one over';
+  if (v == answer - 1) return '$f is one short';
+  return '$f is not what the operation gives';
+}
+
+String _names(List<num> wrong, num answer, num step, String unit,
+        {bool money = false}) =>
+    wrong.map((v) => _wrongLabel(v, answer, step, unit, money: money)).join(', ');
+
 List<Q> _computedArithmetic() {
   final out = <Q>[];
   for (var i = 0; i < 10; i++) {
     final price = 6 + i * 3;
     final count = 4 + i;
     final total = price * count;
-    out.add(Q(
-        'Arithmetic',
-        'A unit buys $count radios at \$$price each. What is the total cost?',
-        ['\$$total', '\$${total + price}', '\$${total - price}', '\$${total + 10}'],
-        0,
-        '$count radios x \$$price each = \$$total. The other choices are one radio too many or too few.'));
+    out.add(numQ(
+      'Arithmetic',
+      'A unit buys $count radios at \$$price each. What is the total cost?',
+      total,
+      price,
+      '',
+      '',
+      wrap: (v) => '\$$v',
+      explain: (a, w) =>
+          '$count radios x \$$price each = ${_fmt(a, '', true)}. '
+          '${_names(w, a, price, '', money: true)}.',
+    ));
     final miles = 120 + i * 40;
     final hours = 2 + (i % 4);
     final speed = miles ~/ hours;
     if (miles % hours == 0) {
-      out.add(Q(
-          'Arithmetic',
-          'A truck drives $miles miles in $hours hours. What is its average speed?',
-          ['$speed mph', '${speed + 5} mph', '${speed - 5} mph', '${speed + 10} mph'],
-          0,
-          'Speed = distance / time = $miles / $hours = $speed mph. Check: $speed x $hours = $miles miles.'));
+      out.add(numQ(
+        'Arithmetic',
+        'A truck drives $miles miles in $hours hours. What is its average speed?',
+        speed,
+        5,
+        ' mph',
+        '',
+        explain: (a, w) =>
+            'Speed = distance / time = $miles / $hours = ${_fmt(a, ' mph', false)}. '
+            '${_names(w, a, 5, ' mph')}.',
+      ));
     }
     final pct = 10 + i * 5;
     final base = 200;
     final part = base * pct ~/ 100;
-    out.add(Q(
-        'Arithmetic',
-        'What is $pct% of $base?',
-        ['$part', '${part + 10}', '${part - 10}', '${part + 20}'],
-        0,
-        '$pct% of $base = $base x ${pct / 100} = $part. Percent means parts per hundred.'));
+    out.add(numQ(
+      'Arithmetic',
+      'What is $pct% of $base?',
+      part,
+      10,
+      '',
+      '',
+      explain: (a, w) => '$pct% of $base = $base x ${pct / 100} = '
+          '${_fmt(a, '', false)}. ${_names(w, a, 10, '')}.',
+    ));
   }
   return out;
 }
