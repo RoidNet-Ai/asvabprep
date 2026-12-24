@@ -512,10 +512,10 @@ List<Q> _arith2() {
     ));
     // 4. Time from distance and speed.
     final speed = 30 + i * 5;
-    // The answer starts at 3 hours, not 2: with a step of one hour, an answer of
-    // 2 leaves no room for three wrong values below it, so the rank could not
-    // spread however the pool was drawn.
-    final hours = 3 + (i % 5);
+    // The answer still starts at 2 hours. Raising it would change the text under
+    // a bank index, and answered history is stored by index, so the fix is to
+    // give the pool fractional values below a small answer instead.
+    final hours = 2 + (i % 5);
     final miles = speed * hours;
     out.add(labelledQ(
       'Arithmetic',
@@ -526,7 +526,8 @@ List<Q> _arith2() {
         (speed, '$speed is the speed, not the hours.'),
         (hours * 2, '${hours * 2} hours doubles the answer.'),
         (hours - 1, '${hours - 1} hours is one hour short.'),
-        (hours - 2, '${hours - 2} hours is two hours short.'),
+        (hours * 0.5, '${hours * 0.5} hours is half the answer.'),
+        (hours - 0.5, '${hours - 0.5} hours is half an hour short.'),
         (hours + 1, '${hours + 1} hours is one hour over.'),
       ],
       ' hours',
