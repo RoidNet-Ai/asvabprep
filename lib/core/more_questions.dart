@@ -1008,9 +1008,47 @@ List<Q> _paragraphs2() {
   ];
 }
 
+/// Ratio shares, drawn from a pool instead of typed out one by one.
+///
+/// These eight items used to be hand-written, and in every one of them the first
+/// squad's share sat second smallest of the four numbers on screen, because the
+/// wrong values were always the other squad's share, one part, or the whole
+/// delivery: values that fall on the same side of the answer every time. The pool
+/// below carries wrong values on both sides, and the draw decides how many fall
+/// below, so the answer's rank moves with the stem instead of with the family.
+List<Q> _ratioShare() {
+  final out = <Q>[];
+  for (var i = 0; i < 8; i++) {
+    final a = 2 + (i % 4);
+    final b = a + 1 + (i % 3);
+    final unit = 2 + (i % 5);
+    final total = (a + b) * unit;
+    final answer = a * unit;
+    out.add(labelledQ(
+      'Arithmetic',
+      'Two squads share $total supply kits in the ratio $a:$b. '
+          'How many kits does the first squad get?',
+      answer,
+      [
+        (b * unit, '${b * unit} is the second squad\'s share.'),
+        (unit, '$unit is one part, not the first squad\'s share.'),
+        (total, '$total is the whole delivery, left undivided.'),
+        (answer + unit, '${answer + unit} gives the first squad one part too many.'),
+        (answer - unit, '${answer - unit} gives it one part too few.'),
+        (a + b, '${a + b} adds the two ratio terms and stops there.'),
+      ],
+      '',
+      lead: 'Total parts = $a + $b = ${a + b}; one part = $total / ${a + b} = '
+          '$unit; first squad = $a x $unit = $answer.',
+    ));
+  }
+  return out;
+}
+
 /// Every question in this expansion, grouped by section.
 final List<Q> moreBank = [
   ..._arith2(),
+  ..._ratioShare(),
   ..._math2(),
   ..._wordContext(),
   ..._facts('Word knowledge', _wordFacts2, '{term} most nearly means:'),
