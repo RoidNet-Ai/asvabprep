@@ -1125,11 +1125,44 @@ List<Q> _damagedCrates() {
   return out;
 }
 
+/// Rectangle perimeters, drawn from a pool instead of typed out one by one.
+///
+/// The six hand-written items offered the perimeter beside area values and other
+/// larger numbers, which left the perimeter the smallest number on screen in every
+/// one of them. The pool below carries values on both sides of it.
+List<Q> _rectanglePerimeter() {
+  final out = <Q>[];
+  const things = ['a rectangular lot', 'a rectangular room', 'a rectangular field',
+                  'a rectangular yard', 'a rectangular deck', 'a rectangular garden'];
+  for (var i = 0; i < 6; i++) {
+    final l = 12 + i * 4;
+    final w = 5 + i * 3;
+    final p = 2 * (l + w);
+    out.add(labelledQ(
+      'Math',
+      'What is the perimeter, in feet, of ${things[i]} $l ft long and $w ft wide?',
+      p,
+      [
+        (l * w, '${l * w} is the area, not the perimeter.'),
+        (l + w, '${l + w} is half the perimeter.'),
+        (2 * l + w, '${2 * l + w} doubles only one of the sides.'),
+        (p + 2, '${p + 2} is two feet over.'),
+        (p - 2, '${p - 2} is two feet short.'),
+        (2 * (l - w), '${2 * (l - w)} doubles the difference between the sides.'),
+      ],
+      '',
+      lead: 'Perimeter = 2 x ($l + $w) = 2 x ${l + w} = $p.',
+    ));
+  }
+  return out;
+}
+
 final List<Q> moreBank = [
   ..._arith2(),
   ..._solveForX(),
   ..._ratioShare(),
   ..._damagedCrates(),
+  ..._rectanglePerimeter(),
   ..._math2(),
   ..._wordContext(),
   ..._facts('Word knowledge', _wordFacts2, '{term} most nearly means:'),
