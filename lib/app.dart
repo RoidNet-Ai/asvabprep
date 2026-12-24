@@ -38,12 +38,14 @@ ThemeData _theme(Brightness brightness) {
     colorScheme: scheme,
     scaffoldBackgroundColor: dark ? MissionColors.navy : MissionColors.paper,
     fontFamily: 'Almarai',
+    fontFamilyFallback: const ['DejaVuSans'],
     appBarTheme: const AppBarTheme(
       backgroundColor: MissionColors.navy,
       foregroundColor: MissionColors.paper,
       elevation: 0,
       titleTextStyle: TextStyle(
         fontFamily: 'Almarai',
+        fontFamilyFallback: const ['DejaVuSans'],
         color: MissionColors.paper,
         fontSize: 21,
         fontWeight: FontWeight.w900,
@@ -62,7 +64,12 @@ ThemeData _theme(Brightness brightness) {
         backgroundColor: const WidgetStatePropertyAll(MissionColors.oliveDark),
         foregroundColor: const WidgetStatePropertyAll(Colors.white),
         textStyle: const WidgetStatePropertyAll(
-          TextStyle(fontFamily: 'Almarai', fontSize: 17, fontWeight: FontWeight.bold),
+          TextStyle(
+            fontFamily: 'Almarai',
+            fontFamilyFallback: const ['DejaVuSans'],
+            fontSize: 17,
+            fontWeight: FontWeight.bold,
+          ),
         ),
         padding: const WidgetStatePropertyAll(
           EdgeInsets.symmetric(horizontal: 18, vertical: 14),

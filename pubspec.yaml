@@ -43,6 +43,14 @@ flutter:
           weight: 400
         - asset: assets/fonts/Almarai-Bold.ttf
           weight: 700
+    # Almarai carries Arabic and Latin but not the Turkish dotless i, s-cedilla
+    # or g-breve, so the Turkish settings copy drew empty boxes. DejaVu Sans
+    # carries them, and the maths notation the fleet's exam banks are written in
+    # (arrows, square root, sub/superscripts, set symbols) that no text face in
+    # the kit covers.
+    - family: DejaVuSans
+      fonts:
+        - asset: assets/fonts/DejaVuSans.ttf
 
 flutter_launcher_icons:
   android: true
