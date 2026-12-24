@@ -13,6 +13,7 @@ import 'dart:io';
 import '../lib/core/questions.dart';
 
 void main() {
+  final _leadingNumber = RegExp(r'^\$?\s*(-?\d+(?:\.\d+)?)');
   final numRe = RegExp(r'-?\d+(?:\.\d+)?');
   final ranks = [0, 0, 0, 0];
   final slots = [0, 0, 0, 0];
@@ -25,12 +26,15 @@ void main() {
     final vals = <double>[];
     var ok = true;
     for (final c in q.choices) {
-      final m = numRe.firstMatch(c);
+      // Only a choice that starts with a number is a value; a text answer like
+      // "x = 3 and x = 4" has no numeric rank, and counting its first number
+      // would be measuring the wrong thing.
+      final m = _leadingNumber.firstMatch(c.trim());
       if (m == null) {
         ok = false;
         break;
       }
-      vals.add(double.parse(m.group(0)!));
+      vals.add(double.parse(m.group(1)!));
     }
     if (!ok) {
       skipped++;

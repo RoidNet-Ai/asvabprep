@@ -127,3 +127,19 @@ ignore it. So the wording stays part of the family key, and the instrument is a 
 rather than a ceiling: it catches the family that is one sentence with ten numbers,
 which is how every ladder in this bank was built. Anything with rotating wording has
 to be looked at by hand, which is why this page keeps a worklist.
+
+## Text answers have no rank, and that is not an escape
+
+The quadratic family answers in text ("x = 3 and x = 4"), and the rank instrument used
+to read the first number in each choice, which made a question with no numeric rank look
+like a numeric one. The tools now count a choice as a value only when it *starts* with
+one, so "3 hours" is a value and "x = 3 and x = 4" is not. That took the measured
+population from 403 questions to 367 and left zero families at a single rank.
+
+What replaces the rank for a text family is the slot. The quadratic items used to offer
+the roots, the roots with both signs flipped, the sum and the product, and zero beside
+the sum, always in that order: the answer was the first choice every time. The wrong
+pairs now come from a pool of the mistakes the question invites - both signs flipped, the
+sum and the product, one root nudged, zero beside the sum - and which three appear, and
+where the right pair sits, are drawn from the stem. A text family is done when its
+answer's position moves, not when a rank spreads.

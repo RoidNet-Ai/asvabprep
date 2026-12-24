@@ -813,15 +813,51 @@ List<Q> _math2() {
       '',
       lead: 'Slope = rise / run = ($y2 - $y1) / ($x2 - $x1) = $rise / $run = $k.',
     ));
-    // 7. Roots of a quadratic.
+    // 7. Roots of a quadratic. The four choices used to be the roots, the roots
+    //    with both signs flipped, the sum and the product, and zero beside the sum:
+    //    a fixed set in a fixed order, so the answer was the first choice and the
+    //    smallest first number every time. The wrong pairs come from a pool of the
+    //    mistakes this question invites, and which three appear, and where the right
+    //    pair sits, are both drawn from the stem.
     final r1 = 2 + (i % 6);
     final r2 = 3 + (i % 5);
-    out.add(Q('Math',
-        'What are the solutions of x^2 - ${r1 + r2}x + ${r1 * r2} = 0?',
-        ['x = $r1 and x = $r2', 'x = -$r1 and x = -$r2',
-         'x = ${r1 + r2} and x = ${r1 * r2}', 'x = 0 and x = ${r1 + r2}'], 0,
-        'Factor: (x - $r1)(x - $r2) = 0, because $r1 + $r2 = ${r1 + r2} '
-        'and $r1 x $r2 = ${r1 * r2}. So x = $r1 or x = $r2.'));
+    final sum = r1 + r2;
+    final prod = r1 * r2;
+    final rootPair = 'x = $r1 and x = $r2';
+    final quadPool = <(String, String)>[
+      ('x = -$r1 and x = -$r2',
+          'Both signs flipped: the factors are (x - $r1) and (x - $r2).'),
+      ('x = $sum and x = $prod',
+          '$sum and $prod are the sum and the product, not the roots.'),
+      // Nudge the smaller root up by one, or by two when the roots are adjacent:
+      // nudging onto the other root would offer a pair that contains a real root and
+      // tell the learner it does not work, which is a wrong distractor in the worst
+      // way - it is right.
+      ('x = ${r1 + 1 == r2 ? r1 + 2 : r1 + 1} and x = $r2',
+          '${r1 + 1 == r2 ? r1 + 2 : r1 + 1} does not make the expression zero.'),
+      ('x = $r1 and x = ${r2 + 1}',
+          '${r2 + 1} does not make the expression zero.'),
+      ('x = 0 and x = $sum', '0 is a root only when the constant term is 0.'),
+      ('x = $prod and x = 1', '$prod is the product of the roots, not one of them.'),
+      ('x = ${sum} and x = 0', '$sum is the sum of the roots, not one of them.'),
+    ];
+    final quadPicked = <(String, String)>[];
+    final quadSeen = <String>{rootPair};
+    for (final k in seededOrder('${'x^2 - ${sum}x + $prod'}#quad', quadPool.length)) {
+      if (quadPicked.length >= 3) break;
+      if (!quadSeen.add(quadPool[k].$1)) continue;
+      quadPicked.add(quadPool[k]);
+    }
+    final quadValues = [rootPair, for (final w in quadPicked) w.$1];
+    final quadOrder = seededOrder('${'x^2 - ${sum}x + $prod'}#quadorder', 4);
+    out.add(Q(
+        'Math',
+        'What are the solutions of x^2 - ${sum}x + $prod = 0?',
+        [for (final k in quadOrder) quadValues[k]],
+        quadOrder.indexOf(0),
+        'Factor: (x - $r1)(x - $r2) = 0, because $r1 + $r2 = $sum and '
+        '$r1 x $r2 = $prod. So x = $r1 or x = $r2. '
+        '${[for (final w in quadPicked) w.$2].join(' ')}'));
     // 8. Inequality.
     final m = 2 + (i % 4);
     final bound = 5 + i;

@@ -25,10 +25,13 @@ import '../lib/core/questions.dart';
 /// the pool treatment described in docs/generator-tells.md. Remove a line when its
 /// family is fixed; never add one without a reason that belongs in the same commit.
 const knownLadders = <String>{
-  'Math | What are the solutions of x^# - #x + # = #?',
+  // Empty on 24 December 2026: every family of four or more either draws its wrong
+  // values by rank or answers in text, which this check does not measure. Add a
+  // family here only with the reason it cannot be fixed yet, and remove it when it
+  // is; the check fails in both directions, so the list cannot rot.
 };
-
 void main() {
+  final _leadingNumber = RegExp(r'^\$?\s*(-?\d+(?:\.\d+)?)');
   final numRe = RegExp(r'-?\d+(?:\.\d+)?');
   final ranks = [0, 0, 0, 0];
   final fam = <String, List<int>>{};
@@ -39,12 +42,15 @@ void main() {
     final vals = <double>[];
     var ok = true;
     for (final c in q.choices) {
-      final m = numRe.firstMatch(c);
+      // A choice counts as a value only when it starts with one. "x = 3 and
+      // x = 4" is a text answer, and reading its first number as the value being
+      // compared would put a rank on a question that has no numeric rank.
+      final m = _leadingNumber.firstMatch(c.trim());
       if (m == null) {
         ok = false;
         break;
       }
-      vals.add(double.parse(m.group(0)!));
+      vals.add(double.parse(m.group(1)!));
     }
     if (!ok || vals.toSet().length < 4) continue;
     final sorted = [...vals]..sort();
