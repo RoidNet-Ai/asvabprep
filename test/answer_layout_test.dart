@@ -27,8 +27,8 @@ void main() {
     const locked = Q('Arithmetic', 'Which is true?', [
       'A number is even',
       'A number is odd',
-      'both',
-      'neither',
+      'both of the above',
+      'none of the above',
     ], 2, 'Both can be true of different numbers.');
     expect(locked.choices.any(isLockedChoice), isTrue);
     final rnd = Random(3);
