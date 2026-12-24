@@ -6,7 +6,7 @@ import 'dart:io';
 import 'dart:typed_data';
 
 import 'package:asvabprep/app.dart';
-import 'package:asvabprep/core/answer_layout.dart';
+import 'package:asvabprep/core/bank_view.dart';
 import 'package:asvabprep/core/questions.dart';
 import 'package:asvabprep/core/state/app_state.dart';
 import 'package:flutter/services.dart';
@@ -22,11 +22,10 @@ import 'package:shared_preferences/shared_preferences.dart';
 /// the layout changed, so this finds the question by its stem and taps the
 /// choice the app itself marks correct.
 Finder _correctChoice() {
-  for (final q in bank) {
+  for (final q in bankView) {
     if (find.text(q.q).evaluate().isEmpty) continue;
-    final laid = q.laidOut();
     final f = find.ancestor(
-        of: find.text(laid.choices[laid.answer]),
+        of: find.text(q.choices[q.answer]),
         matching: find.byType(ElevatedButton));
     if (f.evaluate().isNotEmpty) return f.first;
   }
@@ -103,6 +102,10 @@ Future<void> _shot(WidgetTester tester, String name) async {
 }
 
 void main() {
+  // The frames must be reproducible: the app permutes the choices once per
+  // launch, so the harness pins the seed and the PNGs match run to run.
+  setUpAll(() => pinBankSeed(7));
+
   testWidgets('store frames: question and answer, en and ar', (tester) async {
     // real file IO must run outside the fake-async zone or it never completes
     await tester.runAsync(_loadFonts);

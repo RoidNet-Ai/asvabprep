@@ -5,7 +5,7 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/ads/fullscreen_ads.dart';
-import '../../core/answer_layout.dart';
+import '../../core/bank_view.dart';
 import '../../core/config/app_config.dart';
 import '../../core/questions.dart';
 import '../../core/state/app_state.dart';
@@ -71,7 +71,7 @@ class _QuizPageState extends ConsumerState<QuizPage> {
     final l = AppLocalizations.of(context)!;
     if (_i >= widget.args.indexes.length) return _result(l);
     final bankIndex = widget.args.indexes[_i];
-    final q = bank[bankIndex].laidOut();
+    final q = bankView[bankIndex];
     final scheme = Theme.of(context).colorScheme;
     return Scaffold(
       appBar: AppBar(

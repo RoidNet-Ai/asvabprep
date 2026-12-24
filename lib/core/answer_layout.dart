@@ -1,19 +1,23 @@
-/// Deterministic answer layout: the correct choice's slot comes from a hash of
-/// the question stem, never from the question's position in the bank.
+/// Answer layout: the choices of every question are permuted once per launch,
+/// so the correct choice's slot is a property of this run and of nothing a
+/// learner can read off the app.
 ///
-/// The first attempt at this used the bank index (`position % choices.length`).
-/// That made the distribution even and the answer perfectly predictable: the
-/// section list shows the question number, so "tap the letter that matches the
-/// question number" beat the app as completely as tapping B ever did. A hash of
-/// the stem keeps a question in the same slot every time it is shown and tells
-/// a learner nothing about which slot that is.
+/// Two earlier layouts failed here. The first put the answer at
+/// `bankIndex % choices.length`, which turned the section list's question number
+/// into a map to the answer. The second hashed the stem and *swapped* the answer
+/// into the hashed slot: even and stable, but a swap moves two choices and
+/// leaves the other two in authored order, so a pattern among the wrong values
+/// survives it and the swapped-in answer becomes the only value out of sequence.
+/// A full permutation moves every choice, so no authored order reaches a screen.
 ///
 /// "All of the above"-style choices are locked: they keep their authored slot
 /// (and stay correct when they are the answer).
 library;
 
+
+import 'dart:math';
+
 import 'questions.dart';
-import 'stem_hash.dart';
 
 /// True for choices that must keep their position, like
 /// "All of the above" or "None of the above".
@@ -42,24 +46,22 @@ bool isLockedChoice(String text) {
 }
 
 extension AnswerLayout on Q {
-  /// Returns this question with the correct choice moved to the slot chosen by
-  /// the stem hash (wrapping past locked slots). Wrong choices keep their
-  /// authored order, so the same question always shows the same layout and the
-  /// slot carries no information about where the question sits in the bank.
-  Q laidOut() {
+  /// Returns this question with its choices permuted by [rnd] and the answer
+  /// index remapped to follow. Locked-choice questions are returned unchanged.
+  Q permuted(Random rnd) {
     final n = choices.length;
-    if (n < 2 || isLockedChoice(choices[answer])) return this;
-    var target = stemHash(q) % n;
-    var guard = 0;
-    while (isLockedChoice(choices[target]) && guard < n) {
-      target = (target + 1) % n;
-      guard++;
-    }
-    if (target == answer) return this;
-    final c = List<String>.of(choices);
-    final tmp = c[target];
-    c[target] = c[answer];
-    c[answer] = tmp;
-    return Q(domain, q, c, target, why);
+    if (n < 2 || choices.any(isLockedChoice)) return this;
+    final order = List<int>.generate(n, (i) => i)..shuffle(rnd);
+    return Q(
+      domain,
+      q,
+      [for (final i in order) choices[i]],
+      order.indexOf(answer),
+      why,
+    );
   }
 }
+
+/// [src] with every question's choices permuted by [rnd].
+List<Q> permutedBank(List<Q> src, Random rnd) =>
+    [for (final q in src) q.permuted(rnd)];

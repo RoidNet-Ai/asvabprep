@@ -1,17 +1,28 @@
+import 'dart:math';
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:asvabprep/core/answer_layout.dart';
 import 'package:asvabprep/core/questions.dart';
 import 'package:asvabprep/core/stem_hash.dart';
 
 void main() {
-  test('layout keeps the correct choice correct and the choices intact', () {
+  test('a permutation keeps the correct choice correct and the set intact', () {
+    for (var seed = 1; seed <= 5; seed++) {
+      final rnd = Random(seed);
+      for (final q in bank) {
+        final laid = q.permuted(rnd);
+        expect(laid.choices[laid.answer], q.choices[q.answer], reason: q.q);
+        expect([...laid.choices]..sort(), [...q.choices]..sort(), reason: q.q);
+        expect(laid.why, q.why, reason: q.q);
+        expect(laid.choices.length, q.choices.length, reason: q.q);
+      }
+    }
+  });
+
+  test('locked choices keep their authored position', () {
+    final rnd = Random(3);
     for (final q in bank) {
-      final laid = q.laidOut();
-      expect(laid.choices[laid.answer], q.choices[q.answer], reason: q.q);
-      final a = [...laid.choices]..sort();
-      final b = [...q.choices]..sort();
-      expect(a, b, reason: q.q);
-      expect(laid.why, q.why);
+      final laid = q.permuted(rnd);
       for (var c = 0; c < q.choices.length; c++) {
         if (isLockedChoice(q.choices[c])) {
           expect(laid.choices[c], q.choices[c], reason: 'locked: ${q.q}');
@@ -20,38 +31,53 @@ void main() {
     }
   });
 
-  test('the same question always lands in the same slot', () {
+  test('the permutation moves every choice, not just the answer', () {
+    // The previous mechanism swapped the answer into a hashed slot and left the
+    // other choices in authored order, so a pattern among the wrong values
+    // survived it. A permutation must displace the wrong choices too: across
+    // two seeds the whole order has to differ for the overwhelming majority.
+    final a = Random(1), b = Random(2);
+    var same = 0, moved = 0;
     for (final q in bank) {
-      expect(q.laidOut().answer, q.laidOut().answer, reason: q.q);
-      expect(q.laidOut().choices, q.laidOut().choices, reason: q.q);
+      final x = q.permuted(a), y = q.permuted(b);
+      if (x.choices.length < 3) continue;
+      moved++;
+      if (x.choices.join('|') == y.choices.join('|')) same++;
     }
+    expect(moved, greaterThan(100));
+    expect(same / moved, lessThan(0.25),
+        reason: '$same of $moved questions showed the same order under two '
+            'seeds, which is what a swap leaves behind');
   });
 
   test('correct-answer slots are close to even', () {
     final counts = <int, int>{};
-    for (final q in bank) {
-      final laid = q.laidOut();
-      counts[laid.answer] = (counts[laid.answer] ?? 0) + 1;
+    final rnd = Random(11);
+    var total = 0;
+    for (var pass = 0; pass < 8; pass++) {
+      for (final q in bank) {
+        final laid = q.permuted(rnd);
+        counts[laid.answer] = (counts[laid.answer] ?? 0) + 1;
+        total++;
+      }
     }
     for (var slot = 0; slot < 4; slot++) {
-      final share = (counts[slot] ?? 0) / bank.length;
-      expect((share - 0.25).abs(), lessThanOrEqualTo(0.03),
-          reason: 'slot $slot holds ${(share * 100).toStringAsFixed(1)}% of '
-              '${bank.length} questions: $counts');
-      expect(share, lessThan(0.30), reason: 'slot $slot: $counts');
+      final share = (counts[slot] ?? 0) / total;
+      expect((share - 0.25).abs(), lessThanOrEqualTo(0.02),
+          reason: 'slot $slot holds ${(share * 100).toStringAsFixed(1)}%: '
+              '$counts');
     }
   });
 
   test('the slot is not a function of the question index', () {
-    // The index-mod-4 layout that shipped in November matched every question,
-    // which is what let a learner read the answer off the question number.
-    // A stem hash matches one question in four by chance.
+    final rnd = Random(13);
+    final laidBank = permutedBank(bank, rnd);
     var matches = 0;
-    for (var k = 0; k < bank.length; k++) {
-      if (bank[k].laidOut().answer == k % 4) matches++;
+    for (var k = 0; k < laidBank.length; k++) {
+      if (laidBank[k].answer == k % 4) matches++;
     }
     expect(matches, lessThan(bank.length * 0.35),
-        reason: '$matches of ${bank.length} questions answer at (index mod 4)');
+        reason: '$matches of ${bank.length} answer at (index mod 4)');
   });
 
   test('no stem or explanation names an option by letter or ordinal', () {
