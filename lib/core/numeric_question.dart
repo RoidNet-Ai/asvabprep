@@ -9,6 +9,68 @@ import 'stem_hash.dart';
 /// screen, which is as good as printing it, and shuffling that set only hides
 /// which slot it sits in.
 
+/// A wrong value together with the reason it is wrong.
+typedef WrongChoice = (num, String);
+
+String fmtValue(num v, String unit, {bool money = false}) {
+  final s = v == v.roundToDouble() ? '${v.toInt()}' : '$v';
+  return money ? '\$$s' : '$s$unit';
+}
+
+/// A question whose wrong values come from a labelled pool, drawn so that the
+/// answer's rank among the four values is spread instead of fixed.
+///
+/// Two tells have to be avoided at once. A fixed ladder leaves the answer at the
+/// same rank in every instance of a family, and a generic offset pool explains
+/// the wrong values badly, because "the answer plus ten" is not why a shop total
+/// is wrong. So the pool is written per family, each entry carrying the sentence
+/// that accounts for it, and only which three are used is drawn.
+Q labelledQ(
+  String domain,
+  String stem,
+  num answer,
+  List<WrongChoice> pool,
+  String unit, {
+  bool money = false,
+  String lead = '',
+  String Function(num)? format,
+}) {
+  final f = format ?? (num v) => fmtValue(v, unit, money: money);
+  final seen = <String>{f(answer)};
+  final below = <WrongChoice>[];
+  final above = <WrongChoice>[];
+  for (final w in pool) {
+    if (!seen.add(f(w.$1))) continue;
+    (w.$1 < answer ? below : above).add(w);
+  }
+  // The high bits of the hash, not the low ones: the shuffle's first draw is an
+  // xorshift output, whose low bits barely move between stems that differ by one
+  // digit, so the rank came out the same for whole families.
+  final wantBelow = (stemHash('$stem#rank') >> 8) & 3;
+  final picked = <WrongChoice>[];
+  for (final i in seededOrder('$stem#below', below.length)) {
+    if (picked.length >= wantBelow) break;
+    picked.add(below[i]);
+  }
+  for (final i in seededOrder('$stem#above', above.length)) {
+    if (picked.length >= 3) break;
+    picked.add(above[i]);
+  }
+  for (final i in seededOrder('$stem#fill', below.length)) {
+    if (picked.length >= 3) break;
+    if (picked.contains(below[i])) continue;
+    picked.add(below[i]);
+  }
+  final values = <num>[answer, for (final w in picked) w.$1];
+  final order = seededOrder('$stem#values', values.length);
+  final choices = [for (final i in order) f(values[i])];
+  final why = [
+    if (lead.isNotEmpty) lead,
+    for (final w in picked) w.$2,
+  ].join(' ');
+  return Q(domain, stem, choices, order.indexOf(0), why);
+}
+
 Q numQ(
   String domain,
   String stem,

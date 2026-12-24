@@ -306,46 +306,61 @@ List<Q> _computedArithmetic() {
     final price = 6 + i * 3;
     final count = 4 + i;
     final total = price * count;
-    out.add(numQ(
+    out.add(labelledQ(
       'Arithmetic',
       'A unit buys $count radios at \$$price each. What is the total cost?',
       total,
-      price,
+      [
+        (total + price, '\$${total + price} is one radio more.'),
+        (total - price, '\$${total - price} is one radio fewer.'),
+        (total * 2, '\$${total * 2} doubles the total.'),
+        (price, '\$$price is one radio, not all $count.'),
+        (count + price,
+            '\$${count + price} adds the count to the price instead of multiplying.'),
+        (total ~/ 2, '\$${total ~/ 2} is half the total.'),
+      ],
       '',
-      '',
-      wrap: (v) => '\$$v',
-      explain: (a, w) =>
-          '$count radios x \$$price each = ${_fmt(a, '', true)}. '
-          '${_names(w, a, price, '', money: true)}.',
+      money: true,
+      lead: '$count radios x \$$price each = \$$total.',
     ));
     final miles = 120 + i * 40;
     final hours = 2 + (i % 4);
     final speed = miles ~/ hours;
     if (miles % hours == 0) {
-      out.add(numQ(
+      out.add(labelledQ(
         'Arithmetic',
         'A truck drives $miles miles in $hours hours. What is its average speed?',
         speed,
-        5,
+        [
+          (speed + 5, '${speed + 5} mph is five over.'),
+          (speed - 5, '${speed - 5} mph is five short.'),
+          (speed * 2, '${speed * 2} mph doubles the answer.'),
+          (miles - hours, '${miles - hours} subtracts the hours from the distance.'),
+          (miles * hours, '${miles * hours} multiplies the distance by the hours.'),
+          (speed ~/ 2, '${speed ~/ 2} mph is half the answer.'),
+        ],
         ' mph',
-        '',
-        explain: (a, w) =>
-            'Speed = distance / time = $miles / $hours = ${_fmt(a, ' mph', false)}. '
-            '${_names(w, a, 5, ' mph')}.',
+        lead: 'Speed = distance / time = $miles / $hours = $speed mph.',
       ));
     }
     final pct = 10 + i * 5;
     final base = 200;
     final part = base * pct ~/ 100;
-    out.add(numQ(
+    out.add(labelledQ(
       'Arithmetic',
       'What is $pct% of $base?',
       part,
-      10,
+      [
+        (part + 10, '${part + 10} is ten over.'),
+        (part - 10, '${part - 10} is ten short.'),
+        (part * 2, '${part * 2} doubles the part.'),
+        (base, '$base is the whole amount, not the percentage.'),
+        (pct, '$pct is the rate, not the amount.'),
+        (part ~/ 2, '${part ~/ 2} is half the part.'),
+        (part - 5, '${part - 5} is five short.'),
+      ],
       '',
-      '',
-      explain: (a, w) => '$pct% of $base = $base x ${pct / 100} = '
-          '${_fmt(a, '', false)}. ${_names(w, a, 10, '')}.',
+      lead: '$pct% of $base = $base x ${pct / 100} = $part.',
     ));
   }
   return out;
@@ -359,17 +374,56 @@ List<Q> _computedMath() {
     final a = 2 + (i % 5);
     final b = 5 + i;
     final c = a * x + b;
-    out.add(Q('Math', 'Solve for x: ${a}x + $b = $c. What is x?',
-        ['x = $x', 'x = ${x + 1}', 'x = ${x - 1}', 'x = ${x + 2}'], 0,
-        'Subtract $b: ${a}x = ${c - b}, then divide by $a: x = $x. Check by putting $x back into the equation.'));
+    out.add(labelledQ(
+      'Math',
+      'Solve for x: ${a}x + $b = $c. What is x?',
+      x,
+      [
+        (x + 1, 'x = ${x + 1} gives ${a * (x + 1) + b}, not $c.'),
+        (x - 1, 'x = ${x - 1} gives ${a * (x - 1) + b}, not $c.'),
+        (x + 2, 'x = ${x + 2} gives ${a * (x + 2) + b}, not $c.'),
+        (x * 2, 'x = ${x * 2} gives ${a * (x * 2) + b}, not $c.'),
+        (c - b, 'x = ${c - b} stops before dividing by $a.'),
+        (x - 2, 'x = ${x - 2} gives ${a * (x - 2) + b}, not $c.'),
+        (x ~/ 2, 'x = ${x ~/ 2} gives ${a * (x ~/ 2) + b}, not $c.'),
+      ],
+      '',
+      lead: 'Subtract $b: ${a}x = ${c - b}, then divide by $a: x = $x.',
+      format: (v) => 'x = ${v == v.roundToDouble() ? v.toInt() : v}',
+    ));
     final side = 5 + i;
-    out.add(Q('Math', 'What is the area of a square with side $side?',
-        ['${side * side}', '${side * 4}', '${side * side + side}', '${side * 2}'],
-        0, 'Area of a square = side x side = $side x $side = ${side * side}. Perimeter would be 4 x $side instead.'));
+    out.add(labelledQ(
+      'Math',
+      'What is the area of a square with side $side?',
+      side * side,
+      [
+        (side * 4, '${side * 4} is the perimeter, not the area.'),
+        (side * 2, '${side * 2} is twice the side.'),
+        (side * side + side, '${side * side + side} is the area plus one side.'),
+        (side * side - side, '${side * side - side} is the area minus one side.'),
+        (side + side, '${side + side} adds two sides instead of multiplying them.'),
+        (side * side - side * 2, '${side * side - side * 2} is the area minus two sides.'),
+      ],
+      '',
+      lead: 'Area of a square = side x side = $side x $side = ${side * side}.',
+    ));
     final n = 6 + i * 2;
-    out.add(Q('Math', 'What is the square root of ${n * n}?',
-        ['$n', '${n + 2}', '${n - 2}', '${n * 2}'], 0,
-        '$n x $n = ${n * n}, so the square root is $n. The root undoes the squaring.'));
+    out.add(labelledQ(
+      'Math',
+      'What is the square root of ${n * n}?',
+      n,
+      [
+        (n + 2, '${n + 2} squares to ${(n + 2) * (n + 2)}, not ${n * n}.'),
+        (n - 2, '${n - 2} squares to ${(n - 2) * (n - 2)}, not ${n * n}.'),
+        (n + 1, '${n + 1} squares to ${(n + 1) * (n + 1)}, not ${n * n}.'),
+        (n * 2, '${n * 2} squares to ${n * n * 4}, not ${n * n}.'),
+        (n * n, '${n * n} is the square itself, not its root.'),
+        (n - 1, '${n - 1} squares to ${(n - 1) * (n - 1)}, not ${n * n}.'),
+        (n ~/ 2, '${n ~/ 2} squares to ${(n ~/ 2) * (n ~/ 2)}, not ${n * n}.'),
+      ],
+      '',
+      lead: '$n x $n = ${n * n}, so the square root is $n.',
+    ));
   }
   return out;
 }
