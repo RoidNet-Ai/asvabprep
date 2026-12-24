@@ -1300,8 +1300,73 @@ List<Q> _powers() {
   return out;
 }
 
+/// Rectangle area and circle area, drawn from pools instead of typed out.
+///
+/// Both families offered the answer with the perimeter and a doubled value beside
+/// it, which left the answer at one rank in every item. The pools carry the mistakes
+/// people make with these two formulas - using the perimeter instead of the area,
+/// forgetting to square the radius, using the diameter - on both sides of the answer.
+List<Q> _rectangleArea() {
+  final out = <Q>[];
+  const things = ['a rectangular field', 'a rectangular yard', 'a rectangular lot',
+                  'a rectangular floor', 'a rectangular court', 'a rectangular plot'];
+  for (var i = 0; i < 6; i++) {
+    final l = 14 + i * 5;
+    final w = 6 + i * 2;
+    final area = l * w;
+    out.add(labelledQ(
+      'Math',
+      'What is the area, in square feet, of ${things[i]} $l ft long and $w ft wide?',
+      area,
+      [
+        (2 * (l + w), '${2 * (l + w)} is the perimeter, not the area.'),
+        (l + w, '${l + w} adds the sides instead of multiplying them.'),
+        (area + l, '${area + l} is one length over.'),
+        (area - w, '${area - w} is one width short.'),
+        (l * w ~/ 2, '${l * w ~/ 2} is half the area.'),
+        (l * w * 2, '${l * w * 2} doubles the area.'),
+      ],
+      '',
+      lead: 'Area = length x width = $l x $w = $area.',
+    ));
+  }
+  return out;
+}
+
+List<Q> _circleArea() {
+  final out = <Q>[];
+  const asks = [
+    'A circle has a radius of #R#. What is its area divided by pi?',
+    'What is the area of a circle with radius #R#, divided by pi?',
+    'A circle of radius #R# has an area of how many pi?',
+    'Dividing the area of a circle of radius #R# by pi gives:',
+  ];
+  for (var i = 0; i < 4; i++) {
+    final r = 2 + i;
+    final area = r * r;
+    out.add(labelledQ(
+      'Math',
+      asks[i % asks.length].replaceAll('#R#', '$r'),
+      area,
+      [
+        (2 * r, '${2 * r} is the diameter, not the area over pi.'),
+        (r, '$r is the radius, not its square.'),
+        (area + r, '${area + r} is one radius over.'),
+        (area - r, '${area - r} is one radius short.'),
+        (4 * r * r, '${4 * r * r} uses the diameter squared, which is four times the area.'),
+        (area * 2, '${area * 2} doubles the area over pi.'),
+      ],
+      '',
+      lead: 'Area = pi x r^2, so area / pi = $r^2 = $area.',
+    ));
+  }
+  return out;
+}
+
 final List<Q> moreBank = [
   ..._arith2(),
+  ..._rectangleArea(),
+  ..._circleArea(),
   ..._powers(),
   ..._convoyTime(),
   ..._solveForX(),

@@ -27,10 +27,8 @@ import '../lib/core/questions.dart';
 const knownLadders = <String>{
   'Arithmetic | # workers finish a job in # days. At the same rate, how long do # workers need?',
   'Math | What are the solutions of x^# - #x + # = #?',
-  'Math | What is the area, in square feet, of a rectangle # ft long and # ft wide?',
   'Math | What is the value of #(# + #) - #?',
   'Math | A right triangle has legs of # and #. What is the length of the hypotenuse?',
-  'Math | A circle has a radius of #. What is its area divided by pi?',
 };
 
 void main() {
