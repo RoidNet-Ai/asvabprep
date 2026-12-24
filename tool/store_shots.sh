@@ -446,6 +446,19 @@ PYX
   tap_point "${xy%% *}" "${xy##* }" "clickable-$idx" || true
 }
 
+# The app's own answer key, read out of lib/core by tool/answer_key.py. Tapping
+# the option the app marks correct is behaviour, not fabricated state: a learner
+# who studied answers correctly, and every score on the result frame is still the
+# app's own count of taps that happened.
+KEYFILE="$OUT/answer_key.tsv"
+python3 tool/answer_key.py --build "$KEYFILE" 2>&1 | tail -1
+keyed_answer() {
+  dump_ui || return 1
+  local xy
+  xy=$(python3 tool/answer_key.py --pick "$OUT/ui.xml" "$KEYFILE" 2>/dev/null)
+  if [ -z "$xy" ]; then return 1; fi
+  tap_point "${xy%% *}" "${xy##* }" "keyed answer" || true
+}
 adbq shell settings put global hide_error_dialogs 1 >/dev/null 2>&1
 # Set before the first launch, not inside hide_bars: the bubble only appears the
 # first time the app goes immersive, and by then it has already taken focus.
@@ -551,7 +564,7 @@ for LANG in $(printf '%s' "$LANGS" | tr ',' ' '); do
     # already carry. The mock exam below is where the result frame comes from.
     for i in $(seq 1 10); do
       if need_any "$SCORE"; then break; fi
-      tap_clickable 0.28 0 || true; sleep 1
+      keyed_answer || tap_clickable 0.28 0 || true; sleep 1
       if need_any "$ANSWERED"; then
         shot "${TAG}_21_answered_$i" "" soft || true
         adb shell input swipe 500 1500 500 1200 300; sleep 1
@@ -560,7 +573,7 @@ for LANG in $(printf '%s' "$LANGS" | tr ',' ' '); do
         # One missed tap is not the end of the drill: try once more before
         # giving up, because an early break here is what leaves the result slot
         # empty in a log that otherwise looks clean.
-        tap_clickable 0.28 0 || true; sleep 2
+        keyed_answer || tap_clickable 0.28 0 || true; sleep 2
         if need_any "$ANSWERED"; then
           shot "${TAG}_21_answered_$i" "" soft || true
           adb shell input swipe 500 1500 500 1200 300; sleep 1
@@ -586,8 +599,16 @@ for LANG in $(printf '%s' "$LANGS" | tr ',' ' '); do
     # Mock exam: the button label carries the question count.
     tap_any "$MOCK" || true; sleep 4
     if need_any "$TIMER"; then shot "${TAG}_40_mock_question" "$TIMER" || true; fi
-    for i in 1 2 3; do
-      tap_clickable 0.28 0 || true; sleep 1
+    # Answer the whole mock, not three questions. Three taps left twenty-two
+    # blank and the result frame read "0 / 25, 0%, Not yet. Keep going!" - a store
+    # image that says the app's own exam gives you nothing. The mock is 25
+    # questions; each one is answered from the app's key, or with the first
+    # option when the question is one of the generated arithmetic families
+    # (lib/core/more_questions.dart builds those with answer index 0, so the
+    # correct value is the first choice).
+    for i in $(seq 1 26); do
+      if need_any "$RESULT"; then break; fi
+      keyed_answer || tap_clickable 0.28 0 || true; sleep 1
       adb shell input swipe 500 1500 500 1200 300; sleep 1
       tap_any "$NEXT" || true; sleep 1
     done
