@@ -627,24 +627,6 @@ const _coreBank = <Q>[
       ['66', '80', '81', '400'],
       1, 'Sum = 400; 400 / 5 = 80. 66 is one of the scores, 81 is one over the '
           'mean, and 400 is the sum left undivided.'),
-  Q('Math', 'What is the value of 4(5 + 2) - 4?',
-      ['23', '24', '28', '18'],
-      1, '5 + 2 = 7; 4 x 7 = 28; minus 4 = 24. The answer is 24.'),
-  Q('Math', 'What is the value of 4(5 + 6) - 4?',
-      ['39', '40', '44', '22'],
-      1, '5 + 6 = 11; 4 x 11 = 44; minus 4 = 40. The answer is 40.'),
-  Q('Math', 'What is the value of 5(6 + 4) - 5?',
-      ['44', '50', '29', '45'],
-      3, '6 + 4 = 10; 5 x 10 = 50; minus 5 = 45. The answer is 45.'),
-  Q('Math', 'What is the value of 6(5 + 6) - 6?',
-      ['59', '60', '30', '66'],
-      1, '5 + 6 = 11; 6 x 11 = 66; minus 6 = 60. The answer is 60.'),
-  Q('Math', 'What is the value of 5(8 + 6) - 5?',
-      ['70', '41', '64', '65'],
-      3, '8 + 6 = 14; 5 x 14 = 70; minus 5 = 65. The answer is 65.'),
-  Q('Math', 'What is the value of 6(5 + 2) - 6?',
-      ['36', '26', '42', '35'],
-      0, '5 + 2 = 7; 6 x 7 = 42; minus 6 = 36. The answer is 36.'),
 ];
 
 /// The full bank: core, balancing and expansion questions interleaved

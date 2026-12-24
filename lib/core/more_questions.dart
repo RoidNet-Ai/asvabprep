@@ -1400,8 +1400,56 @@ List<Q> _hypotenuse() {
   return out;
 }
 
+/// Order of operations, drawn from a pool instead of typed out one by one.
+///
+/// The six hand-written items offered the answer beside values just above it, so it
+/// came out second smallest every time. The pool carries the mistakes the order of
+/// operations invites - adding before multiplying, dropping the subtraction, and
+/// distributing the multiplier over only one term - on both sides of the answer.
+List<Q> _orderOfOperations() {
+  final out = <Q>[];
+  const asks = [
+    'What is the value of #A#(#B# + #C#) - #D#?',
+    'Evaluate #A#(#B# + #C#) - #D#:',
+    'Simplify #A#(#B# + #C#) - #D#:',
+    'The value of #A#(#B# + #C#) - #D# is:',
+    'Work out #A#(#B# + #C#) - #D#:',
+    'What does #A#(#B# + #C#) - #D# come to?',
+  ];
+  for (var i = 0; i < 6; i++) {
+    final a = 4 + (i % 3);
+    final b = 5 + i;
+    final c = 2 + (i % 4);
+    final d = 3 + (i % 3);
+    final inner = b + c;
+    final answer = a * inner - d;
+    out.add(labelledQ(
+      'Math',
+      asks[i % asks.length]
+          .replaceAll('#A#', '$a')
+          .replaceAll('#B#', '$b')
+          .replaceAll('#C#', '$c')
+          .replaceAll('#D#', '$d'),
+      answer,
+      [
+        (a * b + c - d, '${a * b + c - d} multiplies only the first term inside the brackets.'),
+        (a * inner, '${a * inner} never subtracts $d.'),
+        (inner - d,
+            '${inner - d} subtracts $d from $inner and drops the multiplier $a.'),
+        (a * inner + d, '${a * inner + d} adds $d instead of subtracting it.'),
+        (answer + 2, '${answer + 2} is two over.'),
+        (answer - 2, '${answer - 2} is two short.'),
+      ],
+      '',
+      lead: '$b + $c = $inner; $a x $inner = ${a * inner}; minus $d = $answer.',
+    ));
+  }
+  return out;
+}
+
 final List<Q> moreBank = [
   ..._arith2(),
+  ..._orderOfOperations(),
   ..._hypotenuse(),
   ..._rectangleArea(),
   ..._circleArea(),

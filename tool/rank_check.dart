@@ -27,7 +27,6 @@ import '../lib/core/questions.dart';
 const knownLadders = <String>{
   'Arithmetic | # workers finish a job in # days. At the same rate, how long do # workers need?',
   'Math | What are the solutions of x^# - #x + # = #?',
-  'Math | What is the value of #(# + #) - #?',
 };
 
 void main() {
