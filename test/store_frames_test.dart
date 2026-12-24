@@ -6,12 +6,32 @@ import 'dart:io';
 import 'dart:typed_data';
 
 import 'package:asvabprep/app.dart';
+import 'package:asvabprep/core/answer_layout.dart';
+import 'package:asvabprep/core/questions.dart';
 import 'package:asvabprep/core/state/app_state.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+
+/// The button holding the correct choice of the question on screen.
+///
+/// The choices are laid out by a hash of the stem, so the correct one is not in
+/// a fixed slot. Tapping the first button shot the app's incorrect state the day
+/// the layout changed, so this finds the question by its stem and taps the
+/// choice the app itself marks correct.
+Finder _correctChoice() {
+  for (final q in bank) {
+    if (find.text(q.q).evaluate().isEmpty) continue;
+    final laid = q.laidOut();
+    final f = find.ancestor(
+        of: find.text(laid.choices[laid.answer]),
+        matching: find.byType(ElevatedButton));
+    if (f.evaluate().isNotEmpty) return f.first;
+  }
+  return find.byType(ElevatedButton).first;
+}
 
 Future<void> _loadFonts() async {
   for (final family in ['Almarai', 'Roboto', 'Ahem']) {
@@ -106,7 +126,7 @@ void main() {
       await _shot(tester, '${locale}_question');
       expect(find.byType(ElevatedButton), findsWidgets,
           reason: 'quiz should show choices');
-      await tester.tap(find.byType(ElevatedButton).first);
+      await tester.tap(_correctChoice());
       await _settle(tester);
       await _shot(tester, '${locale}_answer');
       // A third clean screen: the next question. Home is not captured for
