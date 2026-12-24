@@ -20,15 +20,24 @@ void main() {
   });
 
   test('locked choices keep their authored position', () {
+    // No question in today's bank has a locked choice, so looping over the bank
+    // would pass without testing anything. The guard is exercised on a synthetic
+    // question instead: the day a bank adds "all of the above", this test is
+    // already refusing to permute it.
+    const locked = Q('Arithmetic', 'Which is true?', [
+      'A number is even',
+      'A number is odd',
+      'both',
+      'neither',
+    ], 2, 'Both can be true of different numbers.');
+    expect(locked.choices.any(isLockedChoice), isTrue);
     final rnd = Random(3);
-    for (final q in bank) {
-      final laid = q.permuted(rnd);
-      for (var c = 0; c < q.choices.length; c++) {
-        if (isLockedChoice(q.choices[c])) {
-          expect(laid.choices[c], q.choices[c], reason: 'locked: ${q.q}');
-        }
-      }
-    }
+    final laid = locked.permuted(rnd);
+    expect(laid.choices, locked.choices);
+    expect(laid.answer, locked.answer);
+    // A question without a locked choice still moves under the same seed.
+    const free = Q('Arithmetic', 'What is 2 + 2?', ['4', '3', '5', '22'], 0, 'x');
+    expect(free.permuted(rnd).choices, isNot(free.choices));
   });
 
   test('the permutation moves every choice, not just the answer', () {
