@@ -83,10 +83,12 @@ Future<void> _shot(WidgetTester tester, String name) async {
 }
 
 void main() {
-  testWidgets('store frames: question and answer, en and ar', (tester) async {
+  testWidgets('store frames: question and answer, en, ar and es', (tester) async {
     // real file IO must run outside the fake-async zone or it never completes
     await tester.runAsync(_loadFonts);
-    for (final locale in ['en', 'ar']) {
+    // es is captured too: the listing ships an es-419 set, and three raw
+    // screenshots with no headline is not a locale set.
+    for (final locale in ['en', 'ar', 'es']) {
       await tester.pumpWidget(const SizedBox.shrink());
       await tester.pump();
       await _pump(tester, locale);
