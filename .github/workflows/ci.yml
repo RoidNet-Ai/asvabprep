@@ -25,6 +25,11 @@ jobs:
       - run: flutter pub get
       - run: flutter analyze --no-fatal-infos
       - run: flutter test test/
+      # The answer-rank ratchet: fails when a family puts every item at one rank, or
+      # when a fixed family is left in the knownLadders list. Pure Dart, so it runs
+      # on the SDK that comes with Flutter and needs no emulator.
+      - name: Answer-rank ratchet
+        run: dart tool/rank_check.dart
       - name: Build release APK (arm64)
         env:
           RC_ANDROID_KEY: ${{ secrets.RC_ANDROID_KEY }}
