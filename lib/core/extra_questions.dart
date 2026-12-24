@@ -269,37 +269,6 @@ List<Q> _paragraphQuestions() => [
     ];
 
 /// Computed arithmetic word problems with exact keys.
-/// Formats a value the way numQ does, so an explanation names what is on screen.
-String _fmt(num v, String unit, bool money) {
-  final s = v == v.roundToDouble() ? '${v.toInt()}' : '$v';
-  return money ? '\$$s' : '$s$unit';
-}
-
-/// Why one drawn wrong value is wrong, in terms of the answer and the step.
-String _wrongLabel(num v, num answer, num step, String unit,
-    {bool money = false}) {
-  final f = _fmt(v, unit, money);
-  if (v == answer + step) return '$f is one step over the answer';
-  if (v == answer - step) return '$f is one step short of the answer';
-  if (v == answer + 2 * step) return '$f is two steps over the answer';
-  if (v == answer - 2 * step) return '$f is two steps short of the answer';
-  if (v == answer + 3 * step) return '$f is three steps over the answer';
-  if (v == answer - 3 * step) return '$f is three steps short of the answer';
-  if (v == answer * 2) return '$f doubles the answer';
-  if (v == answer / 2) return '$f halves the answer';
-  if (v == answer / 4) return '$f is a quarter of the answer';
-  if (v == answer * 0.75) return '$f is three quarters of the answer';
-  if (v == answer + 10) return '$f is ten over';
-  if (v == answer - 10) return '$f is ten short';
-  if (v == answer + 1) return '$f is one over';
-  if (v == answer - 1) return '$f is one short';
-  return '$f is not what the operation gives';
-}
-
-String _names(List<num> wrong, num answer, num step, String unit,
-        {bool money = false}) =>
-    wrong.map((v) => _wrongLabel(v, answer, step, unit, money: money)).join(', ');
-
 List<Q> _computedArithmetic() {
   final out = <Q>[];
   for (var i = 0; i < 10; i++) {
