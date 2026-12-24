@@ -145,3 +145,29 @@ pairs now come from a pool of the mistakes the question invites - both signs fli
 sum and the product, one root nudged, zero beside the sum - and which three appear, and
 where the right pair sits, are drawn from the stem. A text family is done when its
 answer's position moves, not when a rank spreads.
+
+## A generated choice must be evaluated before it is trusted
+
+The worst defect of this pass was not a ladder. A quadratic item offered the pair
+(5, 5) beside the correct (4, 5) and explained that 5 does not make the expression zero.
+It does. A wrong option that is actually right tells a learner their correct answer is
+wrong, which is worse than a guessable distractor, and reading the generated items found
+it - which is a good habit, not a guard.
+
+`tool/choice_check.dart` is the guard. A generated family computes its answer from the
+numbers in its own stem, so the check recomputes it the same way and holds the four
+choices to three rules: the choice marked correct must equal what the stem says; no
+other choice may equal it; and for the root-pair questions, no wrong pair may contain a
+real root. It refused with the adjacent-root defect put back, naming the five affected
+items, and passes on the fixed bank.
+
+It covers the families it recognises - 145 questions today - and counts the rest instead
+of passing them silently, so a new generator shows up as an unrecognised stem rather
+than as silence. When a family is added, add its evaluator in the same commit: the
+evaluator is four lines and it is the only thing standing between a plausible-looking
+distractor and a wrong answer key.
+
+The filter that came out of this is worth copying: a wrong choice is not made safe by
+explaining it well. The quadratic pool is filtered against the roots themselves, because
+with adjacent roots any one-step nudge lands on the other root, and a pair holding a
+true root is half right however the sentence around it reads.

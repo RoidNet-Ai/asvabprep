@@ -30,6 +30,10 @@ jobs:
       # on the SDK that comes with Flutter and needs no emulator.
       - name: Answer-rank ratchet
         run: dart tool/rank_check.dart
+      # Every wrong choice must actually be wrong: the generated families recompute
+      # their own arithmetic, and this holds the four choices to it.
+      - name: Choice check
+        run: dart tool/choice_check.dart
       - name: Build release APK (arm64)
         env:
           RC_ANDROID_KEY: ${{ secrets.RC_ANDROID_KEY }}

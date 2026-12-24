@@ -829,24 +829,35 @@ List<Q> _math2() {
           'Both signs flipped: the factors are (x - $r1) and (x - $r2).'),
       ('x = $sum and x = $prod',
           '$sum and $prod are the sum and the product, not the roots.'),
-      // Nudge the smaller root up by one, or by two when the roots are adjacent:
-      // nudging onto the other root would offer a pair that contains a real root and
-      // tell the learner it does not work, which is a wrong distractor in the worst
-      // way - it is right.
-      ('x = ${r1 + 1 == r2 ? r1 + 2 : r1 + 1} and x = $r2',
-          '${r1 + 1 == r2 ? r1 + 2 : r1 + 1} does not make the expression zero.'),
-      ('x = $r1 and x = ${r2 + 1}',
-          '${r2 + 1} does not make the expression zero.'),
+      // No wrong pair contains a real root. Nudging one root leaves the other in
+      // place, and a pair holding a true root is half right however it is explained;
+      // nudging both, or using the sum and the product, keeps every element wrong.
+      ('x = ${r1 + 1} and x = ${r2 + 1}',
+          'Neither ${r1 + 1} nor ${r2 + 1} makes the expression zero.'),
+      ('x = ${r1 - 1} and x = ${r2 - 1}',
+          'Neither ${r1 - 1} nor ${r2 - 1} makes the expression zero.'),
       ('x = 0 and x = $sum', '0 is a root only when the constant term is 0.'),
       ('x = $prod and x = 1', '$prod is the product of the roots, not one of them.'),
       ('x = ${sum} and x = 0', '$sum is the sum of the roots, not one of them.'),
     ];
+    // A wrong pair may not contain a real root. With adjacent roots any one-step
+    // nudge lands on the other root, so the pool is filtered against the roots
+    // themselves rather than trusted to be safe: a pair holding a true root is half
+    // right however it is explained, and a learner who spots the root cannot tell
+    // whether the item is testing them or broken.
+    final roots = {r1, r2};
+    final numberIn = RegExp(r'-?\d+');
+    bool cleanPair(String pair) => !numberIn
+        .allMatches(pair)
+        .map((e) => int.parse(e[0]!))
+        .any(roots.contains);
+    final safePool = [for (final w in quadPool) if (cleanPair(w.$1)) w];
     final quadPicked = <(String, String)>[];
     final quadSeen = <String>{rootPair};
-    for (final k in seededOrder('${'x^2 - ${sum}x + $prod'}#quad', quadPool.length)) {
+    for (final k in seededOrder('${'x^2 - ${sum}x + $prod'}#quad', safePool.length)) {
       if (quadPicked.length >= 3) break;
-      if (!quadSeen.add(quadPool[k].$1)) continue;
-      quadPicked.add(quadPool[k]);
+      if (!quadSeen.add(safePool[k].$1)) continue;
+      quadPicked.add(safePool[k]);
     }
     final quadValues = [rootPair, for (final w in quadPicked) w.$1];
     final quadOrder = seededOrder('${'x^2 - ${sum}x + $prod'}#quadorder', 4);
