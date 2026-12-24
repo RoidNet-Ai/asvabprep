@@ -1092,10 +1092,44 @@ List<Q> _solveForX() {
 }
 
 /// Every question in this expansion, grouped by section.
+/// Damaged crates, drawn from a pool instead of typed out one by one.
+///
+/// The ten hand-written items always put the damaged count second smallest, because
+/// the wrong values were the undamaged count, the percentage and the whole depot,
+/// which all sit on the same side of the answer. The pool below has values on both
+/// sides, each labelled with the mistake it represents.
+List<Q> _damagedCrates() {
+  final out = <Q>[];
+  for (var i = 0; i < 10; i++) {
+    final crates = 120 + i * 20;
+    final pct = 15 + (i % 6) * 5;
+    final answer = crates * pct ~/ 100;
+    out.add(labelledQ(
+      'Arithmetic',
+      'A supply depot has $crates crates and $pct% are damaged. '
+          'How many are damaged?',
+      answer,
+      [
+        (answer + pct, '${answer + pct} adds the percentage to the count.'),
+        (answer - pct, '${answer - pct} subtracts the percentage from it.'),
+        (answer ~/ 2, '${answer ~/ 2} is half the damaged count.'),
+        (crates ~/ 10,
+            '${crates ~/ 10} is ten percent of the depot, not $pct percent.'),
+        (crates - answer, '${crates - answer} is the number left undamaged.'),
+        (crates, '$crates is the whole depot.'),
+      ],
+      '',
+      lead: '$pct% of $crates = $pct/100 x $crates = $answer.',
+    ));
+  }
+  return out;
+}
+
 final List<Q> moreBank = [
   ..._arith2(),
   ..._solveForX(),
   ..._ratioShare(),
+  ..._damagedCrates(),
   ..._math2(),
   ..._wordContext(),
   ..._facts('Word knowledge', _wordFacts2, '{term} most nearly means:'),
