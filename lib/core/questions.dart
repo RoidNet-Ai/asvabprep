@@ -546,38 +546,6 @@ const _coreBank = <Q>[
   Q('Mechanical', 'A beam supported at only one end is called a:',
       ['simple beam', 'cantilever', 'truss', 'arch'],
       1, 'A cantilever is fixed at one end and free at the other.'),
-  Q('Arithmetic', 'A convoy drives 150 miles at a steady 50 mph. How many hours does the drive take?',
-      ['2', '150', '3', '1'],
-      2, 'Time = distance / speed = 150 / 50 = 3 hours. 150 is the distance, '
-          'not the time. 2 hours is one short and 1 hour is two short.'),
-  Q('Arithmetic', 'A convoy drives 120 miles at a steady 60 mph. How many hours does the drive take?',
-      ['3', '1', '2', '120'],
-      2, 'Time = distance / speed = 120 / 60 = 2 hours. 120 is the distance, '
-          'not the time. 3 hours is one over and 1 hour is one short.'),
-  Q('Arithmetic', 'A convoy drives 270 miles at a steady 30 mph. How many hours does the drive take?',
-      ['9', '7', '270', '8'],
-      0, 'Time = distance / speed = 270 / 30 = 9 hours. 270 is the distance, '
-          'not the time. 8 hours is one short and 7 hours is two short.'),
-  Q('Arithmetic', 'A convoy drives 240 miles at a steady 40 mph. How many hours does the drive take?',
-      ['5', '240', '6', '4'],
-      2, 'Time = distance / speed = 240 / 40 = 6 hours. 240 is the distance, '
-          'not the time. 5 hours is one short and 4 hours is two short.'),
-  Q('Arithmetic', 'A convoy drives 210 miles at a steady 30 mph. How many hours does the drive take?',
-      ['7', '5', '210', '6'],
-      0, 'Time = distance / speed = 210 / 30 = 7 hours. 210 is the distance, '
-          'not the time. 6 hours is one short and 5 hours is two short.'),
-  Q('Arithmetic', 'A convoy drives 300 miles at a steady 75 mph. How many hours does the drive take?',
-      ['3', '300', '4', '2'],
-      2, 'Time = distance / speed = 300 / 75 = 4 hours. 300 is the distance, '
-          'not the time. 3 hours is one short and 2 hours is two short.'),
-  Q('Arithmetic', 'A convoy drives 180 miles at a steady 30 mph. How many hours does the drive take?',
-      ['6', '4', '180', '5'],
-      0, 'Time = distance / speed = 180 / 30 = 6 hours. 180 is the distance, '
-          'not the time. 5 hours is one short and 4 hours is two short.'),
-  Q('Arithmetic', 'A convoy drives 150 miles at a steady 30 mph. How many hours does the drive take?',
-      ['4', '150', '5', '3'],
-      2, 'Time = distance / speed = 150 / 30 = 5 hours. 150 is the distance, '
-          'not the time. 4 hours is one short and 3 hours is two short.'),
   Q('Arithmetic', 'Boots cost \$6 per pair of insoles. How much do 7 pairs cost?',
       ['\$42', '\$48', '\$54', '\$84'],
       0, '7 x \$6 = \$42. \$48 is eight pairs, \$54 is nine, and \$84 is '

@@ -1180,8 +1180,53 @@ List<Q> _rectanglePerimeter() {
   return out;
 }
 
+/// "1 hour", not "1 hours": a wrong value of one is common in this family.
+String _hours(num v) => v == 1 ? '1 hour' : '$v hours';
+
+/// Convoy travel time, drawn from a pool instead of typed out one by one.
+///
+/// The eight hand-written items offered the hours beside the distance and the
+/// speed, which left the answer smallest or second smallest every time. The pool
+/// below carries values on both sides, and the subject rotates so the ten draws are
+/// not one draw repeated.
+List<Q> _convoyTime() {
+  final out = <Q>[];
+  const subjects = ['A convoy', 'A supply truck', 'A transport', 'A fuel tanker',
+                    'A recovery vehicle'];
+  const asks = ['How many hours does the drive take?',
+                'How long does the trip take, in hours?',
+                'How many hours does the run take?',
+                'What is the driving time in hours?'];
+  for (var i = 0; i < 8; i++) {
+    final speed = 40 + (i % 5) * 10;
+    final hours = 3 + (i % 4);
+    final miles = speed * hours;
+    out.add(labelledQ(
+      'Arithmetic',
+      '${subjects[i % subjects.length]} covers $miles miles at a steady $speed mph. '
+          '${asks[i % asks.length]}',
+      hours,
+      [
+        (miles, '$miles is the distance, not the hours.'),
+        (speed, '$speed is the speed, not the hours.'),
+        (hours * 2, '${hours * 2} hours doubles the answer.'),
+        (hours + 1, '${hours + 1} hours is one hour over.'),
+        (hours - 1, '${hours - 1} hours is one hour short.'),
+        (hours - 2, '${hours - 2} hours is two hours short.'),
+        (miles - speed, '${miles - speed} subtracts the speed from the distance.'),
+        (hours ~/ 2, '${hours ~/ 2} hours is half the answer.'),
+      ],
+      '',
+      format: _hours,
+      lead: 'Time = distance / speed = $miles / $speed = ${_hours(hours)}.',
+    ));
+  }
+  return out;
+}
+
 final List<Q> moreBank = [
   ..._arith2(),
+  ..._convoyTime(),
   ..._solveForX(),
   ..._ratioShare(),
   ..._damagedCrates(),

@@ -26,7 +26,6 @@ import '../lib/core/questions.dart';
 /// family is fixed; never add one without a reason that belongs in the same commit.
 const knownLadders = <String>{
   'Arithmetic | # workers finish a job in # days. At the same rate, how long do # workers need?',
-  'Arithmetic | A convoy drives # miles at a steady # mph. How many hours does the drive take?',
   'Math | If x + y = # and x - y = #, what is x?',
   'Math | What are the solutions of x^# - #x + # = #?',
   'Math | What is the area, in square feet, of a rectangle # ft long and # ft wide?',

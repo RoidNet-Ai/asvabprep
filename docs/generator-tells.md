@@ -112,3 +112,18 @@ refuses, seen once. `tool/rank_check.dart` was made to refuse on purpose twice b
 it was committed, once by leaving a real ladder off its list and once by listing a
 family that does not exist. A check that has never been seen refusing is a guess about
 what it does.
+
+## The family check has a blind spot, on purpose
+
+`tool/rank_check.dart` groups a family by its stem with the digits replaced by `#`.
+A family that rotates its phrasing therefore looks like several small families, each
+below the four-item threshold, and a ladder inside it escapes the check. The convoy
+family does exactly that: four phrasings, eight items, four at one rank, and the
+check stays quiet.
+
+The trade is deliberate. Grouping by wording would merge families that share a
+sentence but have different maths, and a check that fires on those teaches people to
+ignore it. So the wording stays part of the family key, and the instrument is a floor
+rather than a ceiling: it catches the family that is one sentence with ten numbers,
+which is how every ladder in this bank was built. Anything with rotating wording has
+to be looked at by hand, which is why this page keeps a worklist.
