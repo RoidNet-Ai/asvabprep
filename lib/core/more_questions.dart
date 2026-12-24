@@ -652,14 +652,41 @@ List<Q> _math2() {
       lead: 'Add $b to both sides: ${a}x = ${c + b}. Divide by $a: x = $x.',
       format: (v) => 'x = ${v == v.roundToDouble() ? v.toInt() : v}',
     ));
-    // 2. System x + y and x - y.
+    // 2. System x + y and x - y. The four values used to be x, y, x+2 and x-2,
+    //    which put x second smallest in all ten; the wrong values are drawn by rank
+    //    from a pool on both sides now, and each one names the slip it represents.
     final sx = 9 + i * 2;
     final sy = 3 + i;
-    out.add(Q('Math',
-        'If x + y = ${sx + sy} and x - y = ${sx - sy}, what is x?',
-        ['x = $sx', 'x = $sy', 'x = ${sx + 2}', 'x = ${sx - 2}'], 0,
-        'Add the equations: 2x = ${(sx + sy) + (sx - sy)}, so x = $sx. '
-        'Then y = $sy, and $sx + $sy = ${sx + sy} checks out.'));
+    const systems = [
+      'If x + y = #SUM# and x - y = #DIFF#, what is x?',
+      'Two numbers add to #SUM# and their difference is #DIFF#. What is the larger?',
+      'The sum of two numbers is #SUM# and their difference is #DIFF#. What is the larger?',
+      'Adding two numbers gives #SUM#; subtracting one from the other gives #DIFF#. What is the larger?',
+    ];
+    out.add(labelledQ(
+      'Math',
+      systems[i % systems.length]
+          .replaceAll('#SUM#', '${sx + sy}')
+          .replaceAll('#DIFF#', '${sx - sy}'),
+      sx,
+      [
+        (sy, 'x = $sy is the smaller number, found by subtracting instead of adding.'),
+        (sx + 2, 'x = ${sx + 2} is two over.'),
+        (sx - 2, 'x = ${sx - 2} is two short.'),
+        (sx + sy, 'x = ${sx + sy} is the sum, not either number.'),
+        (sx - sy, 'x = ${sx - sy} is the difference, not either number.'),
+        (sx * 2, 'x = ${sx * 2} doubles the larger number.'),
+        (sx + 1, 'x = ${sx + 1} is one over.'),
+      ],
+      '',
+      lead: 'Add the two equations: 2x = ${(sx + sy) + (sx - sy)}, so x = $sx. '
+          'Then y = $sy, and $sx + $sy = ${sx + sy} checks out.',
+      // The first phrasing names x, so its choices do; the other three ask for a
+      // number and answer with one.
+      format: (v) => i % systems.length == 0
+          ? 'x = ${v == v.roundToDouble() ? v.toInt() : v}'
+          : '${v == v.roundToDouble() ? v.toInt() : v}',
+    ));
     // 3. Exponents.
     final base = 2 + (i % 3);
     final e1 = 2 + (i ~/ 3);
