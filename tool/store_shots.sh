@@ -283,9 +283,20 @@ wait_screen() {
 }
 ensure_app() {
   local tries=0 focus
-  while [ "$tries" -lt 3 ]; do
+  while [ "$tries" -lt 4 ]; do
     focus=$(timeout 60 adb shell dumpsys window 2>/dev/null | grep -m1 mCurrentFocus || true)
     if printf '%s' "$focus" | grep -q "$PKG"; then return 0; fi
+    # The immersive-mode confirmation is a system bubble that takes focus the
+    # first time an app hides the bars, and it does not go away on its own. Run
+    # 51473759302 had it in mCurrentFocus on every launch: the app was running
+    # behind it the whole time, so nothing was ever on screen and every check
+    # after it reported a MISS about a screen that had not been allowed to draw.
+    if printf '%s' "$focus" | grep -q "ImmersiveModeConfirmation"; then
+      echo "  immersive-mode confirmation holds focus; dismissing it"
+      tap_any "Got it|GOT IT|OK" >/dev/null 2>&1 || adbq shell input keyevent KEYCODE_BACK >/dev/null 2>&1
+      sleep 3
+      continue
+    fi
     echo "not foreground (${focus:-none}); starting app"
     timeout 90 adb shell am start -W -n "$PKG/.MainActivity" >/dev/null 2>&1
     sleep 6
@@ -425,6 +436,9 @@ PYX
 }
 
 adbq shell settings put global hide_error_dialogs 1 >/dev/null 2>&1
+# Set before the first launch, not inside hide_bars: the bubble only appears the
+# first time the app goes immersive, and by then it has already taken focus.
+adbq shell settings put secure immersive_mode_confirmations confirmed >/dev/null 2>&1
 adbq shell settings put secure accessibility_enabled 1 >/dev/null 2>&1
 adbq uninstall "$PKG" >/dev/null 2>&1
 adbq install "$APK" || { echo "::error::install failed"; exit 1; }
