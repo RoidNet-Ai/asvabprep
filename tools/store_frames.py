@@ -4,10 +4,12 @@
 Input: test/frames/<lang>_*.png, written by test/store_frames_test.dart with
 STORE_FRAMES=1. Output: fastlane/metadata/android/<locale>/images/phoneScreenshots/NN.png.
 
-Every number in the copy is the app's own: 295 questions across 8 sections, and a
-free tier of 100 (35% of each section, capped at 100). The frames that used to
-carry "165 free questions" and "486 questions in all" were captured from a build
-that never existed in this repo, and the number is gone.
+Every number in the copy is the app's own: 1104 questions across 9 sections, and
+a free tier of 383 (35% of each section, capped at 100). Those are the numbers the
+app displays and the numbers its own tests assert (bank_test.dart and
+bank_quality_test.dart both require bank.length >= 1100). The frames that used to
+carry "165 free questions" and "486 questions in all" were stale by a whole bank
+generation, and that number is gone.
 
 Run: python3 tools/store_frames.py
 """
@@ -29,12 +31,12 @@ BEZEL = (8, 18, 32)
 # (capture, headline, locale). The copy is what the app does, in the app's words.
 FRAMES = [
     ("en_home", "Your mission: pass\nthe ASVAB", "en-US"),
-    ("en_other0", "8 stations. One\nclear route.", "en-US"),
+    ("en_other0", "9 stations. One\nclear route.", "en-US"),
     ("en_question", "Tap a station,\nsee its questions", "en-US"),
     ("en_question2", "Tap a free question\nto open it", "en-US"),
     ("en_answer", "Every answer\nexplained, free", "en-US"),
     ("en_other1", "Your route to\nenlistment", "en-US"),
-    ("en_question3", "295 questions\nacross 8 sections", "en-US"),
+    ("en_question3", "1104 questions\nacross 9 sections", "en-US"),
 ]
 
 
