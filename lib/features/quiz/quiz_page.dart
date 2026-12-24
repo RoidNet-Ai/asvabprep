@@ -8,6 +8,7 @@ import '../../core/ads/fullscreen_ads.dart';
 import '../../core/bank_view.dart';
 import '../../core/config/app_config.dart';
 import '../../core/questions.dart';
+import '../../core/question_signature.dart';
 import '../../core/state/app_state.dart';
 import '../../core/widgets/mission_ui.dart';
 import '../../l10n/app_localizations.dart';
@@ -166,7 +167,7 @@ class _QuizPageState extends ConsumerState<QuizPage> {
                   _picked = c;
                   final ok = c == q.answer;
                   if (ok) _correct++;
-                  ref.read(wrongProvider.notifier).record(bankIndex, ok);
+                  ref.read(wrongProvider.notifier).record(questionSignature(q), ok);
                 }),
         child: Align(
           alignment: Alignment.centerLeft,

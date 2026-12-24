@@ -8,6 +8,7 @@ import '../../core/billing/billing.dart';
 import '../../core/config/app_config.dart';
 import '../../core/monetization/free_tier.dart';
 import '../../core/questions.dart';
+import '../../core/question_signature.dart';
 import '../../core/state/app_state.dart';
 import '../../core/widgets/mission_ui.dart';
 import '../../l10n/app_localizations.dart';
@@ -161,7 +162,13 @@ class HomePage extends ConsumerWidget {
                       ? null
                       : () => context.push('/quiz',
                           extra:
-                              QuizArgs(indexes: wrong.toList(), mock: false)),
+                              QuizArgs(
+                                  indexes: [
+                                    for (final sig in wrong)
+                                      if (bankIndexBySignature[sig] != null)
+                                        bankIndexBySignature[sig]!,
+                                  ],
+                                  mock: false)),
                 ),
               ),
               if (!pro) ...[

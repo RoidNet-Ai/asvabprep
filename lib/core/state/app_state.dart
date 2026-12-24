@@ -34,24 +34,34 @@ class OnboardingNotifier extends Notifier<bool> {
 final onboardingProvider =
     NotifierProvider<OnboardingNotifier, bool>(OnboardingNotifier.new);
 
-/// Bank indexes answered wrong and not yet fixed, for mistakes review.
-class WrongNotifier extends Notifier<Set<int>> {
-  static const _key = 'wrong';
+/// Questions answered wrong and not yet fixed, for mistakes review.
+///
+/// Keyed by [questionSignature], not by bank index. The old key held indexes, and
+/// an index stops meaning the same question the moment the bank is reordered,
+/// inserted into or trimmed - which is a normal content change. The first build
+/// after this shipped drops the old key: a learner loses their review list once,
+/// and in exchange it never again shows a question they were not asked. Scores,
+/// streak and answered counts live under other keys and are untouched.
+class WrongNotifier extends Notifier<Set<String>> {
+  static const _key = 'wrong_v2';
+  static const _legacyKey = 'wrong';
   @override
-  Set<int> build() => (ref.watch(prefsProvider).getStringList(_key) ?? [])
-      .map(int.parse)
-      .toSet();
-  void record(int index, bool correct) {
+  Set<String> build() {
+    final prefs = ref.watch(prefsProvider);
+    if (prefs.containsKey(_legacyKey)) prefs.remove(_legacyKey);
+    return (prefs.getStringList(_key) ?? []).toSet();
+  }
+
+  void record(String signature, bool correct) {
     final next = {...state};
-    correct ? next.remove(index) : next.add(index);
+    correct ? next.remove(signature) : next.add(signature);
     state = next;
-    ref.read(prefsProvider)
-        .setStringList(_key, next.map((e) => e.toString()).toList());
+    ref.read(prefsProvider).setStringList(_key, next.toList());
   }
 }
 
 final wrongProvider =
-    NotifierProvider<WrongNotifier, Set<int>>(WrongNotifier.new);
+    NotifierProvider<WrongNotifier, Set<String>>(WrongNotifier.new);
 
 /// Extra questions unlocked per section by rewarded ads (+10 each).
 class RewardedUnlocksNotifier extends Notifier<Map<String, int>> {
