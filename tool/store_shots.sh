@@ -49,6 +49,21 @@ MISS=0
 
 # Signature of what is on screen, ignoring the status-bar clock, so a tap can
 # be checked for having changed anything at all.
+# A label match has to be inside an attribute VALUE. grep -F over the raw dump
+# matches attribute names as well, and every node carries checkable="false" and
+# clickable="false": a search for "Check" therefore matches the root node, and a
+# search for "click" would too. That is not a hypothetical - it cost four runs in
+# the pmpprep harness before the screen it kept showed the truth. Every label
+# test below goes through here, including the money gate: a banned token is a
+# claim only when it is written on the screen, not when it shares letters with an
+# attribute name.
+label_nodes() {
+  grep -o '<node [^>]*>' "$OUT/ui.xml" 2>/dev/null \
+    | grep -E "(text|content-desc)=\"[^\"]*$(printf '%s' "$1" | sed 's/[][\.*^$(){}?+|/]/\\&/g')"
+}
+label_has() {
+  [ -n "$(label_nodes "$1")" ]
+}
 ui_sig() {
   grep -o '<node [^>]*>' "$OUT/ui.xml" 2>/dev/null \
     | grep -o 'content-desc="[^"]*"' | grep -v 'content-desc=""' | md5sum | cut -d' ' -f1
@@ -61,7 +76,7 @@ check_screen() {
   dump_ui
   while IFS= read -r m; do
     [ -z "$m" ] && continue
-    if grep -q -F -- "$m" "$OUT/ui.xml"; then echo "ok at $name"; return 0; fi
+    if label_has "$m"; then echo "ok at $name"; return 0; fi
   done < <(printf '%s\n' "$marker" | tr '|' '\n')
   echo "MISSED waypoint $name (wanted '$marker'); screen says: $(grep -o 'content-desc="[^"]*"' "$OUT/ui.xml" | grep -v 'content-desc=""' | head -6 | tr '\n' ' ')"; MISS=$((MISS+1)); return 1; cp "$OUT/ui.xml" "$OUT/rejected/NOTAT_$name.xml" 2>/dev/null; BAD=$((BAD+1)); return 1
 }
@@ -207,7 +222,7 @@ leave_settings_home() {
   local marker="$1" name="$2" i=0
   while [ "$i" -lt 4 ]; do
     dump_ui
-    if grep -q -F -- "$marker" "$OUT/ui.xml"; then echo "home reached after $i back(s)"; return 0; fi
+    if label_has "$marker"; then echo "home reached after $i back(s)"; return 0; fi
     timeout 60 adb shell input keyevent KEYCODE_BACK; sleep 2
     ensure_app >/dev/null 2>&1 || restart_app
     i=$((i + 1))
@@ -220,7 +235,7 @@ go_home() {
   local marker="$1" i=0
   while [ "$i" -lt 4 ]; do
     dump_ui
-    if grep -q -F -- "$marker" "$OUT/ui.xml"; then return 0; fi
+    if label_has "$marker"; then return 0; fi
     timeout 60 adb shell input keyevent KEYCODE_BACK; sleep 2
     ensure_app || true
     i=$((i + 1))
@@ -315,7 +330,7 @@ shot() {
   local name="$1" need="${2:-}" soft="${3:-}" sd
   ensure_app || { echo "::error::$name: app not foreground"; BAD=$((BAD+1)); }
   dump_ui
-  if [ -n "$need" ] && ! grep -q -F -- "$need" "$OUT/ui.xml"; then
+  if [ -n "$need" ] && ! label_has "$need"; then
     echo "::error::$name: screen does not contain '$need'"
     cp "$OUT/ui.xml" "$OUT/rejected/FAIL_$name.xml" 2>/dev/null
     timeout 90 adb exec-out screencap -p > "$OUT/rejected/$name.png" 2>/dev/null
@@ -332,7 +347,7 @@ shot() {
     "Free trial" "free trial" "Go Pro" "Upgrade to" "Subscribe" "subscription" \
     "per week" "per month" "per year" "% off" "Save 50" "Save 40" "limited offer" \
     "Pro is active" "Pro مفعّل" "مجان" "gratis" "Gratis" "GRATIS" "سعر" "اشترك" "RoidNet"; do
-    if grep -q -F -- "$bad" "$OUT/ui.xml"; then
+    if label_has "$bad"; then
       cp "$OUT/ui.xml" "$OUT/rejected/BANNED_$name.xml" 2>/dev/null
       if [ -n "$soft" ]; then
         echo "  $name: dropped, the screen carries '$bad'"
@@ -358,7 +373,7 @@ tap_any() {
     [ -z "$needle" ] && continue
     # uiautomator writes the hierarchy as one line: split nodes first, or
     # every match returns the root node's bounds and taps screen centre.
-    xy=$(grep -o '<node [^>]*>' "$OUT/ui.xml" | grep -i -F -- "$needle" | grep -o 'bounds="\[[0-9]*,[0-9]*\]\[[0-9]*,[0-9]*\]"' | head -1 | sed -E 's/bounds="\[([0-9]+),([0-9]+)\]\[([0-9]+),([0-9]+)\]"/\1 \2 \3 \4/' | awk '{printf "%d %d", int(($1+$3)/2), int(($2+$4)/2)}')
+    xy=$(label_nodes "$needle" | grep -o 'bounds="\[[0-9]*,[0-9]*\]\[[0-9]*,[0-9]*\]"' | head -1 | sed -E 's/bounds="\[([0-9]+),([0-9]+)\]\[([0-9]+),([0-9]+)\]"/\1 \2 \3 \4/' | awk '{printf "%d %d", int(($1+$3)/2), int(($2+$4)/2)}')
     if [ -n "$xy" ]; then
       echo "tap '$needle' -> $xy"
       tap_point "${xy%% *}" "${xy##* }" "$needle" && return 0
@@ -374,7 +389,7 @@ tap_until() {
     tap_any "$cands" || true
     sleep 2
     dump_ui
-    if grep -q -F -- "$expect" "$OUT/ui.xml"; then echo "reached '$expect'"; return 0; fi
+    if label_has "$expect"; then echo "reached '$expect'"; return 0; fi
     i=$((i + 1)); echo "retry $i for '$expect'"
   done
   echo "MISSED: never reached '$expect' (via: $cands)"; MISS=$((MISS + 1)); return 1
@@ -405,7 +420,7 @@ need_any() {
   dump_ui
   while IFS= read -r n; do
     [ -z "$n" ] && continue
-    if grep -q -F -- "$n" "$OUT/ui.xml"; then echo "ok: $n"; return 0; fi
+    if label_has "$n"; then echo "ok: $n"; return 0; fi
   done < <(printf '%s\n' "$1" | tr '|' '\n')
   echo "MISS: none of [$1] on screen"; return 1
 }
@@ -529,13 +544,13 @@ for LANG in $(printf '%s' "$LANGS" | tr ',' ' '); do
   # pass then sat in settings, never switched, and photographed English screens
   # under Arabic and Spanish captions.
   leave_settings_home "$HOME_MARK" "${LANG}_language_set"
-  if ! grep -q -F -- "$HOME_MARK" "$OUT/ui.xml"; then
+  if ! label_has "$HOME_MARK"; then
     # The switch did not take: retry once through settings before capturing,
     # because frames in the wrong language must never be labelled as this one.
     tap_any "Settings|الإعدادات|Ajustes" || true; sleep 2
     tap_any "$LANG_BTN" || true; sleep 3
     leave_settings_home "$HOME_MARK" "${LANG}_language_set_retry"
-    grep -q -F -- "$HOME_MARK" "$OUT/ui.xml" \
+    label_has "$HOME_MARK" \
       || { echo "::error::language $LANG did not switch"; BAD=$((BAD+1)); }
   fi
 
