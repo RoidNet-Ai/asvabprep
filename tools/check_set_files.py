@@ -24,7 +24,7 @@ import os
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from store_frames import CAPTURES, FRAMES, ROOT  # noqa: E402
+from frames_table import CAPTURES, FRAMES, ROOT  # noqa: E402
 
 LOCALES = os.path.join(ROOT, "fastlane", "metadata", "android")
 
