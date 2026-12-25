@@ -8,6 +8,7 @@ import 'dart:typed_data';
 import 'package:asvabprep/app.dart';
 import 'package:asvabprep/core/bank_view.dart';
 import 'package:asvabprep/core/state/app_state.dart';
+import 'package:asvabprep/core/question_signature.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
@@ -62,9 +63,10 @@ Future<void> _settle(WidgetTester tester) async {
   }
 }
 
-Future<void> _pump(WidgetTester tester, String locale) async {
+Future<void> _pump(WidgetTester tester, String locale,
+    {Map<String, Object> extra = const {}}) async {
   SharedPreferences.setMockInitialValues(
-      {'locale': locale, 'onboarding_done': true});
+      {'locale': locale, 'onboarding_done': true, ...extra});
   final prefs = await SharedPreferences.getInstance();
   tester.view.physicalSize = const Size(1170, 2532);
   tester.view.devicePixelRatio = 3.0;
@@ -174,6 +176,25 @@ void main() {
         await tester.tap(drill.first);
         await _settle(tester);
         await _shot(tester, '${locale}_other$i');
+      }
+      // The review screen, with two questions the learner got wrong. The list is
+      // keyed by question signature rather than by bank index, so the seed is the
+      // signatures of two real questions - which is also what keeps this frame
+      // pointing at the same questions after the bank changes.
+      if (locale == 'en') {
+        await tester.pumpWidget(const SizedBox.shrink());
+        await tester.pump();
+        final sigs = [for (final q in bankView.take(2)) questionSignature(q)];
+        await _pump(tester, locale, extra: {'wrong_v2': sigs});
+        await _clearSheets(tester);
+        final mistakes = find.textContaining('Mistakes');
+        expect(mistakes, findsWidgets,
+            reason: 'home should offer the mistakes drill; texts: ${_texts(tester)}');
+        await tester.tap(mistakes.first);
+        await _settle(tester);
+        expect(find.byType(ElevatedButton), findsWidgets,
+            reason: 'the review should show a question; texts: ${_texts(tester)}');
+        await _shot(tester, '${locale}_review');
       }
     }
   }, timeout: const Timeout(Duration(minutes: 5)));
