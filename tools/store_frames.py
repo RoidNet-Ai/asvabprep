@@ -48,14 +48,16 @@ BEZEL = (8, 18, 32)
 FRAMES = [
     # home
     ("en_home", "Your mission: pass\nthe ASVAB", "en-US", "en"),
-    # a station briefing: the counts and the start button for one station
-    ("en_other0", "A briefing before\nevery drill", "en-US", "en"),
+    # a question from another station: en_other0 and en_other1 are not briefings,
+    # they are the first question of Word Knowledge and of General Science, so the
+    # caption names the station the picture is actually in
+    ("en_other0", "Word Knowledge,\none of 9 stations", "en-US", "en"),
     # a question: large stem, four plates
     ("en_question", "Large text, four\nclear answers", "en-US", "en"),
     ("en_question2", "One question at\na time", "en-US", "en"),
     # the answered state: the explanation
     ("en_answer", "Every answer\nexplained", "en-US", "en"),
-    ("en_other1", "See what is open\nin every station", "en-US", "en"),
+    ("en_other1", "General Science,\nanother station", "en-US", "en"),
     ("en_question3", "1104 questions\nacross 9 sections", "en-US", "en"),
     ("ar_home", "مهمتك: اجتياز\nاختبار ASVAB", "ar", "ar"),
     ("ar_question", "نص كبير وأربعة\nخيارات واضحة", "ar", "ar"),
