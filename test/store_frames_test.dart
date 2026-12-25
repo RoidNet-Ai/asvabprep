@@ -187,9 +187,14 @@ void main() {
         final sigs = [for (final q in bankView.take(2)) questionSignature(q)];
         await _pump(tester, locale, extra: {'wrong_v2': sigs});
         await _clearSheets(tester);
-        final mistakes = find.textContaining('Mistakes');
+        // The tile is labelled from the arb: "After-action review • N questions
+        // to fix". Finding it by the label the app actually renders, not by an
+        // English guess, is what the first run of this frame got wrong.
+        final mistakes = find.textContaining('After-action review');
         expect(mistakes, findsWidgets,
-            reason: 'home should offer the mistakes drill; texts: ${_texts(tester)}');
+            reason: 'home should offer the review drill; texts: ${_texts(tester)}');
+        await tester.ensureVisible(mistakes.first);
+        await tester.pump(const Duration(milliseconds: 200));
         await tester.tap(mistakes.first);
         await _settle(tester);
         expect(find.byType(ElevatedButton), findsWidgets,
