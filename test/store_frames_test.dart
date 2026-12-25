@@ -7,6 +7,7 @@ import 'dart:typed_data';
 
 import 'package:asvabprep/app.dart';
 import 'package:asvabprep/core/bank_view.dart';
+import 'package:asvabprep/core/billing/billing.dart';
 import 'package:asvabprep/core/state/app_state.dart';
 import 'package:asvabprep/core/question_signature.dart';
 import 'package:flutter/services.dart';
@@ -30,6 +31,20 @@ Finder _correctChoice() {
     if (f.evaluate().isNotEmpty) return f.first;
   }
   return find.byType(ElevatedButton).first;
+}
+
+/// A settled Pro entitlement, for the one frame that must not advertise the paywall.
+///
+/// The home screen is the strongest opening panel and it is also the only screen that
+/// prints the free-tier counts and a Go Pro button, which the no-free rule for this
+/// batch forbids in art. Cropping the button out would hide a paywall the app sells;
+/// showing the unlocked state is a screen the app really has. `paidVerified` is
+/// pro && configured && ready, so all three are set: a Pro flag on an unconfigured
+/// build is exactly the state the app refuses to call paid.
+class _ProBilling extends BillingNotifier {
+  @override
+  BillingState build() =>
+      const BillingState(configured: true, pro: true, ready: true);
 }
 
 Future<void> _loadFonts() async {
@@ -64,7 +79,7 @@ Future<void> _settle(WidgetTester tester) async {
 }
 
 Future<void> _pump(WidgetTester tester, String locale,
-    {Map<String, Object> extra = const {}}) async {
+    {Map<String, Object> extra = const {}, bool pro = false}) async {
   SharedPreferences.setMockInitialValues(
       {'locale': locale, 'onboarding_done': true, ...extra});
   final prefs = await SharedPreferences.getInstance();
@@ -72,7 +87,10 @@ Future<void> _pump(WidgetTester tester, String locale,
   tester.view.devicePixelRatio = 3.0;
   addTearDown(tester.view.reset);
   await tester.pumpWidget(ProviderScope(
-    overrides: [prefsProvider.overrideWithValue(prefs)],
+    overrides: [
+      prefsProvider.overrideWithValue(prefs),
+      if (pro) billingProvider.overrideWith(_ProBilling.new),
+    ],
     child: const AsvabApp(),
   ));
   await _settle(tester);
@@ -142,11 +160,19 @@ void main() {
     for (final locale in ['en', 'ar', 'es']) {
       await tester.pumpWidget(const SizedBox.shrink());
       await tester.pump();
-      await _pump(tester, locale);
+      // Home is captured in the unlocked state: no free-tier counts, no Go Pro
+      // button, nothing the no-free rule refuses. The rest of the flow is captured
+      // as a new user sees it.
+      await _pump(tester, locale, pro: true);
       await _clearSheets(tester);
       expect(find.byIcon(Icons.play_arrow), findsWidgets,
           reason: 'home should list stations; texts: ${_texts(tester)}');
       await _shot(tester, '${locale}_home');
+      // Back to the free state for the rest of the flow, so no other frame shows a
+      // paid screen a new user cannot reach.
+      await tester.pumpWidget(const SizedBox.shrink());
+      await tester.pump();
+      await _pump(tester, locale);
       await _tapVisible(tester, find.byIcon(Icons.play_arrow), 'station plate');
       expect(find.byIcon(Icons.play_arrow), findsWidgets,
           reason: 'section page should offer the drill; texts: ${_texts(tester)}');
@@ -157,13 +183,8 @@ void main() {
       await tester.tap(_correctChoice());
       await _settle(tester);
       await _shot(tester, '${locale}_answer');
-      // A second screen, then a third: the next questions. Home is not store art -
-      // it carries free-tier counts and a Go Pro button - but it is still captured,
-      // because the question a panel shows has to come from somewhere and this is
-      // the shot the set has always used for panel 1. Recorded as an open conflict
-      // in docs/HANDOVER-2026-12-22.md rather than silently dropped.
-      //
-      // Next is found by type, not by the English word: the label is "Siguiente" and
+      // A second screen, then a third: the next questions. Next is found by type,
+      // not by the English word: the label is "Siguiente" and
       // "التالي", and searching for "Next" meant Arabic and Spanish never got past
       // the first question - which is why the Arabic set was three screens and two
       // of its five captions sat on the same picture.
