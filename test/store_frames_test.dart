@@ -169,10 +169,16 @@ void main() {
       // of its five captions sat on the same picture.
       for (var k = 0; k < 2; k++) {
         final before = _appBarTitle(tester);
-        final buttons = find.byType(ElevatedButton);
-        await tester.ensureVisible(buttons.last);
+        // Next is a FilledButton, not an ElevatedButton: the four choices are the
+        // elevated ones, so tapping "the last elevated button" tapped a disabled
+        // choice and the header never moved. Found by type, which is also how it is
+        // found in Arabic and Spanish - the label is not English there.
+        final nextBtn = find.byType(FilledButton);
+        expect(nextBtn, findsWidgets,
+            reason: 'the answered state should offer Next; texts: ${_texts(tester)}');
+        await tester.ensureVisible(nextBtn.first);
         await tester.pump(const Duration(milliseconds: 200));
-        await tester.tap(buttons.last);
+        await tester.tap(nextBtn.first);
         await _settle(tester);
         expect(_appBarTitle(tester), isNot(before),
             reason: 'the Next tap should open a new question; texts: ${_texts(tester)}');
