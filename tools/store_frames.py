@@ -37,19 +37,34 @@ BEZEL = (8, 18, 32)
 # The Arabic follows the register the fleet's other Arabic sets use
 # (budgetplanner): short, two lines, second person, no exclamation marks - not a
 # word-for-word translation of the English.
+#
+# Every entry names a capture the harness actually writes, and every capture appears
+# once. The previous table named ar_home and ar_question twice each, so two of the
+# five Arabic panels were the same picture under two captions - the defect RULES.md
+# section 6 calls a caption with a lie on it. It also captioned question screens as
+# if they were the station page ("Tap a station, see its questions" over a question).
+# A caption now says what its own picture shows; check_set_files.py refuses a table
+# that names a capture twice or a panel the table does not produce.
 FRAMES = [
+    # home
     ("en_home", "Your mission: pass\nthe ASVAB", "en-US", "en"),
-    ("en_other0", "9 stations. One\nclear route.", "en-US", "en"),
-    ("en_question", "Tap a station,\nsee its questions", "en-US", "en"),
-    ("en_question2", "Tap a question\nto open it", "en-US", "en"),
+    # a station briefing: the counts and the start button for one station
+    ("en_other0", "A briefing before\nevery drill", "en-US", "en"),
+    # a question: large stem, four plates
+    ("en_question", "Large text, four\nclear answers", "en-US", "en"),
+    ("en_question2", "One question at\na time", "en-US", "en"),
+    # the answered state: the explanation
     ("en_answer", "Every answer\nexplained", "en-US", "en"),
-    ("en_other1", "Your route to\nenlistment", "en-US", "en"),
+    ("en_other1", "See what is open\nin every station", "en-US", "en"),
     ("en_question3", "1104 questions\nacross 9 sections", "en-US", "en"),
     ("ar_home", "مهمتك: اجتياز\nاختبار ASVAB", "ar", "ar"),
-    ("ar_home", "9 محطات. طريق\nواحد واضح.", "ar", "ar"),
-    ("ar_question", "اختر محطة\nواعرض أسئلتها", "ar", "ar"),
-    ("ar_question", "افتح سؤالًا\nبلمسة", "ar", "ar"),
+    ("ar_question", "نص كبير وأربعة\nخيارات واضحة", "ar", "ar"),
+    ("ar_question2", "سؤال واحد\nفي كل مرة", "ar", "ar"),
     ("ar_answer", "كل إجابة\nمشروحة", "ar", "ar"),
+    ("ar_question3", "1104 سؤالًا\nفي 9 أقسام", "ar", "ar"),
+    ("es_home", "Tu misión: aprobar\nel ASVAB", "es-419", "es"),
+    ("es_question", "Texto grande,\ncuatro opciones", "es-419", "es"),
+    ("es_answer", "Cada respuesta\nexplicada", "es-419", "es"),
 ]
 
 

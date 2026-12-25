@@ -34,6 +34,11 @@ jobs:
       # their own arithmetic, and this holds the four choices to it.
       - name: Choice check
         run: dart tool/choice_check.dart
+      # Every file in a store set must be named by the compositor's table. The defect
+      # this catches is a panel left behind by an earlier batch: nothing red, nothing
+      # regenerating it, still shipped. Also refuses a capture used for two panels.
+      - name: Store set files
+        run: python3 tools/check_set_files.py
       - name: Build release APK (arm64)
         env:
           RC_ANDROID_KEY: ${{ secrets.RC_ANDROID_KEY }}
