@@ -181,6 +181,15 @@ void main() {
       // keyed by question signature rather than by bank index, so the seed is the
       // signatures of two real questions - which is also what keeps this frame
       // pointing at the same questions after the bank changes.
+      //
+      // This frame is NOT store art yet, and it is kept for a different reason: the
+      // header reads "Question 1 of 2", so both signatures resolved to bank indexes
+      // and the frame is an end-to-end test of the keying rather than a unit test of
+      // it. As art it is a duplicate - the drill's app bar gets the same questionOf
+      // string as a practice question (lib/features/quiz/quiz_page.dart:79-81), so a
+      // review question is indistinguishable from a practice one. Recorded as a code
+      // item in docs/HANDOVER-2026-12-22.md; when that app bar says it is a review,
+      // this frame becomes the review frame and can go in the set.
       if (locale == 'en') {
         await tester.pumpWidget(const SizedBox.shrink());
         await tester.pump();

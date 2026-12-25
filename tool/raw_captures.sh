@@ -32,7 +32,9 @@ tap_text "Wait"
 shot en_01_onboarding
 tap_text "Next"; tap_text "Next"; if [ "$W" -gt "$H" ]; then rel 50 87; else rel 50 93; fi; sleep 5
 rel 6 7; sleep 3; rel 6 7; sleep 3
-shot en_02_home
+# Home is not captured: it carries free-tier counts and a Go Pro button, and a
+# frame that advertises the paywall is not store art. The navigation below stays,
+# because the route shot is taken from this screen.
 swipe_up; shot en_03_route
 tap_text "Open station"; shot en_04_briefing
 swipe_up; tap_text "recruit"; shot en_05_question
@@ -40,7 +42,7 @@ tap_text "13.50"; shot en_06_explanation
 adb shell am force-stop "$PKG"; adb shell am start -W -n "$PKG/.MainActivity" >/dev/null 2>&1; sleep 8
 tap_text "Settings"; shot en_07_settings
 tap_text "العربية"; sleep 3; shot ar_07_settings
-tap_text "المهمة"; shot ar_02_home
+tap_text "المهمة";
 swipe_up; shot ar_03_route
 tap_text "افتح المحطة"; shot ar_04_briefing
 swipe_up; tap_text "recruit"; shot ar_05_question
