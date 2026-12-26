@@ -29,6 +29,8 @@ FRAMES = [
     ("ar_question2", "سؤال واحد\nفي كل مرة", "ar", "ar"),
     ("ar_answer", "كل إجابة\nمشروحة", "ar", "ar"),
     ("ar_question3", "1104 سؤالًا\nفي 9 أقسام", "ar", "ar"),
+    ("ar_other0", "معرفة الكلمات،\nواحدة من 9 محطات", "ar", "ar"),
+    ("ar_other1", "العلوم العامة،\nمحطة أخرى", "ar", "ar"),
     ("es_home", "Tu misión: aprobar\nel ASVAB", "es-419", "es"),
     ("es_question", "Texto grande,\ncuatro opciones", "es-419", "es"),
     ("es_answer", "Cada respuesta\nexplicada", "es-419", "es"),
