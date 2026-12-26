@@ -12,6 +12,13 @@ carry "165 free questions" and "486 questions in all" were stale by a whole bank
 generation, and that number is gone.
 
 Run: python3 tools/store_frames.py
+
+COVERAGE, 26 Dec 2026. en-US and ar are drawn from this repo's own captures.
+es-419 is NOT: there are no Spanish captures - the harness records why (with locale
+'es' the flow breaks at the question step) - so its three committed frames are left
+exactly as they are, at 1290x2796, and they fail Play's 2:1 rule. That is a named
+capture job, not an oversight: the Spanish layout has to work before the locale can
+be drawn, and until then this set is red on the ratio check for that locale alone.
 """
 import os
 
@@ -45,10 +52,16 @@ FRAMES = [
     ("en_answer", "Every answer\nexplained", "en-US", "en"),
     ("en_other1", "Your route to\nenlistment", "en-US", "en"),
     ("en_question3", "1104 questions\nacross 9 sections", "en-US", "en"),
+    # One capture per frame, the same shape as the English set above. These used
+    # ar_home twice and ar_question twice, so the Arabic set showed two screens
+    # twice and one real screen - gate-21 named it as "01 and 02 are the same
+    # picture twice (0.31%)". The two extra captures existed in the harness's plan
+    # and were never written, because the harness looked for the English button
+    # label 'Next' and the English station titles in the Arabic run.
     ("ar_home", "مهمتك: اجتياز\nاختبار ASVAB", "ar", "ar"),
-    ("ar_home", "9 محطات. طريق\nواحد واضح.", "ar", "ar"),
+    ("ar_other0", "9 محطات. طريق\nواحد واضح.", "ar", "ar"),
     ("ar_question", "اختر محطة\nواعرض أسئلتها", "ar", "ar"),
-    ("ar_question", "افتح سؤالًا\nبلمسة", "ar", "ar"),
+    ("ar_question2", "افتح سؤالًا\nبلمسة", "ar", "ar"),
     ("ar_answer", "كل إجابة\nمشروحة", "ar", "ar"),
 ]
 

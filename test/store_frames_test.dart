@@ -131,7 +131,12 @@ void main() {
       await _shot(tester, '${locale}_answer');
       // A third clean screen: the next question. Home is not captured for
       // store art - it carries free-tier counts and a Go Pro button.
-      final next = find.text('Next');
+      // The button is the app's own localised string, so the label is too: looking
+      // for the English word 'Next' in the Arabic run found nothing, the two shots
+      // below never happened, and the Arabic store set had three captures to build
+      // five frames from - which is how ar 01/02 and 03/04 came out as the same
+      // picture twice.
+      final next = find.text(locale == 'ar' ? 'التالي' : 'Next');
       if (next.evaluate().isNotEmpty) {
         await tester.tap(next.first);
         await _settle(tester);
@@ -139,7 +144,7 @@ void main() {
         // A third, different question, so no two phones in a panel repeat.
         await tester.tap(find.byType(ElevatedButton).first);
         await _settle(tester);
-        final next2 = find.text('Next');
+        final next2 = find.text(locale == 'ar' ? 'التالي' : 'Next');
         if (next2.evaluate().isNotEmpty) {
           await tester.tap(next2.first);
           await _settle(tester);
@@ -147,9 +152,13 @@ void main() {
         }
       }
       // Two other stations, so a panel can show breadth instead of one drill.
-      // English only: the store set is English, and the Arabic chrome would not
-      // find English station titles.
-      final others = locale == 'en' ? ['Word Knowledge', 'General Science'] : <String>[];
+      // The titles are the app's own localised strings: looking up the English
+      // ones in the Arabic run found nothing, so the Arabic set had one station
+      // screen and had to show it twice - which is where ar 01/02 and 03/04 as
+      // the same picture twice came from.
+      final others = locale == 'en'
+          ? ['Word Knowledge', 'General Science']
+          : ['معرفة الكلمات', 'العلوم العامة'];
       for (var i = 0; i < others.length; i++) {
         await tester.pumpWidget(const SizedBox.shrink());
         await tester.pump();
