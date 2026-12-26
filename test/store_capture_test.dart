@@ -38,6 +38,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 const PASSES = <String, Size>{
   'play': Size(1170, 2080),
   'apple': Size(1170, 2900),
+  'ipad': Size(2064, 2752),
 };
 
 /// Every language the listings carry. A frame whose language is not the
