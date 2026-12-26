@@ -24,7 +24,7 @@ Every number in the copy is the app's own: 1,104 questions across 9 sections
 a paywall - the screens with free-tier counts and the Go Pro button are not in
 the frame list at all, by name.
 """
-import os
+import os, sys
 
 from collections import Counter
 from PIL import Image, ImageDraw, ImageFont
@@ -306,6 +306,14 @@ def main():
             cap = os.path.join(CAPTURES, f"apple_{lang}_{screen}.png")
             out = os.path.join(ios_dir, f"{i:02d}.png")
             made.append(frame(screen, head, sub, out, cap, 1290, 2796, lang,
+                              MODE.get(screen, "fill")))
+
+        ipad_dir = os.path.join(ROOT, "fastlane", "screenshots", ios_loc, "designed-ipad")
+        os.makedirs(ipad_dir, exist_ok=True)
+        for i, (screen, head, sub) in enumerate(shots[:APPLE_FRAMES], start=1):
+            cap = os.path.join(CAPTURES, f"ipad_{lang}_{screen}.png")
+            out = os.path.join(ipad_dir, f"{i:02d}.png")
+            made.append(frame(screen, head, sub, out, cap, 2064, 2752, lang,
                               MODE.get(screen, "fill")))
 
         made.append(feature(lang, os.path.join(
