@@ -146,6 +146,48 @@ void main() {
     }
   });
 
+  test('the hand-written bank does not cluster the answer at one value rank',
+      () {
+    // Before this pass the hand-written arithmetic put the answer second
+    // smallest in 55 of its 78 numeric items (71%), so sorting the four
+    // numbers and taking the second one beat the app without solving
+    // anything. The generators draw their ranks; this checks the authored
+    // bank, and counts what it measured before asserting any share.
+    expect(coreBank.length, greaterThanOrEqualTo(200),
+        reason: 'the hand-written bank holds ${coreBank.length} questions');
+    final number = RegExp(r'-?\d+(?:\.\d+)?');
+    final ranks = <int, int>{0: 0, 1: 0, 2: 0, 3: 0};
+    var numeric = 0;
+    for (final q in coreBank) {
+      if (q.choices.length != 4) continue;
+      final values = <double>[];
+      var ok = true;
+      for (final c in q.choices) {
+        final m = number.firstMatch(c);
+        if (m == null) {
+          ok = false;
+          break;
+        }
+        values.add(double.parse(m.group(0)!));
+      }
+      if (!ok || values.toSet().length != 4) continue;
+      final correct = values[q.answer];
+      final sorted = [...values]..sort();
+      final rank = sorted.indexOf(correct);
+      ranks[rank] = (ranks[rank] ?? 0) + 1;
+      numeric++;
+    }
+    expect(numeric, greaterThanOrEqualTo(120),
+        reason: 'numeric hand-written questions found: $numeric');
+    expect(ranks.values.reduce((a, b) => a + b), numeric);
+    for (var rank = 0; rank < 4; rank++) {
+      final share = ranks[rank]! / numeric;
+      expect(share, lessThan(0.45),
+          reason: 'value rank $rank holds ${(share * 100).round()}% of '
+              '$numeric hand-written numeric questions: $ranks');
+    }
+  });
+
   test('a seeded order is stable and a different stem moves it', () {
     expectBankLoaded();
     final a = seededOrder('A team buys 6 notebooks at \$7 each.', 4);
