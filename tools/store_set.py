@@ -218,6 +218,21 @@ def frame(screen, headline, sub, out_path, capture_path, w, h, lang, mode="fill"
             print("no paragraph gap under", capture_path, "- card kept its limit", sh)
     shot = shot.crop((0, 0, sw, cut))
     sh = cut
+    if mode == "fit":
+        # The whole screen is in the card, but the app's own paper below the
+        # last row is dead space on a tall canvas: trim it back to a small
+        # margin, keeping the surface colour so the card still closes in the
+        # app's own background.
+        y = sh - 1
+        while y > 40:
+            row = list(shot.crop((0, y, sw, y + 1)).getdata())
+            first = row[0]
+            if not all(abs(px[0] - first[0]) <= 3 and abs(px[1] - first[1]) <= 3
+                       and abs(px[2] - first[2]) <= 3 for px in row):
+                break
+            y -= 1
+        sh = min(sh, y + int(sw * 0.05))
+        shot = shot.crop((0, 0, sw, sh))
     x = (w - sw) // 2
     r = int(w * 0.032)
     d.rounded_rectangle([x - int(w * 0.012), top - int(w * 0.012),
