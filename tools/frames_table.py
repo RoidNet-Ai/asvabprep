@@ -32,4 +32,6 @@ FRAMES = [
     ("es_home", "Tu misión: aprobar\nel ASVAB", "es-419", "es"),
     ("es_question", "Texto grande,\ncuatro opciones", "es-419", "es"),
     ("es_answer", "Cada respuesta\nexplicada", "es-419", "es"),
+    ("es_question2", "Una pregunta\na la vez", "es-419", "es"),
+    ("es_question3", "1104 preguntas\nen 9 secciones", "es-419", "es"),
 ]
