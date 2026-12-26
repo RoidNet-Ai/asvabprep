@@ -34,4 +34,6 @@ FRAMES = [
     ("es_answer", "Cada respuesta\nexplicada", "es-419", "es"),
     ("es_question2", "Una pregunta\na la vez", "es-419", "es"),
     ("es_question3", "1104 preguntas\nen 9 secciones", "es-419", "es"),
+    ("es_other0", "Conocimiento de palabras,\nuna de 9 estaciones", "es-419", "es"),
+    ("es_other1", "Ciencias generales,\notra estación", "es-419", "es"),
 ]

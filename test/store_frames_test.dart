@@ -210,9 +210,14 @@ void main() {
         }
       }
       // Two other stations, so a panel can show breadth instead of one drill.
-      // English only: the store set is English, and the Arabic chrome would not
-      // find English station titles.
-      final others = locale == 'en' ? ['Word Knowledge', 'General Science'] : <String>[];
+      // The titles are the app's own, per locale: an English title would not be
+      // found in a Spanish or Arabic session.
+      const stationNames = {
+        'en': ['Word Knowledge', 'General Science'],
+        'es': ['Conocimiento de palabras', 'Ciencias generales'],
+        'ar': ['معرفة الكلمات', 'العلوم العامة'],
+      };
+      final others = stationNames[locale] ?? const <String>[];
       for (var i = 0; i < others.length; i++) {
         await tester.pumpWidget(const SizedBox.shrink());
         await tester.pump();
