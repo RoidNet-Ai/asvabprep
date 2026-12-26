@@ -24,11 +24,53 @@ single window would crop the Play frame to a shape the store's own rule (longest
 side at most twice the shortest) refuses, which is exactly how the three
 committed es-419 frames ended up at 1290x2796 on a Play page.
 
-Every capture in a pass is a different screen. 16 screens per language:
-three onboarding pages, home, three station briefings, five question screens
-across three stations, two explanations (correct and wrong), and the timed
-mock. `test/store_capture_test.dart` fails rather than skipping when a control
-it needs is missing, so a half-set cannot look like a set.
+Every capture in a pass is a different screen. 21 screens per language: three
+onboarding pages, home, three station briefings, ten question screens across the
+nine stations, two explanations (correct and wrong), and the timed mock.
+`test/store_capture_test.dart` fails rather than skipping when a control it needs
+is missing, so a half-set cannot look like a set. The harness itself skips unless
+`STORE_CAPTURE=1` is set, so an ordinary `flutter test` run never compares
+captures.
+
+The set was shot from `main` at `d793ebf`, which carries the mock-title fix: the
+timed test's clock was being cut by its own app bar (PR 46). Captures taken
+before that commit show a clipped header on the mock screen.
+
+## The composer
+
+`tools/store_set.py` draws the shipping PNGs from the captures: a navy field with
+the chevron texture, a caption block (headline and subline, per language), and
+the capture inside a gold-bordered card. Ten entries per language, and the Play
+set takes the first eight. Every entry names a different capture, so no two
+frames in a language show the same screen, and the kinds are mixed: onboarding,
+question, answered, explanation, wrong answer, timed test.
+
+Five screens are marked `fit`: their caption is about something at the bottom of
+the screen (the explanation, the wrong-answer panel, the timed test), so the
+whole screen has to be visible and the capture is scaled down to fit the card.
+The other frames fill the card with the top of the screen and cut in a paragraph
+gap.
+
+**Card heights.** A fitted capture is often shorter than the card, which left the
+gold bottom border at a different height from frame to frame. The composer pads a
+short capture down to the card's full height using the dominant colour of the
+capture's own last row, so every frame in the set ends its card on the same row:
+measured at y=1894 in all 24 Play frames and y=2756 in all 30 Apple frames.
+Padding with the app's own paper colour, rather than closing the card early, is
+the rule.
+
+## The manifest
+
+`store/art_manifest.txt` is written by the shared `art_manifest.py` from
+roidnet-workflows, run from this repo's root:
+
+    python3 .github/scripts/art_manifest.py --write .
+    python3 .github/scripts/art_manifest.py --check .
+
+`--write` regenerates it, `--check` fails if the tree and the manifest disagree.
+It lists every shipping graphic under `fastlane/`: the Play frames and feature
+graphics per Play language, the Apple frames per Apple language, and the search
+creative.
 
 ## What may not go in a frame
 
