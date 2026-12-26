@@ -1,6 +1,6 @@
 # How this app's store captures are produced
 
-**The gate first: `STORE_SHOTS=1`.** Every one of these sets was believed to need a device or a runner because the golden test is skipped unless `STORE_SHOTS=1` is set, and a skipped test reads in a CI log as "no tests" rather than "no device". It is a test gate, not a feature flag. Set it and the app's own pages render at phone size in about a minute, with no emulator and no store account.
+**The gate first, and this app is the exception to it.** The other five exam apps write their frames as goldens from a widget test gated behind `STORE_SHOTS=1`, which is why the whole fleet believed these sets needed a device. asvabprep has no such test: its frames come from an emulator run, so for this app the account-level runner block is a real blocker and not a misread log.
 
 Three things get called "a capture run", and only one of them needs a device.
 
