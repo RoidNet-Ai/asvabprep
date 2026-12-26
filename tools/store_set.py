@@ -284,8 +284,10 @@ def main():
 
         ios_dir = os.path.join(ROOT, "fastlane", "screenshots", ios_loc, "designed")
         os.makedirs(ios_dir, exist_ok=True)
+        # Only the numbered frames are this script's to replace: the header and
+        # search creatives live in the same directory and are not drawn here.
         for old in os.listdir(ios_dir):
-            if old.endswith(".png"):
+            if old.endswith(".png") and old.split(".")[0].isdigit():
                 os.remove(os.path.join(ios_dir, old))
         for i, (screen, head, sub) in enumerate(shots[:APPLE_FRAMES], start=1):
             cap = os.path.join(CAPTURES, f"apple_{lang}_{screen}.png")
