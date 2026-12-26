@@ -298,5 +298,10 @@ void main() {
         await shot('mock1');
       }
     }
-  }, timeout: const Timeout(Duration(minutes: 10)));
+  },
+      // A capture run writes frames; a plain `flutter test` must not compare
+      // them, or the suite goes red every time a screen changes by a pixel.
+      // Set STORE_CAPTURE=1 and pass --update-goldens to shoot the set.
+      skip: Platform.environment['STORE_CAPTURE'] != '1',
+      timeout: const Timeout(Duration(minutes: 10)));
 }
