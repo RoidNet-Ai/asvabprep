@@ -269,6 +269,23 @@ void main() {
         await _tapOn(tester, wrong!);
         await shot('answerWrong');
 
+        // --- one question from each remaining station --------------------
+        // Ten Apple frames need ten different screens, and five question
+        // screens from one station would be a thin set even when they are five
+        // different questions. Each remaining station is one more screen.
+        const rest = ['Paragraph', 'Mechanical', 'Electronics', 'Auto', 'Shop'];
+        for (var k = 0; k < rest.length; k++) {
+          await tester.pumpWidget(const SizedBox.shrink());
+          await tester.pump();
+          await _pump(tester, locale, pass.value);
+          await _clearSheets(tester);
+          final plate = find.textContaining(sectionTitle(l, rest[k]));
+          await _scrollTo(tester, plate);
+          await _tapOn(tester, plate.first);
+          await _tapOn(tester, find.byIcon(Icons.play_arrow).first);
+          await shot('question_station${k + 6}');
+        }
+
         // --- the timed mock, which is the app's other entry point ---------
         await tester.pumpWidget(const SizedBox.shrink());
         await tester.pump();
