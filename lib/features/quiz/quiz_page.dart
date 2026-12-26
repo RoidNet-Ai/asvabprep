@@ -75,8 +75,14 @@ class _QuizPageState extends ConsumerState<QuizPage> {
     final scheme = Theme.of(context).colorScheme;
     return Scaffold(
       appBar: AppBar(
+        // Mock mode shows progress and the countdown, and nothing else: the
+        // localised sentence plus a "Time left" label overflowed the bar in all
+        // three languages and the app clipped it with an ellipsis, so the time
+        // left - the one thing a timed mock exists to show - was the part cut.
+        // _left counts down from questions x 60 seconds (app_config.dart), so
+        // this reads 25:00 at the start of a 25-question mock.
         title: Text(widget.args.mock
-            ? '${l.questionOf(_i + 1, widget.args.indexes.length)} • ${l.timeLeft}: ${_left ~/ 60}:${(_left % 60).toString().padLeft(2, '0')}'
+            ? '${_i + 1}/${widget.args.indexes.length} • ${_left ~/ 60}:${(_left % 60).toString().padLeft(2, '0')}'
             : l.questionOf(_i + 1, widget.args.indexes.length)),
       ),
       body: ListView(
