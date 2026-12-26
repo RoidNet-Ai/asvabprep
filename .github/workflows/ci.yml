@@ -38,7 +38,12 @@ jobs:
       # this catches is a panel left behind by an earlier batch: nothing red, nothing
       # regenerating it, still shipped. Also refuses a capture used for two panels.
       - name: Store set files
-        run: python3 tools/check_set_files.py
+        # The selftest first, on a fixture built to trip each refusal: a check
+        # that has never been seen refusing is not a check, and this one is
+        # cheap enough to prove itself on every run.
+        run: |
+          python3 tools/check_set_files.py --selftest
+          python3 tools/check_set_files.py
       - name: Build release APK (arm64)
         env:
           RC_ANDROID_KEY: ${{ secrets.RC_ANDROID_KEY }}
