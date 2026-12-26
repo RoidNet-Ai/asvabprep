@@ -240,6 +240,11 @@ void main() {
         await tester.tap(drill.first);
         await _settle(tester);
         await _shot(tester, '${locale}_other$i');
+        // The answered state, because an unanswered question leaves the lower
+        // half of the panel empty and a store frame has to earn its slot.
+        await tester.tap(_correctChoice());
+        await _settle(tester);
+        await _shot(tester, '${locale}_other${i}_answered');
       }
       // The review screen, with two questions the learner got wrong. The list is
       // keyed by question signature rather than by bank index, so the seed is the
