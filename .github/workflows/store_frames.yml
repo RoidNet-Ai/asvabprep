@@ -1,7 +1,7 @@
-name: Store frames (render)
+name: iPad store capture
 on: workflow_dispatch
 jobs:
-  frames:
+  capture:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
@@ -9,10 +9,11 @@ jobs:
       - uses: subosito/flutter-action@v2
         with: {channel: stable, flutter-version: 3.50.3, cache: true}
       - run: flutter pub get
-      - name: Render store frames
-        run: flutter test --update-goldens test/store_frames_test.dart
+      - name: Capture iPad screens
+        env: {STORE_PASSES: ipad}
+        run: flutter test --update-goldens test/store_capture_test.dart
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: store-frames
-          path: test/frames/
+          name: ipad-frames
+          path: test/frames/ipad_*.png
