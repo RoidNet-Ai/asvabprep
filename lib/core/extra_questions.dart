@@ -4,6 +4,7 @@
 // wrong choice is a real term with a different meaning, and the
 // explanation restates the fact in plain words. Arithmetic and Math
 // items are computed, so the key and the explanation always agree.
+import 'numeric_choices.dart';
 import 'questions.dart';
 
 /// Builds "what does X mean / what is X" questions from a fact table.
@@ -268,43 +269,67 @@ List<Q> _paragraphQuestions() => [
     ];
 
 /// Computed arithmetic word problems with exact keys.
+///
+/// The choices go through [computedQuestion], so neither the slot nor the value
+/// rank of the key is fixed. The earlier version emitted
+/// `total, total+price, total-price, total+10` with the key first, which left
+/// the answer as the second smallest number in every one of these questions.
 List<Q> _computedArithmetic() {
   final out = <Q>[];
   for (var i = 0; i < 10; i++) {
     final price = 6 + i * 3;
     final count = 4 + i;
     final total = price * count;
-    out.add(Q(
-        'Arithmetic',
-        'A unit buys $count radios at \$$price each. What is the total cost?',
-        ['\$$total', '\$${total + price}', '\$${total - price}', '\$${total + 10}'],
-        0,
-        '$count radios x \$$price each = \$$total. The other choices are one radio too many or too few.'));
+    out.add(computedQuestion(
+      domain: 'Arithmetic',
+      stem: 'A unit buys $count radios at \$$price each. What is the total cost?',
+      answer: total,
+      wrong: [
+        for (var k = 1; k <= 3; k++) ...[total + price * k, total - price * k],
+      ],
+      why: '$count radios x \$$price each = \$$total. The other choices are '
+          'one, two or three radios too many or too few.',
+      wrap: (s) => '\$$s',
+    ));
     final miles = 120 + i * 40;
     final hours = 2 + (i % 4);
     final speed = miles ~/ hours;
     if (miles % hours == 0) {
-      out.add(Q(
-          'Arithmetic',
-          'A truck drives $miles miles in $hours hours. What is its average speed?',
-          ['$speed mph', '${speed + 5} mph', '${speed - 5} mph', '${speed + 10} mph'],
-          0,
-          'Speed = distance / time = $miles / $hours = $speed mph. Check: $speed x $hours = $miles miles.'));
+      out.add(computedQuestion(
+        domain: 'Arithmetic',
+        stem:
+            'A truck drives $miles miles in $hours hours. What is its average speed?',
+        answer: speed,
+        wrong: [
+          for (var k = 1; k <= 3; k++) ...[speed + 5 * k, speed - 5 * k],
+        ],
+        why: 'Speed = distance / time = $miles / $hours = $speed mph. '
+            'Check: $speed x $hours = $miles miles. The other choices are 5, '
+            '10 or 15 mph off.',
+        wrap: (s) => '$s mph',
+      ));
     }
     final pct = 10 + i * 5;
     final base = 200;
     final part = base * pct ~/ 100;
-    out.add(Q(
-        'Arithmetic',
-        'What is $pct% of $base?',
-        ['$part', '${part + 10}', '${part - 10}', '${part + 20}'],
-        0,
-        '$pct% of $base = $base x ${pct / 100} = $part. Percent means parts per hundred.'));
+    out.add(computedQuestion(
+      domain: 'Arithmetic',
+      stem: 'What is $pct% of $base?',
+      answer: part,
+      wrong: [
+        for (var k = 1; k <= 3; k++) ...[part + 10 * k, part - 10 * k],
+      ],
+      why: '$pct% of $base = $base x ${pct / 100} = $part. Percent means parts '
+          'per hundred. The other choices are 10, 20 or 30 off.',
+    ));
   }
   return out;
 }
 
 /// Computed math-knowledge items with exact keys.
+///
+/// Laid out by [computedQuestion] for the same reason as the arithmetic ones:
+/// the key must not sit in a fixed slot or at a fixed value rank.
 List<Q> _computedMath() {
   final out = <Q>[];
   for (var i = 0; i < 10; i++) {
@@ -312,17 +337,45 @@ List<Q> _computedMath() {
     final a = 2 + (i % 5);
     final b = 5 + i;
     final c = a * x + b;
-    out.add(Q('Math', 'Solve for x: ${a}x + $b = $c. What is x?',
-        ['x = $x', 'x = ${x + 1}', 'x = ${x - 1}', 'x = ${x + 2}'], 0,
-        'Subtract $b: ${a}x = ${c - b}, then divide by $a: x = $x. Check by putting $x back into the equation.'));
+    out.add(computedQuestion(
+      domain: 'Math',
+      stem: 'Solve for x: ${a}x + $b = $c. What is x?',
+      answer: x,
+      wrong: [
+        for (var k = 1; k <= 3; k++) ...[x + k, x - k],
+      ],
+      why: 'Subtract $b: ${a}x = ${c - b}, then divide by $a: x = $x. Check by '
+          'putting $x back into the equation. The other choices are 1, 2 or 3 '
+          'off.',
+      wrap: (s) => 'x = $s',
+    ));
     final side = 5 + i;
-    out.add(Q('Math', 'What is the area of a square with side $side?',
-        ['${side * side}', '${side * 4}', '${side * side + side}', '${side * 2}'],
-        0, 'Area of a square = side x side = $side x $side = ${side * side}. Perimeter would be 4 x $side instead.'));
+    final area = side * side;
+    out.add(computedQuestion(
+      domain: 'Math',
+      stem: 'What is the area of a square with side $side?',
+      answer: area,
+      wrong: [
+        side * 4,
+        side * 2,
+        area - side,
+        area - 2 * side,
+        area + side,
+        area + 2 * side,
+        side * side * side,
+      ],
+      why: 'Area of a square = side x side = $side x $side = $area. Perimeter '
+          'would be 4 x $side = ${side * 4} instead.',
+    ));
     final n = 6 + i * 2;
-    out.add(Q('Math', 'What is the square root of ${n * n}?',
-        ['$n', '${n + 2}', '${n - 2}', '${n * 2}'], 0,
-        '$n x $n = ${n * n}, so the square root is $n. The root undoes the squaring.'));
+    out.add(computedQuestion(
+      domain: 'Math',
+      stem: 'What is the square root of ${n * n}?',
+      answer: n,
+      wrong: [n + 1, n - 1, n + 2, n - 2, n ~/ 2, n * 2, n * 3],
+      why: '$n x $n = ${n * n}, so the square root is $n. The root undoes the '
+          'squaring.',
+    ));
   }
   return out;
 }

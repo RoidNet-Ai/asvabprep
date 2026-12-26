@@ -10,6 +10,7 @@
 // - Paragraph items mix main idea, detail, inference and purpose.
 // - Shop Information is a new ninth section; Assembling Objects needs
 //   figure items and stays excluded, stated honestly in the listing.
+import 'numeric_choices.dart';
 import 'questions.dart';
 import 'stem_hash.dart';
 
@@ -681,18 +682,29 @@ List<Q> _math2() {
     final x = 4 + i;
     final b = 5 + i * 2;
     final c = a * x - b;
-    out.add(Q('Math', 'Solve for x: ${a}x - $b = $c. What is x?',
-        ['x = $x', 'x = ${x + 1}', 'x = ${x - 1}', 'x = ${x + 2}'], 0,
-        'Add $b to both sides: ${a}x = ${c + b}. Divide by $a: x = $x. '
-        'Check: $a x $x - $b = $c.'));
+    out.add(computedQuestion(
+      domain: 'Math',
+      stem: 'Solve for x: ${a}x - $b = $c. What is x?',
+      answer: x,
+      wrong: [
+        for (var k = 1; k <= 3; k++) ...[x + k, x - k],
+      ],
+      why: 'Add $b to both sides: ${a}x = ${c + b}. Divide by $a: x = $x. '
+          'Check: $a x $x - $b = $c.',
+      wrap: (s) => 'x = $s',
+    ));
     // 2. System x + y and x - y.
     final sx = 9 + i * 2;
     final sy = 3 + i;
-    out.add(Q('Math',
-        'If x + y = ${sx + sy} and x - y = ${sx - sy}, what is x?',
-        ['x = $sx', 'x = $sy', 'x = ${sx + 2}', 'x = ${sx - 2}'], 0,
-        'Add the equations: 2x = ${(sx + sy) + (sx - sy)}, so x = $sx. '
-        'Then y = $sy, and $sx + $sy = ${sx + sy} checks out.'));
+    out.add(computedQuestion(
+      domain: 'Math',
+      stem: 'If x + y = ${sx + sy} and x - y = ${sx - sy}, what is x?',
+      answer: sx,
+      wrong: [sy, sx - 2, sx - 4, sx + 2, sx + 4, sx + 6],
+      why: 'Add the equations: 2x = ${(sx + sy) + (sx - sy)}, so x = $sx. '
+          'Then y = $sy, and $sx + $sy = ${sx + sy} checks out.',
+      wrap: (s) => 'x = $s',
+    ));
     // 3. Exponents.
     final base = 2 + (i % 3);
     final e1 = 2 + (i ~/ 3);
@@ -701,31 +713,65 @@ List<Q> _math2() {
     for (var k = 0; k < e1 + e2; k++) {
       val *= base;
     }
-    out.add(Q('Math',
-        'What is $base^$e1 x $base^$e2 as a single number?',
-        ['$val', '${val * base}', '${val ~/ base}', '${val + base}'], 0,
-        'Same base: add exponents, $base^${e1 + e2} = $val. '
-        'Multiplying the exponents instead is the common error.'));
+    out.add(computedQuestion(
+      domain: 'Math',
+      stem: 'What is $base^$e1 x $base^$e2 as a single number?',
+      answer: val,
+      wrong: [
+        val * base,
+        val * base * base,
+        val + base,
+        val + base * 2,
+        val - base,
+        val ~/ base,
+        val ~/ (base * base),
+      ],
+      why: 'Same base: add exponents, $base^${e1 + e2} = $val. '
+          'Multiplying the exponents instead is the common error.',
+    ));
     // 4. Rectangle area and perimeter mix.
     final len = 9 + i * 2;
     final wid = 4 + (i % 6);
-    out.add(Q('Math',
-        'A rectangle is $len units long and $wid units wide. What is its perimeter?',
-        ['${2 * (len + wid)}', '${len * wid}', '${len + wid}',
-         '${2 * len + wid}'], 0,
-        'Perimeter = 2 x (length + width) = 2 x ${len + wid} = '
-        '${2 * (len + wid)}. Length x width would be the area, '
-        '${len * wid}.'));
+    final per = 2 * (len + wid);
+    out.add(computedQuestion(
+      domain: 'Math',
+      stem: 'A rectangle is $len units long and $wid units wide. What is its '
+          'perimeter?',
+      answer: per,
+      wrong: [
+        len * wid,
+        len + wid,
+        per - 2,
+        per - 4,
+        per + 2,
+        per + 4,
+        2 * len + wid,
+      ],
+      why: 'Perimeter = 2 x (length + width) = 2 x ${len + wid} = $per. '
+          'Length x width would be the area, ${len * wid}.',
+    ));
     // 5. Pythagorean triple scaled.
     final scale = 1 + i;
     final legA = 3 * scale;
     final legB = 4 * scale;
     final hyp = 5 * scale;
-    out.add(Q('Math',
-        'A right triangle has legs $legA and $legB. What is the hypotenuse?',
-        ['$hyp', '${legA + legB}', '${hyp + scale}', '${hyp - scale}'], 0,
-        'By Pythagoras: $legA^2 + $legB^2 = ${legA * legA + legB * legB} '
-        '= $hyp^2, so the hypotenuse is $hyp. Adding the legs is wrong.'));
+    out.add(computedQuestion(
+      domain: 'Math',
+      stem: 'A right triangle has legs $legA and $legB. What is the '
+          'hypotenuse?',
+      answer: hyp,
+      wrong: [
+        legB,
+        legA + legB,
+        hyp - scale,
+        hyp - 2 * scale,
+        hyp + scale,
+        hyp + 2 * scale,
+        hyp + 3 * scale,
+      ],
+      why: 'By Pythagoras: $legA^2 + $legB^2 = ${legA * legA + legB * legB} '
+          '= $hyp^2, so the hypotenuse is $hyp. Adding the legs is wrong.',
+    ));
     // 6. Slope from two points.
     final rise = 2 + (i % 5);
     final run = 1 + (i % 3);
