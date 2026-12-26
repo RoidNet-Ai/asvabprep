@@ -93,6 +93,7 @@ def wrap(draw, text, font, max_w, rtl=False):
 
 
 def frame(capture, headline, out_path, lang="en"):
+    """Draw one panel. With out_path=None the image is returned and nothing is written."""
     im = background()
     d = ImageDraw.Draw(im)
     mark(d)
@@ -118,7 +119,63 @@ def frame(capture, headline, out_path, lang="en"):
     mask = Image.new("L", (sw, sh), 0)
     ImageDraw.Draw(mask).rounded_rectangle([0, 0, sw, sh], r, fill=255)
     im.paste(shot, (x, top), mask)
+    if out_path is None:
+        return im
     im.save(out_path, optimize=True)
+    return im
+
+
+# Two numbers, both measured on 26 Dec 2026 against the art as it shipped: mean
+# absolute difference 0.029 of 255, worst cell mean 0.2. The limits are five and ten
+# times those, so antialiasing and font hinting pass and anything structural fails: a
+# changed screen, caption or count moves whole regions, not a tenth of a level.
+MEAN_MAX = 0.15
+CELL_MAX = 2.0
+CELLS = (8, 6)
+
+
+def _diff(a, b):
+    from PIL import ImageChops
+    d = ImageChops.difference(a.convert("RGB"), b.convert("RGB"))
+    w, h = d.size
+    px = list(d.getdata())
+    mean = sum(max(p) for p in px) / len(px)
+    rows, cols = CELLS
+    worst = 0.0
+    for r in range(rows):
+        for c in range(cols):
+            cell = list(d.crop((c * w // cols, r * h // rows,
+                                (c + 1) * w // cols, (r + 1) * h // rows)).getdata())
+            worst = max(worst, sum(max(p) for p in cell) / len(cell))
+    return mean, worst
+
+
+def check():
+    """Render every panel and compare it with what is committed."""
+    from PIL import Image as _I
+    seen = {}
+    bad = []
+    for capture, headline, locale, lang in FRAMES:
+        seen[locale] = seen.get(locale, 0) + 1
+        path = os.path.join(ROOT, "fastlane", "metadata", "android", locale,
+                            "images", "phoneScreenshots", "%02d.png" % seen[locale])
+        if not os.path.exists(path):
+            bad.append("%s %02d: no committed panel" % (locale, seen[locale]))
+            continue
+        drawn = frame(capture, headline, None, lang)
+        mean, worst = _diff(drawn, _I.open(path))
+        flag = "" if mean <= MEAN_MAX and worst <= CELL_MAX else "  <-- DRIFT"
+        print("%s %02d  %s  mean %.3f  worst cell %.2f%s"
+              % (locale, seen[locale], capture, mean, worst, flag))
+        if mean > MEAN_MAX or worst > CELL_MAX:
+            bad.append("%s %02d: mean %.3f, worst cell %.2f" % (locale, seen[locale], mean, worst))
+    if bad:
+        print("check: the art and the captures disagree")
+        for b in bad:
+            print("  -", b)
+        return 1
+    print("check: every panel matches what the compositor draws today")
+    return 0
 
 
 def main():
@@ -136,4 +193,7 @@ def main():
 
 
 if __name__ == "__main__":
+    import sys
+    if "--check" in sys.argv:
+        sys.exit(check())
     main()
